@@ -103,6 +103,8 @@ def main():
     check('数据说明页图片', (SITE / 'assets' / 'line-kind-flow.png').exists())
     check('site 不含 docs', not any(p.is_dir() and p.name == 'docs' for p in SITE.iterdir()))
     check('联系页含邮箱入口', 'mailto:' in ctext)
+    check('分享卡片与 canonical', 'og:image' in html and 'og-image.png' in html
+          and 'rel="canonical"' in html and (SITE / 'og-image.png').exists())
 
     # R029：视觉层只用系统字体栈——不打包字体、不引 CDN，否则中文缺字/第三方请求会悄悄回来
     css = (SITE / 'style.css').read_text(encoding='utf-8') if (SITE / 'style.css').exists() else ''
