@@ -1,0 +1,593 @@
+# -*- coding: utf-8 -*-
+"""清洗飞书导出的 CSV，生成站点数据、清洗版 CSV 与待核实清单。
+
+用法：
+  python build.py                     正常构建
+  python build.py --accept-baseline   确认数据变更后，把本次汇总写进 data/数据基线.json
+"""
+import pandas as pd, re, json, os, statistics, datetime, sys
+from collections import Counter, defaultdict
+
+SRC = '全国地铁数据整理_数据表_表格.csv'
+OUT_DIR = 'site'
+DL_DIR = os.path.join(OUT_DIR, 'download')
+DATA_DIR = 'data'
+BASELINE_SRC = os.path.join(DATA_DIR, '数据基线.json')
+BASELINE_KEYS = ('total', 'netCount', 'cityCount', 'length', 'stations', 'trains',
+                 'goa4', 'review1', 'review2', 'confA', 'confB')
+ID_MAP_SRC = os.path.join(DATA_DIR, '线路映射_DRAFT.csv')
+VERIFY_SRC = os.path.join(DATA_DIR, '核对记录.csv')
+FIXUP_SRC = os.path.join(DATA_DIR, '手工修订.csv')
+NET_SHARED_SRC = os.path.join(DATA_DIR, '线网补充.csv')
+UID_RE = re.compile(r'^\d{7}$')
+SLUG_RE = re.compile(r'^[a-z]{3}-\d{3}$')
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(OUT_DIR, exist_ok=True)
+
+
+def read_baseline():
+    """上一版数据基线（data/数据基线.json）；缺文件或坏文件时返回 None。"""
+    if not os.path.exists(BASELINE_SRC):
+        return None
+    try:
+        with open(BASELINE_SRC, encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception:
+        return None
+    if not isinstance(data, dict) or 'total' not in data:
+        return None
+    return data
+
+
+def write_baseline(meta):
+    """把本次构建的汇总写入基线；只在确认数据变更后手动执行 --accept-baseline。"""
+    data = {'saved': datetime.date.today().strftime('%Y-%m-%d')}
+    data.update({k: meta[k] for k in BASELINE_KEYS if k in meta})
+    with open(BASELINE_SRC, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    return data
+
+
+def read_verify(path):
+    """人工核对记录：规则命中但已用外部来源核实过的条目。
+
+    列：所属线网, 线路, 规则代码, 结论, 说明, 来源标题, 来源URL, 核对日期
+    匹配到 (线网, 线路) + 规则代码后，该条命中不再计入“待核实”，
+    但数据本身不改（缺失仍是缺失），完整度等级也不动。
+    """
+    if not os.path.exists(path):
+        return {}
+    vdf = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    recs = {}
+    for _, r in vdf.iterrows():
+        net, name = r['所属线网'].strip(), r['线路'].strip()
+        if not net or not name:
+            continue
+        recs.setdefault((net, name), []).append({
+            'c': r['规则代码'].strip(), 'r': r['结论'].strip(),
+            't': r['说明'].strip(), 's': r['来源标题'].strip(),
+            'u': r['来源URL'].strip(), 'd': r['核对日期'].strip(),
+            'u2': r.get('佐证URL', '').strip(),
+        })
+    return recs
+
+
+VERIFY = read_verify(VERIFY_SRC)
+# 这些结论表示“数值已核实无误”，命中可以从待核实清单里撤下
+SUPPRESS = {'已核实', '口径说明'}
+
+
+def read_net_shared(path):
+    """线网级共用配属：线网,共用配属列车数,备注。
+
+    列如“金华,50,金义东线共用 50 列”。只用于线网卡片与全站汇总；
+    单线配属在飞书表/手工修订里已置空，不重复计入。
+    """
+    if not os.path.exists(path):
+        return {}
+    ndf = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    recs = {}
+    for _, r in ndf.iterrows():
+        net = r['线网'].strip()
+        raw = r['共用配属列车数'].strip()
+        if not net or not raw:
+            continue
+        try:
+            recs[net] = int(float(raw))
+        except ValueError:
+            print('net_shared: 无法解析', net, raw)
+    return recs
+
+
+NET_SHARED = read_net_shared(NET_SHARED_SRC)
+
+def read_table(path):
+    """飞书导出可能是 UTF-8 BOM，也可能是 GB18030，自动识别。"""
+    last = None
+    for enc in ('utf-8-sig', 'gb18030'):
+        try:
+            return pd.read_csv(path, encoding=enc)
+        except UnicodeDecodeError as e:
+            last = e
+    raise last
+
+df = read_table(SRC)
+# 飞书导出会在末尾生成带默认值的空行，凡是没有线网名的都不是线路
+df = df[df['所属线网'].notna()].copy().reset_index(drop=True)
+
+
+def apply_fixups(frame):
+    """应用 data/手工修订.csv：在不改飞书原表的前提下，把作者已确认的个别单元格写死。
+
+    列：所属线网, 线路名称, 字段, 值, 说明。重新导出飞书表后重跑构建，修订仍在。
+    """
+    if not os.path.exists(FIXUP_SRC):
+        return frame, 0
+    fx = pd.read_csv(FIXUP_SRC, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    applied = 0
+    for _, r in fx.iterrows():
+        field, val = r['字段'].strip(), r['值']
+        if field not in frame.columns:
+            print('fixup: 未知字段', field)
+            continue
+        hit = (frame['所属线网'].astype(str).str.strip() == r['所属线网'].strip()) & \
+              (frame['线路名称'].astype(str).str.strip() == r['线路名称'].strip())
+        if not hit.any():
+            print('fixup: 未命中', r['所属线网'], r['线路名称'])
+            continue
+        # CSV 里的空值要变成真正的缺失，不能留空字符串；
+        # 否则 int('') 会在里程/车站/配属等数值字段上报错。
+        raw = str(val).strip()
+        if raw == '':
+            val = pd.NA
+        elif pd.api.types.is_integer_dtype(frame[field]):
+            try:
+                val = int(raw)
+            except ValueError:
+                print('fixup: 非整数值', field, raw)
+                continue
+        elif pd.api.types.is_float_dtype(frame[field]):
+            try:
+                val = float(raw)
+            except ValueError:
+                print('fixup: 非数字值', field, raw)
+                continue
+        frame.loc[hit, field] = val
+        applied += int(hit.sum())
+    return frame, applied
+
+
+df, FIXUP_N = apply_fixups(df)
+
+def txt(v):
+    if pd.isna(v): return None
+    v = str(v).strip()
+    return v or None
+
+def read_id_map(path):
+    """读取 R013 映射；构建只认 (归属线网, 线路名称) 这一稳定键。"""
+    if not os.path.exists(path):
+        raise SystemExit(f'缺少线路 ID 映射：{path}')
+    m = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    required = {'归属线网', '线路名称', '内部ID', '外部短码', '状态'}
+    missing_cols = required - set(m.columns)
+    if missing_cols:
+        raise SystemExit(f'线路 ID 映射缺列：{sorted(missing_cols)}')
+    if len(m) != 338:
+        raise SystemExit(f'线路 ID 映射应为 338 条，实际 {len(m)} 条')
+    recs, uid_seen, slug_seen, errors = {}, {}, {}, []
+    for _, r in m.iterrows():
+        net, name = r['归属线网'].strip(), r['线路名称'].strip()
+        uid, slug, status = r['内部ID'].strip(), r['外部短码'].strip(), r['状态'].strip()
+        key = (net, name)
+        if not net or not name:
+            errors.append(f'映射有空线网/线路名：{key}')
+            continue
+        if key in recs:
+            errors.append(f'映射重复线网+名称：{net} / {name}')
+            continue
+        if status != 'proposed':
+            errors.append(f'映射状态不是 proposed：{net} / {name} = {status or "空"}')
+        if not UID_RE.match(uid):
+            errors.append(f'内部ID不是 7 位：{net} / {name} = {uid or "空"}')
+        if not SLUG_RE.match(slug):
+            errors.append(f'外部短码格式不对：{net} / {name} = {slug or "空"}')
+        if uid in uid_seen:
+            errors.append(f'内部ID重复：{uid} {uid_seen[uid]} / {name}')
+        uid_seen[uid] = name
+        if slug in slug_seen:
+            errors.append(f'外部短码重复：{slug} {slug_seen[slug]} / {name}')
+        slug_seen[slug] = name
+        recs[key] = {'uid': uid, 'slug': slug}
+    if errors:
+        raise SystemExit('线路 ID 映射校验失败：\n' + '\n'.join(errors))
+    return recs
+
+def check_source_keys(frame, id_map):
+    """源表每条线都必须有映射；新增/改名/删除不能悄悄回退到行号。"""
+    keys = [(txt(r['所属线网']), txt(r['线路名称'])) for _, r in frame.iterrows()]
+    counts = Counter(keys)
+    dups = [k for k, n in counts.items() if n > 1]
+    missing = sorted(set(id_map) - set(keys))
+    extra = sorted(set(keys) - set(id_map))
+    errors = []
+    if dups:
+        errors.append('源表重复线网+线路名称：' + '；'.join(f'{a} / {b}' for a, b in dups))
+    if missing:
+        errors.append('映射缺少源表线路：' + '；'.join(f'{a} / {b}' for a, b in missing))
+    if extra:
+        errors.append('映射多出源表没有的线路：' + '；'.join(f'{a} / {b}' for a, b in extra))
+    if errors:
+        raise SystemExit('线路 ID 映射与源表不一致：\n' + '\n'.join(errors))
+
+SPLIT = re.compile(r'[,，、;；]+')
+def split(v):
+    if not v: return []
+    return [x.strip() for x in SPLIT.split(v) if x.strip()]
+
+ID_MAP = read_id_map(ID_MAP_SRC)
+check_source_keys(df, ID_MAP)
+
+def parse_cars(raw):
+    """返回 (节数, 车型族, 是否市域/城际)"""
+    if not raw: return None, None, False
+    regional = raw.startswith('市域')
+    t = raw.replace('市域', '')
+    m = re.match(r'(\d+)', t)
+    count = int(m.group(1)) if m else None
+    if '准B' in t: fam = 'B'
+    elif 'As' in t: fam = 'A'
+    elif 'AH' in t: fam = 'A'
+    elif 'A' in t: fam = 'A'
+    elif 'B' in t: fam = 'B'
+    elif 'C' in t: fam = 'C'
+    elif 'D' in t: fam = 'D'
+    elif 'L' in t: fam = 'L'
+    else: fam = None
+    return count, fam, regional
+
+
+def parse_cars_detail(raw):
+    """把原始编组拆成筛选/图表/详情要用的结构化字段。
+
+    返回：
+    - carsGroup：统计/图表分组键。4准B/6准B 归 4B/6B；其他保留原写法。
+    - carsCounts：节数列表，如 4/6C → [4, 6]。
+    - carsKeys：可编组键，如 市域3/6B → ['市域3B', '市域6B']。
+    - carsMixed：是否多节数混跑。
+    - carsVariant：车型变体后缀，如 B / As / AH / 准B / 节。
+    """
+    if not raw:
+        return {'carsGroup': None, 'carsCounts': [], 'carsKeys': [], 'carsMixed': False, 'carsVariant': None}
+    regional = raw.startswith('市域')
+    t = raw[2:] if regional else raw
+    parts = [p.strip() for p in re.split(r'[/／]', t) if p.strip()]
+    if not parts:
+        return {'carsGroup': None, 'carsCounts': [], 'carsKeys': [], 'carsMixed': False, 'carsVariant': None}
+    last = re.match(r'^(\d+)(.*)$', parts[-1])
+    if not last:
+        return {'carsGroup': raw, 'carsCounts': [], 'carsKeys': [], 'carsMixed': False, 'carsVariant': None}
+    suffix = last.group(2).strip()
+    if suffix == '准B':
+        key_suffix, variant = 'B', '准B'
+    elif suffix in ('As', 'AH'):
+        key_suffix, variant = suffix, suffix
+    elif suffix in ('A', 'B', 'C', 'D', 'L', '节'):
+        key_suffix, variant = suffix, suffix
+    elif suffix:
+        key_suffix, variant = suffix, suffix
+    else:
+        key_suffix, variant = '', None
+    counts = []
+    for p in parts:
+        m = re.match(r'^(\d+)', p)
+        if m:
+            counts.append(int(m.group(1)))
+    prefix = '市域' if regional else ''
+    group = prefix + '/'.join(str(n) for n in counts) + key_suffix
+    keys = sorted({prefix + str(n) + key_suffix for n in counts})
+    return {
+        'carsGroup': group,
+        'carsCounts': counts,
+        'carsKeys': keys,
+        'carsMixed': len(counts) > 1,
+        'carsVariant': variant,
+    }
+
+
+def car_key_parts(key):
+    """拆一个 carsKeys 键：市域前缀 + 节数 + 车型。C/市域C 的唯一判据在这里。"""
+    regional = key.startswith('市域')
+    core = key[2:] if regional else key
+    m = re.match(r'^(\d+)(.*)$', core)
+    suffix = m.group(2) if m else ''
+    upper = suffix.upper()
+    if suffix == '准B':
+        family = 'B'
+    elif upper == 'AS':
+        family = 'As'
+    elif upper == 'AH':
+        family = 'AH'
+    elif upper in ('A', 'B', 'C', 'D', 'L'):
+        family = upper
+    elif suffix == '节':
+        family = '节'
+    else:
+        family = suffix or None
+    return regional, family
+
+
+UNCERTAIN = re.compile(r'未找到|暂未|可能|大概|未知|不确定|估计|似乎|应该|未记录|偏差|待核|存疑')
+WEAK_SRC  = re.compile(r'招标|新闻|参考|报道|传言|网传|据说')
+RAIL_FREE = re.compile(r'磁浮|APM|有轨|捷运')
+
+# ---------- 第一遍：基础字段 ----------
+GOA_NA = {'/', '／', '-', '—', 'N/A', '不适用', '无'}
+lines = []
+for _, r in df.iterrows():
+    net, name = txt(r['所属线网']), txt(r['线路名称'])
+    idr = ID_MAP.get((net, name))
+    if not idr:
+        raise SystemExit(f'源表线路没有 ID 映射：{net} / {name}')
+    goa_raw = txt(r['自动化运行程度'])
+    d = {
+        'net': net,
+        'name': name,
+        'slug': idr['slug'],
+        'city': txt(r['所在城市']),
+        'cars': txt(r['编组']),
+        'speed': None if pd.isna(r['最高运营时速']) else int(r['最高运营时速']),
+        'length': None if pd.isna(r['运营里程']) else round(float(r['运营里程']), 2),
+        'stations': None if pd.isna(r['车站数']) else int(r['车站数']),
+        'trains': None if pd.isna(r['配属列车数']) else int(r['配属列车数']),
+        'maker': txt(r['主要车辆制造商']),
+        'goa': goa_raw,
+        'goaNA': goa_raw in GOA_NA,
+        'pids': txt(r['PIDS']),
+        'kind': txt(r['线路性质']),
+        'tags': txt(r['线路特点']),
+        'note': txt(r['备考']),
+        'gripe': txt(r['吐槽']),
+    }
+    d['cities'] = split(d['city'])
+    d['kinds'] = split(d['kind'])
+    d['tagsList'] = split(d['tags'])
+    d['makers'] = split(d['maker'])
+    d['pidsList'] = split(d['pids'])
+    d['carsCount'], d['carsType'], d['regional'] = parse_cars(d['cars'])
+    d.update(parse_cars_detail(d['cars']))
+    d['kindMain'] = d['kinds'][0] if d['kinds'] else None
+    d['spacing'] = round(d['length'] / (d['stations'] - 1), 2) if d['length'] and d['stations'] and d['stations'] > 1 else None
+    d['flags'] = []
+    lines.append(d)
+
+# ---------- 编组键自检：C 与市域C 不能混 ----------
+C_LINES = RC_LINES = C_KEYS = RC_KEYS = 0
+for d in lines:
+    c_line = rc_line = False
+    for k in d['carsKeys']:
+        regional, family = car_key_parts(k)
+        if regional != d['regional']:
+            raise SystemExit(f"carsKeys 市域前缀与线路不一致：{d['name']} {k}")
+        if family == 'C':
+            group_regional = (d['carsGroup'] or '').startswith('市域')
+            if group_regional != regional:
+                raise SystemExit(f"carsGroup 把 C/市域C 混在一起：{d['name']} {d['carsGroup']} / {k}")
+            if regional:
+                rc_line = True
+                RC_KEYS += 1
+            else:
+                c_line = True
+                C_KEYS += 1
+    C_LINES += int(c_line)
+    RC_LINES += int(rc_line)
+print(f"cars_c: C-only {C_LINES} 条 / 市域C {RC_LINES} 条（keys {C_KEYS}/{RC_KEYS}）")
+
+def flag(d, code, level, text):
+    d['flags'].append({'c': code, 'l': level, 't': text})
+
+# 同类中位数，用于“与同类不一致”的提示
+by_kind = defaultdict(list)
+for d in lines:
+    if d['kindMain']:
+        by_kind[d['kindMain']].append(d)
+kind_median = {}
+for k, v in by_kind.items():
+    sp = [x['spacing'] for x in v if x['spacing']]
+    spd = [x['speed'] for x in v if x['speed']]
+    if len(v) >= 6 and sp:
+        kind_median[k] = {'spacing': statistics.median(sp), 'speed': statistics.median(spd) if spd else None}
+
+# ---------- 第二遍：校验标记 ----------
+MISS_FIELDS = [('length','里程','warn'), ('stations','车站数','warn'), ('trains','配属列车数','check'),
+               ('cars','编组','check'), ('speed','最高运营时速','check'), ('maker','主要车辆制造商','check'),
+               ('kind','线路性质','check'), ('pids','PIDS','check'), ('goa','自动化运行程度','check')]
+SHARED_FLEET = re.compile(r'共用|贯通运营|无单独|不单独')
+
+for d in lines:
+    # 共用列车、支线贯通：配车数没有独立值，属于“不适用”，不是“缺失”
+    shared_trains = d['trains'] is None and bool(d['note'] and SHARED_FLEET.search(d['note']))
+    for field, label, level in MISS_FIELDS:
+        if field == 'trains' and shared_trains:
+            flag(d, 'trains_shared', 'info', '配车与主线共用，未单独统计（不适用）')
+            continue
+        if d[field] is None:
+            flag(d, 'miss_' + field, level, f'{label}缺失')
+
+    if d['note'] and UNCERTAIN.search(d['note']):
+        flag(d, 'uncertain', 'check', '备注自称不确定：' + UNCERTAIN.search(d['note']).group(0) + '…')
+    elif d['gripe'] and UNCERTAIN.search(d['gripe']):
+        flag(d, 'uncertain', 'info', '吐槽中提及不确定：' + UNCERTAIN.search(d['gripe']).group(0) + '…')
+
+    if d['note'] and WEAK_SRC.search(d['note']):
+        flag(d, 'weak_source', 'info', '数据来源为招标/新闻等二手信源')
+
+    # 性质与速度自相矛盾
+    if d['speed'] and d['kinds']:
+        if any('快线' in k for k in d['kinds']) and d['speed'] < 100:
+            flag(d, 'kind_speed', 'warn', f'标为快线但最高时速仅 {d["speed"]}')
+        if d['kindMain'] == '干线' and d['speed'] >= 140:
+            flag(d, 'kind_speed', 'warn', f'标为干线但时速 {d["speed"]}')
+
+    if d['spacing'] and not RAIL_FREE.search((d['name'] or '') + (d['tags'] or '')):
+        if d['spacing'] < 0.8:
+            flag(d, 'spacing_abs', 'info', f'站间距仅 {d["spacing"]} km')
+        elif d['spacing'] > 7:
+            flag(d, 'spacing_abs', 'info', f'站间距达 {d["spacing"]} km')
+        km = kind_median.get(d['kindMain'])
+        # 只对足够长、站数正常的普通线路做同类比较；机场线/快线/短支线天然站距大
+        if km and km['spacing'] and d['length'] >= 12 and (d['stations'] or 0) >= 6 and d['kindMain'] != '功能线':
+            ratio = d['spacing'] / km['spacing']
+            if ratio < 0.5:
+                flag(d, 'spacing_peer', 'check',
+                     f'站间距 {d["spacing"]} km，不足同类中位数（{km["spacing"]:.2f}）的一半；若为普通线路，站数可能偏多')
+            elif ratio > 3.0:
+                flag(d, 'spacing_peer', 'check',
+                     f'站间距 {d["spacing"]} km，是同类中位数（{km["spacing"]:.2f}）的 {ratio:.1f} 倍；若为普通线路，站数可能偏少')
+
+    # 人工核对记录：只有“数值已核实无误”的命中才从待核实清单里移除。
+    # 结论为“已查到·待补录”的，仍留在清单里，但会把建议值与来源带上（更接近一份待办）。
+    vs = VERIFY.get((d['net'], d['name']), [])
+    d['verified'] = vs
+    # 有 manual 核对记录的线路，在行卡/详情页显示“人工补录”；
+    # 带 v 是为了不被待核实等级当成“还没核实过”的提示。
+    if any(v['c'] == 'manual' for v in vs):
+        d['flags'].append({'c': 'manual', 'l': 'info', 't': '人工补录', 'v': '已补录'})
+    for f in d['flags']:
+        for v in vs:
+            if v['c'] == f['c']:
+                if v['r'] in SUPPRESS:
+                    f['v'] = v['r']
+                elif v['t']:
+                    f['h'] = v['t']
+                break
+
+    # 完整度等级：只衡量字段齐不齐，不代表数值对不对；“已注明不适用”不算缺
+    missing_n = sum(1 for f in d['flags'] if f['c'].startswith('miss_'))
+    uncertain = any(f['c'] == 'uncertain' for f in d['flags'])
+    d['missingN'] = missing_n
+    if missing_n == 0 and not uncertain:
+        d['conf'] = 'A'
+    elif missing_n <= 2:
+        d['conf'] = 'B'
+    else:
+        d['conf'] = 'C'
+
+    # 待核实等级只看“还没核实过”的提示；已核实的命中不再计入。
+    # 字段缺失仍会体现在完整度（conf）上，所以“已核对但数据确实没有”不会消失。
+    levels = {f['l'] for f in d['flags'] if not f.get('v')}
+    if 'warn' in levels:
+        d['review'] = 1
+    elif 'check' in levels:
+        d['review'] = 2
+    elif levels:
+        d['review'] = 3
+    else:
+        d['review'] = 0
+
+    # 对外输出时只保留展示需要的字段
+    for f in ('tags', 'kind'):
+        d[f + 'Raw'] = d[f]
+        del d[f]
+
+# ---------- 汇总 ----------
+NET_SHARED = {k: v for k, v in NET_SHARED.items() if k in {d['net'] for d in lines}}
+for k, v in NET_SHARED.items():
+    print(f'net_shared: {k} 共用 {v} 列，单线不计')
+
+meta = {
+    'generated': datetime.datetime.fromtimestamp(os.path.getmtime(SRC)).strftime('%Y-%m-%d'),
+    'source': '飞书多维表格《全国地铁数据整理》',
+    'total': len(lines),
+    'netCount': len({d['net'] for d in lines}),
+    'cityCount': len({c for d in lines for c in d['cities']}),
+    'length': round(sum(d['length'] or 0 for d in lines), 1),
+    'stations': sum(d['stations'] or 0 for d in lines),
+    'trains': sum(d['trains'] or 0 for d in lines) + sum(NET_SHARED.values()),
+    'netSharedTrains': NET_SHARED,
+    'goa4': sum(1 for d in lines if d['goa'] == 'GoA4'),
+    'goa3': sum(1 for d in lines if d['goa'] == 'GoA3'),
+    'goaNA': sum(1 for d in lines if d['goaNA']),
+    'review1': sum(1 for d in lines if d['review'] == 1),
+    'review2': sum(1 for d in lines if d['review'] == 2),
+    'confA': sum(1 for d in lines if d['conf'] == 'A'),
+    'confB': sum(1 for d in lines if d['conf'] == 'B'),
+    'confC': sum(1 for d in lines if d['conf'] == 'C'),
+    'verified': sum(1 for d in lines if d['verified']),
+    'verifiedFlags': sum(1 for d in lines for f in d['flags'] if f.get('v')),
+    'fixups': FIXUP_N,
+    'missing': dict(Counter(f['c'] for d in lines for f in d['flags'] if f['c'].startswith('miss_'))),
+}
+
+BASELINE = read_baseline()
+if '--accept-baseline' in sys.argv:
+    BASELINE = write_baseline(meta)
+    print(f"baseline: 已更新（{BASELINE['saved']}）")
+elif BASELINE:
+    print(f"baseline: {BASELINE.get('saved', '?')}")
+else:
+    print('baseline: 无（可加 --accept-baseline 建立）')
+
+payload = {'meta': meta, 'lines': lines, 'baseline': BASELINE}
+with open(os.path.join(OUT_DIR, 'data.js'), 'w', encoding='utf-8') as f:
+    f.write('/* 由 build.py 生成，请勿手改；数据源为飞书导出的 CSV */\n')
+    f.write('window.METRO = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+# ---------- 清洗版 CSV ----------
+rows = []
+for d in lines:
+    rows.append({
+        '所属线网': d['net'], '线路名称': d['name'], '所在城市': d['city'],
+        '内部ID': ID_MAP[(d['net'], d['name'])]['uid'], '外部短码': d['slug'],
+        '编组': d['cars'], '编组节数': d['carsCount'], '车型族': d['carsType'],
+        '编组分组': d['carsGroup'], '可编组': '；'.join(d['carsKeys']) or None,
+        '编组变体': d['carsVariant'],
+        '市域/城际': '是' if d['regional'] else '否',
+        '最高运营时速': d['speed'], '运营里程km': d['length'], '车站数': d['stations'],
+        '平均站间距km': d['spacing'], '主要车辆制造商': d['maker'],
+        '自动化运行程度': d['goa'], '配属列车数': d['trains'],
+        'PIDS': d['pids'], '线路性质': d['kindRaw'], '性质主标签': d['kindMain'],
+        '线路特点': d['tagsRaw'], '备考': d['note'], '吐槽': d['gripe'],
+        '字段完整度': d['conf'], '待核实': '是' if d['review'] in (1, 2) else '否',
+        '问题提示': '；'.join(f['t'] for f in d['flags']) or None,
+        '核对记录': '；'.join(f"{v['c']}：{v['r']}（{v['d']}）" for v in d['verified']) or None,
+    })
+pd.DataFrame(rows).to_csv(os.path.join(DATA_DIR, '线路数据_清洗版.csv'), index=False, encoding='utf-8-sig')
+
+# ---------- 对外全量下载 ----------
+os.makedirs(DL_DIR, exist_ok=True)
+with open(os.path.join(DATA_DIR, '线路数据_清洗版.csv'), 'rb') as src, \
+        open(os.path.join(DL_DIR, 'lines.csv'), 'wb') as dst:
+    dst.write(src.read())
+with open(os.path.join(DL_DIR, 'lines.json'), 'w', encoding='utf-8', newline='\n') as f:
+    json.dump({'meta': meta, 'lines': lines}, f, ensure_ascii=False, indent=1)
+    f.write('\n')
+
+# ---------- 待核实清单 ----------
+LEVEL_LABEL = {'warn': '高', 'check': '中', 'info': '低'}
+rev = []
+for d in lines:
+    fs = [f for f in d['flags'] if f['l'] in ('warn', 'check') and not f.get('v')]
+    if not fs:
+        continue
+    fs.sort(key=lambda f: {'warn': 0, 'check': 1, 'info': 2}[f['l']])
+    rev.append({
+        '优先级': 'P1' if d['review'] == 1 else 'P2',
+        '线网': d['net'], '线路': d['name'], '城市': d['city'],
+        '问题类型': '、'.join(sorted({f['c'] for f in fs})),
+        '具体问题': '；'.join(f['t'] for f in fs),
+        '现有数据': f"编组{d['cars'] or '空'} / 时速{d['speed'] or '空'} / {d['length'] or '空'}km / {d['stations'] or '空'}站 / {d['trains'] or '空'}列",
+        '备注': d['note'],
+        '核对线索': '；'.join(f['h'] for f in fs if f.get('h')) or None,
+        '建议核对': '运营方官网与开通新闻稿 → 中国城市轨道交通协会年度统计 → 维基百科条目（交叉比对）',
+    })
+rev.sort(key=lambda x: (x['优先级'], x['线网'], x['线路']))
+REVIEW_COLS = ['优先级', '线网', '线路', '城市', '问题类型', '具体问题', '现有数据', '备注', '核对线索', '建议核对']
+pd.DataFrame(rev, columns=REVIEW_COLS).to_csv(
+    os.path.join(DATA_DIR, '待核实清单.csv'), index=False, encoding='utf-8-sig')
+
+with open(os.path.join(DATA_DIR, '构建统计.json'), 'w', encoding='utf-8') as f:
+    json.dump({'meta': meta, 'review': len(rev)}, f, ensure_ascii=False, indent=1)
+print('lines', len(lines), 'review', len(rev))
+print('ids', len(ID_MAP), 'slug')

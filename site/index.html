@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轨道数据 · 全国城市轨道交通线路图谱</title>
+<meta name="description" content="一份个人整理的中国城市轨道交通线路数据库：338 条线路、43 个线网，可按城市、编组、时速、自动化等级筛选，并逐条标注数据缺口与待核实项。">
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="轨道数据 · 全国城市轨道交通线路图谱">
+<meta property="og:description" content="338 条线路、43 个线网的个人整理数据库；可筛选、可下载，逐条标注数据缺口。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/overview" aria-label="返回概览">
+    <!-- 预留 logo 位：作者设计好 SVG 后替换这个空槽 -->
+    <span class="brand-slot" aria-hidden="true"></span>
+    <span class="brand-text"><b>轨道数据</b><small>China Metro Atlas</small></span>
+  </a>
+  <nav class="tabs" id="tabs" aria-label="主导航">
+    <button class="tab active" data-view="overview">概览</button>
+    <button class="tab" data-view="nets">线网</button>
+    <button class="tab" data-view="lines">线路库</button>
+    <button class="tab" data-view="data">数据说明</button>
+  </nav>
+  <div class="top-tools">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="globalSearch" type="search" placeholder="搜索线路、城市、特点，或提问" title="搜索线路、城市、线路特点，或输入一句提问" autocomplete="off" aria-label="搜索线路、城市、线路特点，或输入一句提问">
+      <span class="kbd">/</span>
+    </label>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 概览 ================= -->
+  <section class="view active" id="view-overview">
+    <div class="hero">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lede" id="heroLead"></p>
+      <div class="hero-meta">
+        <span class="chip"><i></i><b id="heroNets">43</b> 个线网</span>
+        <span class="chip"><i></i><b id="heroCities">54</b> 座城市</span>
+        <span class="chip"><i></i><b id="heroLength">约 1.2 万</b> km</span>
+        <span class="chip"><i></i><b id="heroStations">约 7,600</b> 座车站</span>
+      </div>
+      <div class="cta-row">
+        <button class="btn primary" data-goto="lines">进入线路库 →</button>
+        <button class="btn ghost" data-goto="about">先看统计口径</button>
+      </div>
+    </div>
+
+    <div class="stats" id="statGrid"></div>
+    <p class="caveat">里程与车站为逐条线路的简单相加：共线、贯通区段与换乘站会重复计入，因此不等于任何官方口径的“运营总里程”。</p>
+
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Structure</p>
+        <h2>先看结构</h2>
+        <p class="section-note">编组、时速、自动化、性质四个维度，基本能描述一条线在中国地铁里的位置。</p>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="panel">
+        <div class="panel-head"><h3>线网规模 · 运营里程</h3><span>TOP 12 / km</span></div>
+        <div id="chartNets"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>编组构成</h3><span>BY 编组</span></div>
+        <div id="chartCars"></div>
+      </div>
+    </div>
+
+    <div class="grid three" style="margin-top:16px">
+      <div class="panel">
+        <div class="panel-head"><h3>自动化等级</h3><span>GOA</span></div>
+        <div id="chartGoa"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>最高运营时速</h3><span>km/h</span></div>
+        <div id="chartSpeed"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>线路性质分布</h3><span>主标签</span></div>
+        <div id="chartKinds"></div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="panel">
+        <div class="panel-head"><h3>里程 × 车站数</h3><span>虚线为平均站间距</span></div>
+        <div id="chartScatter"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>数据状态</h3><span>FIELD COMPLETENESS</span></div>
+        <div id="healthPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 线网 ================= -->
+  <section class="view" id="view-nets">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Networks</p>
+        <h2>43 个线网</h2>
+        <p class="section-note">跨市线路归入同一个“线网”（如南京都市圈含宁马、宁滁、宁句）。点击任意线网筛选线路库。</p>
+        <p class="section-note">彩色条是线路性质构成：按每条线路的主性质统计，一条线只计一次；悬停可看条数和合计里程，点某一段进入线路库筛选。</p>
+      </div>
+    </div>
+    <div class="net-grid" id="netGrid"></div>
+  </section>
+
+  <!-- ================= 线路库 ================= -->
+  <section class="view" id="view-lines">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Database</p>
+        <h2>线路库</h2>
+        <p class="section-note">点表头排序，点行看详情。筛选条件会同步到地址栏，可以直接分享给朋友。</p>
+      </div>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="filter-row filter-row-selects">
+        <div class="field ms-field" data-ms="nets">
+          <span class="ms-label" id="fNetLabel">线网</span>
+          <button class="ms-btn" type="button" id="fNet" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fNetLabel">全部</button>
+        </div>
+        <div class="field ms-field" data-ms="kinds">
+          <span class="ms-label" id="fKindLabel">性质</span>
+          <button class="ms-btn" type="button" id="fKind" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fKindLabel">全部</button>
+        </div>
+        <div class="field ms-field" data-ms="goas">
+          <span class="ms-label" id="fGoaLabel">自动化</span>
+          <button class="ms-btn" type="button" id="fGoa" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fGoaLabel">全部</button>
+        </div>
+        <div class="field ms-field" data-ms="speeds">
+          <span class="ms-label" id="fSpeedLabel">时速</span>
+          <button class="ms-btn" type="button" id="fSpeed" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fSpeedLabel">全部</button>
+        </div>
+        <div class="field ms-field" data-ms="tags">
+          <span class="ms-label" id="fTagLabel">特点</span>
+          <button class="ms-btn" type="button" id="fTag" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fTagLabel">全部</button>
+        </div>
+      </div>
+      <div class="filter-row filter-row-inputs">
+        <div class="field field-cars">
+          <label for="fCars">编组</label>
+          <input id="fCars" type="search" placeholder="请输入，例如：市域8A" autocomplete="off" aria-label="按编组筛选，例如市域8A">
+        </div>
+        <div class="field spacing-field" id="spacingField">
+          <label for="fSpacingMin">站距</label>
+          <input id="fSpacingMin" class="spacing-num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="不限" aria-label="平均站间距下界（km）">
+          <span class="range-sep">–</span>
+          <input id="fSpacingMax" class="spacing-num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="不限" aria-label="平均站间距上界（km）">
+          <span class="unit">km</span>
+        </div>
+        <div class="toolbar-end">
+          <span class="count" id="lineCount"></span>
+          <span class="sel-hint" id="selHint" hidden></span>
+          <button class="filter-chip" id="carGroupHint" type="button" hidden></button>
+          <button class="btn ghost" id="btnExport" title="导出当前筛选结果">导出 CSV</button>
+          <button class="btn ghost" id="btnReset">重置</button>
+        </div>
+      </div>
+    </div>
+    <p class="q-hint" id="qHint"></p>
+    <p class="q-hint" id="spacingHint" hidden></p>
+
+    <div class="table-wrap">
+      <table id="lineTable">
+        <thead>
+          <tr>
+            <th class="sel"><input type="checkbox" id="selAll" aria-label="全选当前筛选结果"></th>
+            <th class="sortable" data-sort="net">线网 / 线路<span class="arrow">▼</span></th>
+            <th class="sortable" data-sort="city">城市<span class="arrow">▼</span></th>
+            <th class="sortable" data-sort="cars">编组<span class="arrow">▼</span></th>
+            <th class="sortable num" data-sort="speed">时速<span class="th-unit">（km/h）</span><span class="arrow">▼</span></th>
+            <th class="sortable num" data-sort="length">里程<span class="th-unit">（km）</span><span class="arrow">▼</span></th>
+            <th class="sortable num" data-sort="stations">车站<span class="th-unit">（座）</span><span class="arrow">▼</span></th>
+            <th class="sortable num" data-sort="spacing">站距<span class="th-unit">（km）</span><span class="arrow">▼</span></th>
+            <th class="sortable num" data-sort="trains">配属列车数<span class="th-unit">（列）</span><span class="arrow">▼</span></th>
+            <th class="sortable" data-sort="goa">自动化<span class="arrow">▼</span></th>
+            <th>性质</th>
+            <th>线路特点</th>
+            <th class="sortable" data-sort="review">状态<span class="arrow">▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="lineTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ================= 关于我们 ================= -->
+  <section class="view" id="view-about">
+    <div class="page-solo">
+      <div class="page-head">
+        <p class="eyebrow">About Me</p>
+      </div>
+      <div class="prose" id="aboutProse"></div>
+    </div>
+  </section>
+
+  <!-- ================= 数据说明 ================= -->
+  <section class="view" id="view-data">
+    <div class="data-layout">
+      <aside class="data-toc" id="dataToc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <nav id="dataTocNav"></nav>
+      </aside>
+      <div class="data-main">
+        <div class="page-head">
+          <p class="eyebrow">Data Notes</p>
+        </div>
+        <div class="prose" id="methodProse"></div>
+        <p class="about-meta" id="dataMeta"></p>
+        <section id="data-quality" class="data-quality">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Data quality</p>
+        <h2 id="reviewTitle">哪些数字先别信</h2>
+        <p class="section-note" id="reviewNote">这里不是错误清单，而是“值得再查一遍”的清单。规则只做提示，最终以运营方公布的数据为准。</p>
+      </div>
+    </div>
+    <div class="rule-grid">
+      <div class="rule"><b><span class="dot" style="background:var(--danger)"></span>自相矛盾</b><p>性质与速度冲突、关键字段缺失。这类基本可以确定有问题。</p></div>
+      <div class="rule"><b><span class="dot" style="background:var(--warn)"></span>与同类不一致</b><p>站间距、配车密度明显偏离同类线路。多数是统计口径差异，也可能是抄错。</p></div>
+      <div class="rule"><b><span class="dot" style="background:var(--dim)"></span>字段缺失</b><p>配车数、编组、里程等字段为空。不是错误，但会让汇总失真。</p></div>
+    </div>
+    <p class="caveat" id="reviewSummary" style="margin-bottom:14px"></p>
+    <div class="review-list" id="reviewList"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 联系我们 ================= -->
+  <section class="view" id="view-contact">
+    <div class="page-solo">
+      <div class="page-head">
+        <p class="eyebrow">Contact</p>
+      </div>
+      <div class="prose" id="contactProse"></div>
+    </div>
+  </section>
+
+  <!-- ================= 版权与使用 ================= -->
+  <section class="view" id="view-copyright">
+    <div class="page-solo">
+      <div class="page-head">
+        <p class="eyebrow">Copyright</p>
+      </div>
+      <div class="prose" id="copyrightProse"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <b>轨道数据</b>
+      <span><span id="footTotal">338</span> 条线路 / <span id="footNets">43</span> 个线网 / <span id="footCities">54</span> 座城市</span>
+    </div>
+    <div class="foot-links">全量数据：<a id="dlCsv" href="download/lines.csv" download>CSV</a> · <a id="dlJson" href="download/lines.json" download>JSON</a></div>
+    <div class="foot-note">
+      <span>个人整理，非官方数据</span>
+      <a id="footAbout" href="#/about">关于我们</a>
+      <a id="footContact" href="#/contact">联系我们</a>
+      <a id="footCopyright" href="#/copyright">版权与使用</a>
+      <span>文字 CC BY-NC-SA 4.0</span>
+      <span>数据截至 2026 年 12 月</span>
+      <span>最后更新 2026-12-04</span>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="线路详情" aria-hidden="true"></aside>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

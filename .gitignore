@@ -1,0 +1,11 @@
+# 临时文件与不参与版本控制的内容
+.scratch/
+.scratch-*
+__pycache__/
+*.pyc
+*.log
+Thumbs.db
+.DS_Store
+
+# 本地回滚快照（如果以后启用）
+revisions/

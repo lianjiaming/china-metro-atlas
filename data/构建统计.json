@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "generated": "2026-11-29",
+  "source": "飞书多维表格《全国地铁数据整理》",
+  "total": 338,
+  "netCount": 43,
+  "cityCount": 54,
+  "length": 12450.5,
+  "stations": 7615,
+  "trains": 13927,
+  "netSharedTrains": {
+   "金华": 50
+  },
+  "goa4": 56,
+  "goa3": 15,
+  "goaNA": 1,
+  "review1": 0,
+  "review2": 0,
+  "confA": 330,
+  "confB": 8,
+  "confC": 0,
+  "verified": 14,
+  "verifiedFlags": 10,
+  "fixups": 9,
+  "missing": {}
+ },
+ "review": 0
+}

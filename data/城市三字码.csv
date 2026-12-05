@@ -1,0 +1,47 @@
+﻿城市,城市码,三字码,来源,状态,备注
+北京,1100,bjs,三字城市码,confirmed,直辖市主段（00 市级，01 区级）
+天津,1200,tsn,三字城市码,confirmed,直辖市主段（00 市级，01 区级）
+滨海新区,1205,bhx,用户指定,confirmed,天津滨海段（非独立城市），Z4/B1/Z2 使用
+上海,3100,sha,三字城市码,confirmed,直辖市主段（00 市级，01 区级）
+重庆,5000,ckg,三字城市码,confirmed,直辖市主段（00 市级，01 区级）
+广州,4401,can,三字城市码,confirmed,
+佛山,4406,fuo,用户指定,confirmed,只用fuo
+深圳,4403,szx,三字城市码,confirmed,
+东莞,4419,dgm,城市三字码（非机场）,confirmed,
+南京,3201,nkg,三字城市码,confirmed,
+苏州,3205,szv,三字城市码,confirmed,
+无锡,3202,wux,三字城市码,confirmed,
+常州,3204,czx,三字城市码,confirmed,
+徐州,3203,xuz,三字城市码,confirmed,
+南通,3206,ntg,三字城市码,confirmed,
+杭州,3301,hgh,三字城市码,confirmed,
+宁波,3302,ngb,三字城市码,confirmed,
+温州,3303,wnz,三字城市码,confirmed,
+台州,3310,hyn,三字城市码,confirmed,
+绍兴,3306,sxg,用户选择（UN/LOCODE）,confirmed,用户选SXG；RNX为机场码备用
+金华,3307,jha,用户选择（UN/LOCODE）,confirmed,用户选JHA；YIW为机场码备用
+合肥,3401,hfe,三字城市码,confirmed,
+芜湖,3402,wha,三字城市码,confirmed,
+石家庄,1301,sjw,三字城市码,confirmed,
+太原,1401,tyn,三字城市码,confirmed,
+呼和浩特,1501,het,三字城市码,confirmed,
+济南,3701,tna,三字城市码,confirmed,
+青岛,3702,tao,三字城市码,confirmed,
+沈阳,2101,she,三字城市码,confirmed,
+大连,2102,dlc,三字城市码,confirmed,
+长春,2201,cgq,三字城市码,confirmed,
+哈尔滨,2301,hrb,三字城市码,confirmed,
+福州,3501,foc,三字城市码,confirmed,
+厦门,3502,xmn,三字城市码,confirmed,
+南昌,3601,khn,三字城市码,confirmed,
+郑州,4101,cgo,三字城市码,confirmed,
+洛阳,4103,lya,三字城市码,confirmed,
+长沙,4301,csx,三字城市码,confirmed,
+南宁,4501,nng,三字城市码,confirmed,
+贵阳,5201,kwe,三字城市码,confirmed,
+昆明,5301,kmg,三字城市码,confirmed,
+兰州,6201,lhw,三字城市码,confirmed,
+乌鲁木齐,6501,urc,三字城市码,confirmed,
+西安,6101,xiy,IATA,confirmed,XIY；SIA 是 UN/LOCODE 机场码，不采用
+武汉,4201,wuh,三字城市码,confirmed,
+成都,5101,ctu,三字城市码,confirmed,
