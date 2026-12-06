@@ -19,9 +19,9 @@
   "confA": 330,
   "confB": 8,
   "confC": 0,
-  "verified": 23,
-  "verifiedFlags": 19,
-  "fixups": 25,
+  "verified": 24,
+  "verifiedFlags": 20,
+  "fixups": 26,
   "missing": {}
  },
  "lines": [
@@ -3561,7 +3561,7 @@
    "goaNA": false,
    "pids": "LCD",
    "note": null,
-   "gripe": null,
+   "gripe": "支线与主线编组不同也是牛逼",
    "cities": [
     "深圳"
    ],
@@ -3591,8 +3591,26 @@
    "carsVariant": "B",
    "kindMain": "区域线",
    "spacing": 1.89,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "吐槽 空 → 支线与主线编组不同也是牛逼。本地快速修正"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "吐槽 空 → 支线与主线编组不同也是牛逼。本地快速修正",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
