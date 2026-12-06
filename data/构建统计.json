@@ -5,13 +5,13 @@
   "total": 338,
   "netCount": 43,
   "cityCount": 54,
-  "length": 12450.5,
+  "length": 12452.8,
   "stations": 7615,
   "trains": 13927,
   "netSharedTrains": {
    "金华": 50
   },
-  "goa4": 60,
+  "goa4": 61,
   "goa3": 15,
   "goaNA": 1,
   "review1": 0,
@@ -19,9 +19,9 @@
   "confA": 330,
   "confB": 8,
   "confC": 0,
-  "verified": 18,
-  "verifiedFlags": 14,
-  "fixups": 19,
+  "verified": 23,
+  "verifiedFlags": 19,
+  "fixups": 25,
   "missing": {}
  },
  "review": 0

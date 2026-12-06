@@ -5,13 +5,13 @@
   "total": 338,
   "netCount": 43,
   "cityCount": 54,
-  "length": 12450.5,
+  "length": 12452.8,
   "stations": 7615,
   "trains": 13927,
   "netSharedTrains": {
    "金华": 50
   },
-  "goa4": 60,
+  "goa4": 61,
   "goa3": 15,
   "goaNA": 1,
   "review1": 0,
@@ -19,9 +19,9 @@
   "confA": 330,
   "confB": 8,
   "confC": 0,
-  "verified": 18,
-  "verifiedFlags": 14,
-  "fixups": 19,
+  "verified": 23,
+  "verifiedFlags": 19,
+  "fixups": 25,
   "missing": {}
  },
  "lines": [
@@ -6857,7 +6857,7 @@
    "city": "重庆",
    "cars": "6B",
    "speed": 100,
-   "length": 67.75,
+   "length": 70.03,
    "stations": 32,
    "trains": 64,
    "maker": "长客",
@@ -6895,9 +6895,27 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "干线",
-   "spacing": 2.19,
-   "flags": [],
-   "verified": [],
+   "spacing": 2.26,
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "运营里程 67.75 → 70.03。不懂为啥会有这个误差"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "运营里程 67.75 → 70.03。不懂为啥会有这个误差",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -11301,7 +11319,7 @@
    "slug": "hyn-051",
    "city": "台州",
    "cars": "市域4D",
-   "speed": 80,
+   "speed": 140,
    "length": 52.4,
    "stations": 15,
    "trains": 31,
@@ -11338,8 +11356,26 @@
    "carsVariant": "D",
    "kindMain": "市郊（域）线",
    "spacing": 3.74,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "最高运营时速 80 → 140。显然笔误"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "最高运营时速 80 → 140。显然笔误",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -12741,7 +12777,7 @@
    "slug": "bhx-004",
    "city": "天津",
    "cars": "6A",
-   "speed": 80,
+   "speed": 120,
    "length": 23.8,
    "stations": 10,
    "trains": 12,
@@ -12778,8 +12814,26 @@
    "carsVariant": "A",
    "kindMain": "区域线",
    "spacing": 2.64,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "最高运营时速 80 → 120。本地快速修正"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "最高运营时速 80 → 120。本地快速修正",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -14967,7 +15021,7 @@
    "slug": "cgq-008",
    "city": "长春",
    "cars": "6C",
-   "speed": 80,
+   "speed": 70,
    "length": 13.3,
    "stations": 12,
    "trains": 17,
@@ -15004,8 +15058,26 @@
    "carsVariant": "C",
    "kindMain": "区域线",
    "spacing": 1.21,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "最高运营时速 80 → 70。34都是70 他显然也是（）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "最高运营时速 80 → 70。34都是70 他显然也是（）",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -16642,11 +16714,11 @@
    "stations": 27,
    "trains": 20,
    "maker": "四方",
-   "goa": "GoA2",
+   "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
    "note": null,
-   "gripe": null,
+   "gripe": "竟然是GoA4吗。。。好厉害",
    "cities": [
     "郑州",
     "许昌"
@@ -16677,8 +16749,26 @@
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
    "spacing": 2.58,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "自动化运行程度 GoA2 → GoA4；吐槽 空 → 竟然是GoA4吗。。。好厉害。本地快速修正"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "自动化运行程度 GoA2 → GoA4；吐槽 空 → 竟然是GoA4吗。。。好厉害。本地快速修正",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
