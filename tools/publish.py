@@ -67,17 +67,22 @@ def main():
 
     run(['git', 'add', '-A'], cwd=PUB)
     status = run(['git', 'status', '--porcelain'], cwd=PUB)[1].strip()
-    if not status:
-        print('没有需要提交的改动。')
-        if not args.allow_empty:
+    if status:
+        if args.dry_run:
+            print(status)
+            print('dry-run：没有提交、没有推送。')
             return 0
-    if args.dry_run:
-        print(status)
-        print('dry-run：没有提交、没有推送。')
-        return 0
+        run(['git', 'commit', '-q', '-m', args.message], cwd=PUB)
+        print('已提交：' + args.message)
+    else:
+        print('没有需要提交的改动。')
+        if args.dry_run:
+            print('dry-run：没有提交、没有推送。')
+            return 0
+        # 上一次 push 失败时，本地发布库会留下未推送的提交；
+        # 不能因为“没有新改动”就直接返回，否则重试永远不会 push。
+        print('检查本地是否有待推送的发布提交…')
 
-    run(['git', 'commit', '-q', '-m', args.message], cwd=PUB)
-    print('已提交：' + args.message)
     rc, out = run(['git', 'push', 'origin', 'main'], cwd=PUB, check=False)
     tail = [l for l in out.splitlines() if l.strip()][-3:]
     print('\n'.join(tail))
