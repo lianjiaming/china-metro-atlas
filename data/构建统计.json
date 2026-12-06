@@ -11,7 +11,7 @@
   "netSharedTrains": {
    "金华": 50
   },
-  "goa4": 56,
+  "goa4": 60,
   "goa3": 15,
   "goaNA": 1,
   "review1": 0,
@@ -19,9 +19,9 @@
   "confA": 330,
   "confB": 8,
   "confC": 0,
-  "verified": 14,
-  "verifiedFlags": 10,
-  "fixups": 9,
+  "verified": 18,
+  "verifiedFlags": 14,
+  "fixups": 19,
   "missing": {}
  },
  "review": 0

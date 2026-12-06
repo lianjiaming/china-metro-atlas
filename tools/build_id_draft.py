@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "全国地铁数据整理_数据表_表格.csv"
+OVERLAY = ROOT / "data" / "新增线路.csv"
 CITY_SRC = ROOT / "data" / "城市三字码.csv"
 NET_SRC = ROOT / "data" / "线网城市码段.csv"
 LEDGER_SRC = ROOT / "data" / "线路槽位.csv"
@@ -227,6 +228,14 @@ def main():
     ledger = load_ledger()
     source_rows = read_rows(SRC)
     source_rows = [r for r in source_rows if (r.get("所属线网") or "").strip()]
+    if OVERLAY.exists():
+        extra = [r for r in read_rows(OVERLAY) if (r.get("所属线网") or "").strip()]
+        if extra:
+            raise SystemExit(
+                "检测到 data/新增线路.csv 有本地新增线路。\n"
+                "新增线路的映射由 GUI 维护；本脚本重新生成会覆盖手工 ID，已停止。\n"
+                "如需改已有线路，请用 tools/gui/app.py。"
+            )
 
     rows = []
     for idx, r in enumerate(source_rows, start=2):

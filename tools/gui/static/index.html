@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="gui-token" content="__GUI_TOKEN__">
+<title>线路编辑器 v0.4（G004）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><b>线路编辑器</b><small>v0.4（G004）</small></span>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="工作区">
+    <button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="library">线路库</button>
+    <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="add">新增线路</button>
+    <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="maint">维护</button>
+  </nav>
+
+  <div class="top-meta">
+    <span class="commit-chip" id="commitChip" title="当前工作区提交">commit —</span>
+    <span class="health-badge" id="healthBadge" data-level="unknown" title="数据健康状态">检查中…</span>
+    <a class="btn sm site-link" id="siteLink" href="/site/index.html" target="_blank" rel="noopener">打开本地站点 ↗</a>
+  </div>
+</header>
+
+<main>
+  <div id="pendingBanner" class="pending-banner" role="status" hidden>
+    <span class="pending-dot" aria-hidden="true"></span>
+    <p>有仅保存未重建的修改，请到维护页及时重建，否则站点仍是旧数据。</p>
+    <button class="btn sm" data-action="goto-rebuild">去维护页重建</button>
+  </div>
+
+  <div id="globalError" class="global-error" hidden></div>
+
+  <!-- ================= 线路库 ================= -->
+  <section class="view active" id="view-library" role="tabpanel" aria-label="线路库">
+    <div class="toolbar">
+      <label class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="lineSearch" type="search" placeholder="搜索线名 / 线网 / 城市 / uid / slug" autocomplete="off" aria-label="搜索线名、线网、城市、uid、slug">
+      </label>
+      <select id="filterNet" class="ctl" aria-label="按线网筛选"><option value="">全部线网</option></select>
+      <select id="filterCity" class="ctl" aria-label="按城市筛选"><option value="">全部城市</option></select>
+      <select id="filterOrigin" class="ctl" aria-label="按来源筛选">
+        <option value="">全部来源</option>
+        <option value="source">源表</option>
+        <option value="local">本地新增</option>
+      </select>
+      <label class="check"><input type="checkbox" id="filterFixup"> 只看含本地修订</label>
+      <button class="btn sm ghost" data-action="reset-filters">重置</button>
+      <a class="btn sm site-link" href="/site/index.html" target="_blank" rel="noopener">打开本地站点 ↗</a>
+    </div>
+
+    <div class="lib-layout">
+      <div class="lib-list">
+        <div class="list-meta">
+          <span id="listCount" class="mono">加载中…</span>
+          <span class="dim">点击行打开右侧编辑器</span>
+        </div>
+        <div class="table-wrap">
+          <table class="lines-table">
+            <thead>
+              <tr>
+                <th>线路</th>
+                <th>线网</th>
+                <th>城市</th>
+                <th class="th-num">里程<span class="unit">km</span></th>
+                <th class="th-num">车站</th>
+                <th class="th-num">配属</th>
+                <th>编组</th>
+                <th>uid / slug</th>
+                <th>来源</th>
+                <th>修订</th>
+              </tr>
+            </thead>
+            <tbody id="lineBody">
+              <tr><td colspan="10" class="empty">正在加载线路数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="editor" id="editor" aria-label="线路编辑器" aria-live="polite">
+        <div class="editor-empty">
+          <span class="empty-mark" aria-hidden="true"></span>
+          <b>尚未选择线路</b>
+          <p>在左侧线路表点击任意一行，在这里编辑字段、预检差异并保存。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 新增线路 ================= -->
+  <section class="view" id="view-add" role="tabpanel" aria-label="新增线路">
+    <div class="add-layout">
+      <div class="panel add-panel">
+        <div class="panel-head">
+          <h2>新增线路</h2>
+          <span>先预检，确认无误后保存并重建或保存并发布；连续改多条可先仅保存，最后重建一次</span>
+        </div>
+
+        <div class="form-grid three">
+          <label class="field">
+            <span class="k">线网 <i class="req">*</i></span>
+            <select id="addNet" class="ctl"><option value="">请选择线网</option></select>
+          </label>
+          <label class="field">
+            <span class="k">线路名称 <i class="req">*</i></span>
+            <input id="addName" class="inp" type="text" placeholder="如：1 号线 / S1 线" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="k">所在城市 <i class="req">*</i></span>
+            <input id="addCity" class="inp" type="text" placeholder="如：南京，马鞍山" autocomplete="off">
+            <span class="field-hint">多个城市用中文逗号（，）分隔</span>
+          </label>
+        </div>
+
+        <h3 class="sub-h">源表字段</h3>
+        <p class="hint multi-hint">多值字段用中文逗号（，）；/ 只用于页面展示，不写进 CSV。</p>
+        <div class="form-grid three" id="addFields"></div>
+
+        <h3 class="sub-h">提交信息</h3>
+        <div class="form-grid">
+          <label class="field">
+            <span class="k">修订说明 <span class="rec-tag">推荐</span></span>
+            <textarea id="addNote" class="inp" rows="2" placeholder="可选：笔误 / 讨论共识 / 来源说明"></textarea>
+          </label>
+          <label class="field">
+            <span class="k">来源标题 <span class="rec-tag">推荐</span></span>
+            <input id="addSourceTitle" class="inp" type="text" placeholder="可选：有网页来源时填写">
+          </label>
+          <label class="field">
+            <span class="k">来源 URL <span class="rec-tag">推荐</span></span>
+            <input id="addSourceUrl" class="inp" type="url" placeholder="可选" autocomplete="off">
+          </label>
+          <p class="hint meta-hint">可留空；明显笔误或讨论共识会记为‘本地快速修正’。</p>
+        </div>
+
+        <div class="form-error" id="addFormError" hidden></div>
+
+        <div class="actions">
+          <button class="btn" data-action="add-preview">预检</button>
+          <button class="btn" data-action="add-save-only" title="只保存数据，不重建站点；之后请到维护页重建">仅保存</button>
+          <button class="btn" data-action="add-save">保存并重建</button>
+          <button class="btn primary" data-action="add-publish">保存并发布</button>
+          <a class="btn sm site-link" href="/site/index.html" target="_blank" rel="noopener">打开本地站点 ↗</a>
+        </div>
+
+        <div id="addResult" class="preview-box"></div>
+      </div>
+
+      <aside class="panel id-panel">
+        <div class="panel-head">
+          <h2>ID 预分配</h2>
+          <span id="idRuleHint">填写后实时计算</span>
+        </div>
+        <dl class="id-list">
+          <div class="id-row"><dt>城市段</dt><dd class="mono" id="idCityCode">—</dd></div>
+          <div class="id-row"><dt>三字码</dt><dd class="mono" id="idCitySlug">—</dd></div>
+          <div class="id-row"><dt>线路号</dt><dd class="mono" id="idLineNo">—</dd></div>
+          <div class="id-row"><dt>槽位</dt><dd class="mono" id="idSlot">—</dd></div>
+          <div class="id-row"><dt>内部 ID</dt><dd class="mono" id="idUid">—</dd></div>
+          <div class="id-row"><dt>外部短码</dt><dd class="mono" id="idSlug">—</dd></div>
+          <div class="id-row"><dt>规则</dt><dd id="idRule">—</dd></div>
+        </dl>
+
+        <label class="check adv-toggle"><input type="checkbox" id="advToggle"> 高级模式（手填 ID 组成）</label>
+        <div class="form-grid two adv-fields" id="advFields" hidden>
+          <label class="field"><span class="k">cityCode</span><input id="advCityCode" class="inp mono" type="text" placeholder="4 位城市段"></label>
+          <label class="field"><span class="k">citySlug</span>
+            <input id="advCitySlug" class="inp mono" type="text" placeholder="bjs" maxlength="3" pattern="[a-z]{3}" autocomplete="off">
+            <span class="field-hint">3 位小写字母，如 bjs</span>
+          </label>
+          <label class="field"><span class="k">slot</span><input id="advSlot" class="inp mono" type="text" placeholder="槽位"></label>
+          <label class="field"><span class="k">ledgerType</span><input id="advLedgerType" class="inp mono" type="text" placeholder="账本类型"></label>
+        </div>
+
+        <div class="id-conflicts" id="idConflicts" hidden></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 维护 ================= -->
+  <section class="view" id="view-maint" role="tabpanel" aria-label="维护">
+    <div class="maint-tools">
+      <div>
+        <h1 class="view-title">维护</h1>
+        <p class="view-sub">数据健康、GUI 操作、快照与构建日志</p>
+      </div>
+      <div class="tool-actions">
+        <button class="btn sm ghost" data-action="refresh">刷新</button>
+        <span class="pending-inline" id="rebuildPendingHint" hidden>有仅保存未重建的修改</span>
+        <button class="btn sm" data-action="pipeline">重建</button>
+        <button class="btn sm" data-action="baseline">接受当前数据为基线</button>
+        <a class="btn sm site-link" href="/site/index.html" target="_blank" rel="noopener">打开本地站点 ↗</a>
+      </div>
+    </div>
+
+    <div class="panel pending-panel" id="pendingPanel" hidden>
+      <div class="panel-head">
+        <h2>待重建</h2>
+        <span>仅保存未重建</span>
+      </div>
+      <div class="pending-body">
+        <p class="pending-warn">有仅保存未重建的修改，请及时重建，否则站点仍是旧数据。</p>
+        <dl class="kv pending-kv">
+          <div><dt>操作</dt><dd id="pendingAction">—</dd></div>
+          <div><dt>时间</dt><dd class="mono" id="pendingTime">—</dd></div>
+          <div><dt>操作 ID</dt><dd class="mono" id="pendingOpid">—</dd></div>
+          <div><dt>摘要</dt><dd id="pendingSummary">—</dd></div>
+        </dl>
+        <p class="hint">待重建期间发布会被后端拒绝；请先重建再发布。</p>
+      </div>
+    </div>
+
+    <div class="maint-top">
+      <div class="panel health-card">
+        <div class="panel-head">
+          <h2>数据健康</h2>
+          <button class="btn xs ghost" data-action="health">重检</button>
+        </div>
+        <div id="healthCardBody" class="health-body">
+          <div class="health-line"><span class="level-dot" data-level="unknown"></span><b>加载中…</b></div>
+        </div>
+      </div>
+
+      <div class="counts">
+        <div class="count"><span class="k">总条数</span><span class="v" id="countTotal">—</span></div>
+        <div class="count"><span class="k">源表</span><span class="v" id="countSource">—</span></div>
+        <div class="count"><span class="k">本地新增</span><span class="v" id="countLocal">—</span></div>
+        <div class="count"><span class="k">手工修订</span><span class="v" id="countFixup">—</span></div>
+      </div>
+    </div>
+
+    <div class="panel publish-panel">
+      <div class="panel-head">
+        <h2>发布到 GitHub Pages</h2>
+        <span>推送当前已提交状态，发布失败不回滚本地数据</span>
+      </div>
+      <div class="publish-body">
+        <div class="publish-status" id="publishStatus" data-level="unknown">
+          <span class="level-dot" data-level="unknown"></span>
+          <b>本次会话尚未发布</b>
+        </div>
+        <dl class="kv publish-kv">
+          <div><dt>线上地址</dt><dd><a id="publishLiveLink" href="https://metro.jimmylianqwq.top/" target="_blank" rel="noopener">https://metro.jimmylianqwq.top/</a></dd></div>
+          <div><dt>最近发布提交</dt><dd class="mono" id="publishCommit">—</dd></div>
+          <div><dt>提交信息</dt><dd id="publishMessage">—</dd></div>
+        </dl>
+        <div class="tool-actions publish-actions">
+          <button class="btn sm primary" data-action="publish">发布到 GitHub</button>
+          <span class="hint">工作区有未提交修改或缺少发布目录时会被后端拒绝，按提示处理后重试。</span>
+        </div>
+        <p class="hint pending-publish-hint" id="publishPendingHint" hidden>存在仅保存未重建的修改，发布会被后端拒绝；请先重建。</p>
+        <div class="publish-error" id="publishError" hidden></div>
+        <details class="log-panel" id="publishLogBox" hidden>
+          <summary>最近发布日志（尾部）</summary>
+          <pre id="publishLog">—</pre>
+        </details>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>最近 GUI 操作</h2>
+        <span>撤销会按快照恢复受影响文件</span>
+      </div>
+      <div class="table-wrap compact">
+        <table class="ops-table">
+          <thead>
+            <tr>
+              <th>操作 ID</th>
+              <th>时间</th>
+              <th>动作</th>
+              <th>对象</th>
+              <th>摘要</th>
+              <th>说明 / 原因</th>
+              <th>提交</th>
+              <th>撤销</th>
+            </tr>
+          </thead>
+          <tbody id="opsBody">
+            <tr><td colspan="8" class="empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="maint-two">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>快照</h2>
+          <span>恢复前会二次确认</span>
+        </div>
+        <div class="backup-list" id="backupList"><p class="hint">加载中…</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>构建日志</h2>
+          <span class="build-status" id="buildStatus">—</span>
+        </div>
+        <details class="log-panel" id="buildDetails">
+          <summary>展开 / 收起日志</summary>
+          <pre id="buildLog">—</pre>
+        </details>
+      </div>
+    </div>
+
+    <div class="maint-two">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>下一步命令</h2>
+          <span>可复制到终端</span>
+        </div>
+        <div class="cmd-list" id="cmdList"><p class="hint">加载中…</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>其他操作</h2>
+          <span>维护接口</span>
+        </div>
+        <p class="hint">「吸收源表」把根 CSV 中已有字段的人工修改吸收为本地修订（includeReferenceChanges=false）。「移除本地新增」只对来源为本地新增的线路生效。</p>
+        <label class="field other-op-field">
+          <span class="k">本地新增线路</span>
+          <select id="removeLocalSelect" class="ctl"><option value="">暂无本地新增线路</option></select>
+        </label>
+        <div class="tool-actions">
+          <button class="btn sm ghost" data-action="absorb">吸收源表</button>
+          <button class="btn sm ghost" data-action="remove">移除本地新增</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="maintResult" class="maint-result"></div>
+  </section>
+</main>
+
+<div class="modal" id="undoDialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="undoDialogTitle">
+    <div class="modal-head">
+      <h2 id="undoDialogTitle">撤销操作</h2>
+      <button class="editor-close" data-action="undo-cancel" title="关闭（Esc）" aria-label="关闭撤销对话框">×</button>
+    </div>
+    <div class="modal-body">
+      <dl class="kv">
+        <div><dt>操作 ID</dt><dd class="mono" id="undoOpId">—</dd></div>
+      </dl>
+      <label class="field">
+        <span class="k">撤销原因（可选）</span>
+        <textarea id="undoReason" class="inp" rows="3" placeholder="可选：为什么撤销这次操作"></textarea>
+      </label>
+      <p class="hint">撤销会按快照恢复受影响文件；原因会记入操作记录。</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-action="undo-cancel">取消</button>
+      <button class="btn danger" data-action="undo-confirm">确认撤销</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<noscript><p class="noscript">线路编辑器需要启用 JavaScript。</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>

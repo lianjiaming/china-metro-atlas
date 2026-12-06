@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "全国地铁数据整理_数据表_表格.csv"
+OVERLAY = ROOT / "data" / "新增线路.csv"
 MAP = ROOT / "data" / "线路映射_DRAFT.csv"
 CITY = ROOT / "data" / "城市三字码.csv"
 NET = ROOT / "data" / "线网城市码段.csv"
@@ -27,6 +28,12 @@ def rows(path):
 def main():
     errors = []
     src = [r for r in rows(SRC) if (r.get("所属线网") or "").strip()]
+    if OVERLAY.exists():
+        src += [r for r in rows(OVERLAY) if (r.get("所属线网") or "").strip()]
+    src_keys = [(r["所属线网"].strip(), r["线路名称"].strip()) for r in src]
+    if len(src_keys) != len(set(src_keys)):
+        dups = sorted({k for k in src_keys if src_keys.count(k) > 1})
+        errors.append("源表/新增线路重复线网+名称：" + "；".join(f"{a} / {b}" for a, b in dups))
     mapping = rows(MAP)
     cities = {r["城市"].strip(): r for r in rows(CITY)}
     nets = rows(NET)

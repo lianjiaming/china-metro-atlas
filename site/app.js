@@ -27,6 +27,12 @@
   }
   const f2 = v => (v == null ? '—' : (Math.round(v * 100) / 100).toFixed(2));
   const sum = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
+  // R034：多城市统一用 " / " 展示；数据里的 city/cities 不改
+  const cityText = l => {
+    const parts = Array.isArray(l && l.cities) ? l.cities.filter(Boolean) : [];
+    if (parts.length) return parts.join(' / ');
+    return (l && l.city) || '—';
+  };
   const esc = s => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -827,7 +833,7 @@
         </button>
         <div class="mix-head"><span>性质构成</span><span>${stats.length} 类</span></div>
         <div class="mini-mix" role="group" aria-label="${esc(n.name)} 线路性质构成">${segs}</div>
-        <div class="net-cities">${esc(n.cities.join(' · '))}</div>
+        <div class="net-cities">${esc(n.cities.join(' / '))}</div>
       </div>`;
     }).join('');
     $$('#netGrid .net-card').forEach(card => card.addEventListener('click', e => {
@@ -1154,7 +1160,7 @@
       return `<tr data-slug="${esc(l.slug)}" tabindex="-1">
         <td class="sel"><input type="checkbox" data-slug="${esc(l.slug)}"${selected.has(l.slug) ? ' checked' : ''} aria-label="选择 ${esc(l.name)}"></td>
         <td><div class="cell-line"><b>${esc(l.name)}</b><span>${esc(l.net)}</span></div></td>
-        <td>${esc(l.city)}</td>
+        <td>${esc(cityText(l))}</td>
         <td class="cars-cell${is8a ? ' cars-8a' : ''}">${esc(l.cars || '—')}</td>
         <td class="num speed-cell"${l.speed == null ? '' : ` style="color:${speedColor(l.speed)}"`}>${l.speed == null ? '—' : l.speed}</td>
         <td class="num">${l.length == null ? '—' : f2(l.length)}</td>
@@ -1206,7 +1212,7 @@
       return `<div class="review-item" data-slug="${esc(l.slug)}" style="--c:${color}">
         <div class="review-p">${l.review === 1 ? 'P1' : 'P2'}</div>
         <div class="review-main">
-          <b>${esc(l.name)}</b><span class="meta">${esc(l.net)} · ${esc(l.city)}${l.cars ? ' · ' + esc(l.cars) : ''}${l.speed ? ' · ' + l.speed + ' km/h' : ''}</span>
+          <b>${esc(l.name)}</b><span class="meta">${esc(l.net)} · ${esc(cityText(l))}${l.cars ? ' · ' + esc(l.cars) : ''}${l.speed ? ' · ' + l.speed + ' km/h' : ''}</span>
           <p>${esc(main)}</p>
           ${hints.length ? `<p class="review-hint">核对线索：${esc(hints.join('；'))}</p>` : ''}
         </div>
@@ -1281,7 +1287,7 @@
         </div>
 
         <dl class="dl">
-          <dt>所在城市</dt><dd>${esc(l.city || '—')}</dd>
+          <dt>所在城市</dt><dd>${esc(cityText(l))}</dd>
           ${l.carsGroup && l.carsGroup !== l.cars ? `<dt>编组分组</dt><dd>${esc(l.carsGroup)}</dd>` : ''}
           ${l.carsMixed ? `<dt>可编组</dt><dd>${esc((l.carsKeys || []).join(' / '))}</dd>` : ''}
           ${sharedTrains ? `<dt>配属口径</dt><dd>与同线网其他线路共用 ${sharedTrains} 列，单线不重复计</dd>` : ''}
@@ -1658,12 +1664,22 @@
       t.group('线路库');
       t.reset();
       t.eq('表格行数', $$('#lineTableBody tr[data-slug]').length, L.length);
+      const multiLine = L.find(x => (x.cities || []).length > 1);
+      if (multiLine) {
+        const multiCell = document.querySelector(`#lineTableBody tr[data-slug="${multiLine.slug}"] td:nth-child(3)`);
+        t.eq('多城市表格显示 /', multiCell && multiCell.textContent, multiLine.cities.join(' / '));
+      }
       const row = $('#lineTableBody tr[data-slug]');
       const rowLine = L.find(x => x.slug === row.dataset.slug);
       row.click();
       t.ok('点行打开详情并写入 slug URL', $('#drawer').classList.contains('on')
         && location.hash === '#/line/' + rowLine.slug);
       t.ok('详情标题正确', ($('.drawer-title') || {}).textContent === rowLine.name);
+      if (multiLine) {
+        showLine(multiLine.slug, false);
+        const cityDt = Array.from(document.querySelectorAll('#drawer .dl dt')).find(dt => dt.textContent === '所在城市');
+        t.eq('多城市详情显示 /', cityDt && cityDt.nextElementSibling.textContent, multiLine.cities.join(' / '));
+      }
       hideLine(false);
 
       Object.assign(state, emptyFilters(), { sort: 'net', dir: 1, nets: ['上海', '北京'] });

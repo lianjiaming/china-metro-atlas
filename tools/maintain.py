@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "全国地铁数据整理_数据表_表格.csv"
+OVERLAY = ROOT / "data" / "新增线路.csv"
 FIX = ROOT / "data" / "手工修订.csv"
 VERIFY = ROOT / "data" / "核对记录.csv"
 BUILD = ROOT / "build.py"
@@ -101,9 +102,9 @@ def main():
     p.add_argument("--line", required=True, help="线路名称，如 6号线")
     p.add_argument("--set", dest="sets", action="append", required=True,
                    metavar="字段=值", help="可重复，如 --set 车站数=19")
-    p.add_argument("--note", required=True, help="修订说明，写进手工修订和核对记录")
-    p.add_argument("--source-title", required=True, help="来源标题")
-    p.add_argument("--source-url", required=True, help="来源 URL")
+    p.add_argument("--note", default="", help="修订说明（推荐填写，可留空）")
+    p.add_argument("--source-title", default="", help="来源标题（推荐填写，可留空）")
+    p.add_argument("--source-url", default="", help="来源 URL（推荐填写，可留空）")
     p.add_argument("--evidence-url", default="", help="佐证 URL，可空")
     p.add_argument("--dry-run", action="store_true", help="只打印，不写文件、不构建")
     args = parser.parse_args()
@@ -113,12 +114,14 @@ def main():
 
     updates = parse_sets(args.sets)
     source = read_table(SRC)
+    if OVERLAY.exists():
+        source += [r for r in read_table(OVERLAY) if (r.get("所属线网") or "").strip()]
     net, line = args.net.strip(), args.line.strip()
     hits = [r for r in source
             if (r.get("所属线网") or "").strip() == net
             and (r.get("线路名称") or "").strip() == line]
     if not hits:
-        fail(f"找不到线路：{net} / {line}。新增/改名线路请先更新映射和台账，本工具不自动造 ID。")
+        fail(f"找不到线路：{net} / {line}。新增/改名线路请用 GUI（tools/gui/app.py），本工具不自动造 ID。")
     if len(hits) > 1:
         fail(f"线路不唯一：{net} / {line}，请先检查源表。")
     source_row = hits[0]
@@ -133,14 +136,16 @@ def main():
         f"{field} {old_values[field] or '空'} → {updates[field] or '空'}"
         for field in updates
     )
+    note = args.note.strip()
+    has_source = bool(args.source_title.strip() or args.source_url.strip())
     verify_row = {
         "所属线网": net,
         "线路": line,
         "规则代码": "manual",
         "结论": "已补录",
-        "说明": f"{detail}。{args.note}",
-        "来源标题": args.source_title,
-        "来源URL": args.source_url,
+        "说明": f"{detail}。{note}" if note else (f"{detail}。" if has_source else f"{detail}。本地快速修正"),
+        "来源标题": args.source_title.strip() or "本地快速修正",
+        "来源URL": args.source_url.strip(),
         "核对日期": today,
         "佐证URL": args.evidence_url,
     }
@@ -148,7 +153,7 @@ def main():
     print(f"线路：{net} / {line}")
     for field in updates:
         print(f"  {field}: {old_values[field] or '空'} → {updates[field] or '空'}")
-    print(f"  manual 核对记录：{today} / {args.source_url}")
+    print(f"  manual 核对记录：{today} / {args.source_url.strip() or '未填来源（本地快速修正）'}")
 
     if args.dry_run:
         print("dry-run：没有写文件，也没有构建。")

@@ -11,7 +11,7 @@
   "netSharedTrains": {
    "金华": 50
   },
-  "goa4": 56,
+  "goa4": 60,
   "goa3": 15,
   "goaNA": 1,
   "review1": 0,
@@ -19,9 +19,9 @@
   "confA": 330,
   "confB": 8,
   "confC": 0,
-  "verified": 14,
-  "verifiedFlags": 10,
-  "fixups": 9,
+  "verified": 18,
+  "verifiedFlags": 14,
+  "fixups": 19,
   "missing": {}
  },
  "lines": [
@@ -8046,7 +8046,7 @@
    "stations": 9,
    "trains": 11,
    "maker": "浦镇",
-   "goa": "GoA2",
+   "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
    "note": null,
@@ -8057,7 +8057,9 @@
    "kinds": [
     "干线"
    ],
-   "tagsList": [],
+   "tagsList": [
+    "POV"
+   ],
    "makers": [
     "浦镇"
    ],
@@ -8078,12 +8080,30 @@
    "carsVariant": "B",
    "kindMain": "干线",
    "spacing": 1.35,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "线路特点 空 → POV；自动化运行程度 GoA2 → GoA4。显然错误"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "线路特点 空 → POV；自动化运行程度 GoA2 → GoA4。显然错误",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
-   "tagsRaw": null,
+   "tagsRaw": "POV",
    "kindRaw": "干线"
   },
   {
@@ -9226,10 +9246,10 @@
    "stations": 17,
    "trains": 31,
    "maker": "长客",
-   "goa": "GoA2",
+   "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
-   "note": "4A15列 6A16列",
+   "note": "4B15列 6B16列\n西北第一条GoA4线路",
    "gripe": null,
    "cities": [
     "西安"
@@ -9262,8 +9282,26 @@
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
    "spacing": 2.14,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "自动化运行程度 GoA2 → GoA4；备考 4A15列 6A16列 → 4B15列 6B16列\n西北第一条GoA4线路。显然的错误"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "自动化运行程度 GoA2 → GoA4；备考 4A15列 6A16列 → 4B15列 6B16列\n西北第一条GoA4线路。显然的错误",
+     "s": "百度百科 西安地铁10号线",
+     "u": "https://baike.baidu.com/item/%E8%A5%BF%E5%AE%89%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF/21513835",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -11913,9 +11951,9 @@
    "stations": 25,
    "trains": 28,
    "maker": "浦镇",
-   "goa": "GoA2",
+   "goa": "GoA4",
    "goaNA": false,
-   "pids": "LCD",
+   "pids": "闪灯图",
    "note": null,
    "gripe": null,
    "cities": [
@@ -11924,12 +11962,14 @@
    "kinds": [
     "干线"
    ],
-   "tagsList": [],
+   "tagsList": [
+    "POV"
+   ],
    "makers": [
     "浦镇"
    ],
    "pidsList": [
-    "LCD"
+    "闪灯图"
    ],
    "carsCount": 6,
    "carsType": null,
@@ -11945,12 +11985,30 @@
    "carsVariant": "节",
    "kindMain": "干线",
    "spacing": 1.27,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "PIDS LCD → 闪灯图。友人更正"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "PIDS LCD → 闪灯图。友人更正",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
-   "tagsRaw": null,
+   "tagsRaw": "POV",
    "kindRaw": "干线"
   },
   {
@@ -11964,9 +12022,9 @@
    "stations": 11,
    "trains": 18,
    "maker": "浦镇",
-   "goa": "GoA2",
+   "goa": "GoA4",
    "goaNA": false,
-   "pids": "LCD",
+   "pids": "闪灯图",
    "note": null,
    "gripe": null,
    "cities": [
@@ -11975,12 +12033,14 @@
    "kinds": [
     "干线"
    ],
-   "tagsList": [],
+   "tagsList": [
+    "POV"
+   ],
    "makers": [
     "浦镇"
    ],
    "pidsList": [
-    "LCD"
+    "闪灯图"
    ],
    "carsCount": 6,
    "carsType": null,
@@ -11996,12 +12056,30 @@
    "carsVariant": "节",
    "kindMain": "干线",
    "spacing": 1.58,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "PIDS LCD → 闪灯图。本地快速修正"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "PIDS LCD → 闪灯图。本地快速修正",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-06",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
-   "tagsRaw": null,
+   "tagsRaw": "POV",
    "kindRaw": "干线"
   },
   {

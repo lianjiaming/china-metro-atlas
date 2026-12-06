@@ -18,6 +18,8 @@ BASELINE_KEYS = ('total', 'netCount', 'cityCount', 'length', 'stations', 'trains
 ID_MAP_SRC = os.path.join(DATA_DIR, '线路映射_DRAFT.csv')
 VERIFY_SRC = os.path.join(DATA_DIR, '核对记录.csv')
 FIXUP_SRC = os.path.join(DATA_DIR, '手工修订.csv')
+OVERLAY_SRC = os.path.join(DATA_DIR, '新增线路.csv')
+RENAME_SRC = os.path.join(DATA_DIR, '线路改名.csv')
 NET_SHARED_SRC = os.path.join(DATA_DIR, '线网补充.csv')
 UID_RE = re.compile(r'^\d{7}$')
 SLUG_RE = re.compile(r'^[a-z]{3}-\d{3}$')
@@ -116,6 +118,28 @@ df = read_table(SRC)
 # 飞书导出会在末尾生成带默认值的空行，凡是没有线网名的都不是线路
 df = df[df['所属线网'].notna()].copy().reset_index(drop=True)
 
+# 本地新增线路：GUI 写入 data/新增线路.csv，构建时并入源表。
+# 空文件/只有表头不会改变任何输出；有数据时与源表查重，避免同一线路出现两次。
+OVERLAY_N = 0
+if os.path.exists(OVERLAY_SRC):
+    odf = read_table(OVERLAY_SRC)
+    odf = odf[odf['所属线网'].notna()].copy().reset_index(drop=True)
+    OVERLAY_N = len(odf)
+    if OVERLAY_N:
+        missing_cols = set(df.columns) - set(odf.columns)
+        if missing_cols:
+            raise SystemExit(f'新增线路缺少列：{sorted(missing_cols)}')
+        src_keys = set(zip(df['所属线网'].astype(str).str.strip(),
+                           df['线路名称'].astype(str).str.strip()))
+        dup = []
+        for _, r in odf.iterrows():
+            key = (str(r['所属线网']).strip(), str(r['线路名称']).strip())
+            if key in src_keys:
+                dup.append(f'{key[0]} / {key[1]}')
+        if dup:
+            raise SystemExit('新增线路与源表重复：' + '；'.join(dup))
+        df = pd.concat([df, odf.reindex(columns=df.columns)], ignore_index=True)
+
 
 def apply_fixups(frame):
     """应用 data/手工修订.csv：在不改飞书原表的前提下，把作者已确认的个别单元格写死。
@@ -165,7 +189,7 @@ def txt(v):
     v = str(v).strip()
     return v or None
 
-def read_id_map(path):
+def read_id_map(path, expected_count=None):
     """读取 R013 映射；构建只认 (归属线网, 线路名称) 这一稳定键。"""
     if not os.path.exists(path):
         raise SystemExit(f'缺少线路 ID 映射：{path}')
@@ -174,8 +198,8 @@ def read_id_map(path):
     missing_cols = required - set(m.columns)
     if missing_cols:
         raise SystemExit(f'线路 ID 映射缺列：{sorted(missing_cols)}')
-    if len(m) != 338:
-        raise SystemExit(f'线路 ID 映射应为 338 条，实际 {len(m)} 条')
+    if expected_count is not None and len(m) != expected_count:
+        raise SystemExit(f'线路 ID 映射应为 {expected_count} 条（源表有效线路数），实际 {len(m)} 条')
     recs, uid_seen, slug_seen, errors = {}, {}, {}, []
     for _, r in m.iterrows():
         net, name = r['归属线网'].strip(), r['线路名称'].strip()
@@ -226,8 +250,76 @@ def split(v):
     if not v: return []
     return [x.strip() for x in SPLIT.split(v) if x.strip()]
 
-ID_MAP = read_id_map(ID_MAP_SRC)
+RENAME_FIELDS = ['归属线网', '源表线路名称', '显示名称', '曾用名', '说明', '日期']
+
+def read_rename_map(path):
+    """读取 data/线路改名.csv；源表名仍是映射键，这里只覆盖显示名/别名。"""
+    if not os.path.exists(path):
+        return {}
+    m = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    missing = set(RENAME_FIELDS) - set(m.columns)
+    if missing:
+        raise SystemExit(f'线路改名缺列：{sorted(missing)}')
+    recs, errors = {}, []
+    for _, r in m.iterrows():
+        net, source = r['归属线网'].strip(), r['源表线路名称'].strip()
+        display = r['显示名称'].strip()
+        key = (net, source)
+        if not net or not source:
+            errors.append(f'改名表有空线网/源表名：{key}')
+            continue
+        if key in recs:
+            errors.append(f'改名表重复线网+源表名：{net} / {source}')
+            continue
+        if not display:
+            errors.append(f'改名表显示名称为空：{net} / {source}')
+            continue
+        extras = []
+        for a in split(r['曾用名']):
+            a = a.strip()
+            if a and a != source and a != display and a not in extras:
+                extras.append(a)
+        active = display != source or bool(extras)
+        recs[key] = {
+            'display': display,
+            'aliases': ([source] + extras) if active else [],
+            'extras': extras,
+            'active': active,
+            'note': r['说明'].strip(),
+            'date': r['日期'].strip(),
+        }
+    if errors:
+        raise SystemExit('线路改名表校验失败：\n' + '\n'.join(errors))
+    return recs
+
+def check_rename_keys(frame, id_map, rename_map):
+    """所有改名行必须命中源表；源名/显示名/别名不能跨线冲突。"""
+    source_keys = {(txt(r['所属线网']), txt(r['线路名称'])) for _, r in frame.iterrows()}
+    errors = []
+    unmatched = sorted(set(rename_map) - source_keys)
+    if unmatched:
+        errors.append('改名表未命中源表：' + '；'.join(f'{a} / {b}' for a, b in unmatched))
+
+    # 源表名允许跨线网重名（如上海/青岛都有 1 号线）；只要求“显示名/别名”不跨线冲突。
+    seen = {}
+    for key in sorted(source_keys):
+        rn = rename_map.get(key)
+        if not (rn and rn['active']):
+            continue
+        for name in [rn['display']] + rn['aliases']:
+            norm = name.strip().lower()
+            other = seen.get(norm)
+            if other is not None and other != key:
+                errors.append(f'线路显示名/别名冲突：{name}（{other[0]} / {other[1]} 与 {key[0]} / {key[1]}）')
+            else:
+                seen[norm] = key
+    if errors:
+        raise SystemExit('线路改名表与源表不一致：\n' + '\n'.join(errors))
+
+ID_MAP = read_id_map(ID_MAP_SRC, len(df))
 check_source_keys(df, ID_MAP)
+RENAME_MAP = read_rename_map(RENAME_SRC)
+check_rename_keys(df, ID_MAP, RENAME_MAP)
 
 def parse_cars(raw):
     """返回 (节数, 车型族, 是否市域/城际)"""
@@ -330,10 +422,12 @@ for _, r in df.iterrows():
     idr = ID_MAP.get((net, name))
     if not idr:
         raise SystemExit(f'源表线路没有 ID 映射：{net} / {name}')
+    rename = RENAME_MAP.get((net, name))
+    active_rename = bool(rename and rename['active'])
     goa_raw = txt(r['自动化运行程度'])
     d = {
         'net': net,
-        'name': name,
+        'name': rename['display'] if active_rename else name,
         'slug': idr['slug'],
         'city': txt(r['所在城市']),
         'cars': txt(r['编组']),
@@ -350,6 +444,9 @@ for _, r in df.iterrows():
         'note': txt(r['备考']),
         'gripe': txt(r['吐槽']),
     }
+    if active_rename:
+        d['sourceName'] = name
+        d['aliases'] = rename['aliases']
     d['cities'] = split(d['city'])
     d['kinds'] = split(d['kind'])
     d['tagsList'] = split(d['tags'])
@@ -496,8 +593,11 @@ NET_SHARED = {k: v for k, v in NET_SHARED.items() if k in {d['net'] for d in lin
 for k, v in NET_SHARED.items():
     print(f'net_shared: {k} 共用 {v} 列，单线不计')
 
+src_mtime = os.path.getmtime(SRC)
+if OVERLAY_N and os.path.exists(OVERLAY_SRC):
+    src_mtime = max(src_mtime, os.path.getmtime(OVERLAY_SRC))
 meta = {
-    'generated': datetime.datetime.fromtimestamp(os.path.getmtime(SRC)).strftime('%Y-%m-%d'),
+    'generated': datetime.datetime.fromtimestamp(src_mtime).strftime('%Y-%m-%d'),
     'source': '飞书多维表格《全国地铁数据整理》',
     'total': len(lines),
     'netCount': len({d['net'] for d in lines}),
@@ -539,7 +639,7 @@ rows = []
 for d in lines:
     rows.append({
         '所属线网': d['net'], '线路名称': d['name'], '所在城市': d['city'],
-        '内部ID': ID_MAP[(d['net'], d['name'])]['uid'], '外部短码': d['slug'],
+        '内部ID': ID_MAP[(d['net'], d.get('sourceName') or d['name'])]['uid'], '外部短码': d['slug'],
         '编组': d['cars'], '编组节数': d['carsCount'], '车型族': d['carsType'],
         '编组分组': d['carsGroup'], '可编组': '；'.join(d['carsKeys']) or None,
         '编组变体': d['carsVariant'],
