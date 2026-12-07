@@ -177,9 +177,11 @@ class Handler(BaseHTTPRequestHandler):
                         return self._json(self.workspace.preview_edit(payload))
                     if action == "add":
                         return self._json(self.workspace.preview_add(payload))
+                    if action == "add-network":
+                        return self._json(self.workspace.preview_add_network(payload))
                     if action == "rename":
                         return self._json(self.workspace.preview_rename(payload))
-                    raise GuiError("action 必须是 edit、add 或 rename")
+                    raise GuiError("action 必须是 edit、add、add-network 或 rename")
                 if path == "/api/apply":
                     action = body.get("action")
                     payload = body.get("payload") or {}
@@ -189,9 +191,11 @@ class Handler(BaseHTTPRequestHandler):
                         return self._json(self.workspace.apply_edit(payload, plan_hash, skip_build))
                     if action == "add":
                         return self._json(self.workspace.apply_add(payload, plan_hash, skip_build))
+                    if action == "add-network":
+                        return self._json(self.workspace.apply_add_network(payload, plan_hash))
                     if action == "rename":
                         return self._json(self.workspace.apply_rename(payload, plan_hash))
-                    raise GuiError("action 必须是 edit、add 或 rename")
+                    raise GuiError("action 必须是 edit、add、add-network 或 rename")
                 if path == "/api/publish":
                     return self._json(self.workspace.publish(body.get("message", "")))
                 if path == "/api/pipeline":

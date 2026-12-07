@@ -37,6 +37,7 @@ def main():
     index = SITE / 'index.html'
     check('index.html 存在', index.exists())
     html = index.read_text(encoding='utf-8') if index.exists() else ''
+    app_js = (SITE / 'app.js').read_text(encoding='utf-8') if (SITE / 'app.js').exists() else ''
 
     check('标题与描述', '<title>轨道数据' in html and 'name="description"' in html)
     check('favicon 与 404', (SITE / 'favicon.svg').exists() and (SITE / '404.html').exists())
@@ -47,6 +48,8 @@ def main():
     check('单栏页面', 'page-solo' in html and 'data-view="data"' in html)
     check('页脚最后更新', '最后更新' in html)
     check('页脚计数挂载点', all(x in html for x in ('id="footTotal"', 'id="footNets"', 'id="footCities"')))
+    check('线网计数挂载点', 'id="netCountTitle"' in html and 'netCountTitle' in app_js)
+    check('首页不含写死总数', '338' not in html and '43 个线网' not in html)
     check('页脚入口', all(x in html for x in ('id="footAbout"', 'id="footContact"', 'id="footCopyright"')))
     check('版权与使用页', 'id="copyrightProse"' in html and 'href="#/copyright"' in html)
     check('全量下载入口', all(x in html for x in ('id="dlCsv"', 'id="dlJson"')))

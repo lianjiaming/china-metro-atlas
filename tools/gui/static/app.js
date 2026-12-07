@@ -67,6 +67,7 @@
       pendingRebuild: null
     },
     lines: [],
+    networks: [],
     operations: [],
     backups: [],
     lastBuild: null,
@@ -86,6 +87,8 @@
     addPreview: null,
     addConflicts: [],
     addAppliedPayload: null,
+    networkBusy: false,
+    networkPreview: null,
     idSeq: 0,
     idTimer: 0,
     maintBusy: false,
@@ -143,6 +146,16 @@
     advLedgerType: $('#advLedgerType'),
     idRuleHint: $('#idRuleHint'),
     idConflicts: $('#idConflicts'),
+
+    networkCount: $('#networkCount'),
+    networkBody: $('#networkBody'),
+    netName: $('#netName'),
+    netCity: $('#netCity'),
+    netCityCode: $('#netCityCode'),
+    netCitySlug: $('#netCitySlug'),
+    netNote: $('#netNote'),
+    networkError: $('#networkError'),
+    networkResult: $('#networkResult'),
 
     healthCardBody: $('#healthCardBody'),
     countTotal: $('#countTotal'),
@@ -693,7 +706,7 @@
   /* ================= 页签 ================= */
 
   function switchTab(tab) {
-    if (['library', 'add', 'maint'].indexOf(tab) === -1) return;
+    if (['library', 'networks', 'add', 'maint'].indexOf(tab) === -1) return;
     ui.tab = tab;
     $$('.tab').forEach(function (btn) {
       var on = btn.getAttribute('data-tab') === tab;
@@ -744,6 +757,7 @@
     state.meta = data.meta || state.meta;
     if (!state.meta.health) state.meta.health = { level: 'unknown', messages: [] };
     state.lines = Array.isArray(data.lines) ? data.lines : [];
+    state.networks = Array.isArray(data.networks) ? data.networks : [];
     state.operations = Array.isArray(data.operations) ? data.operations : [];
     state.backups = Array.isArray(data.backups) ? data.backups : [];
     state.lastBuild = data.lastBuild || null;
@@ -753,6 +767,7 @@
     renderHeader();
     renderFilterOptions();
     renderLineTable();
+    renderNetworks();
     renderAddNetOptions();
     renderMaintenance();
     updateAddSaveState();
@@ -1456,15 +1471,46 @@
     if (!dom.addNet) return;
     var previous = dom.addNet.value;
     var nets = [];
-    state.lines.forEach(function (line) {
-      var net = textValue(line.net);
+    (state.networks || []).forEach(function (n) {
+      var net = textValue(n.name || n.net);
       if (net && nets.indexOf(net) === -1) nets.push(net);
     });
+    if (!nets.length) {
+      state.lines.forEach(function (line) {
+        var net = textValue(line.net);
+        if (net && nets.indexOf(net) === -1) nets.push(net);
+      });
+    }
     nets.sort(function (a, b) { return a.localeCompare(b, 'zh-Hans-CN'); });
     dom.addNet.innerHTML = '<option value="">请选择线网</option>' + nets.map(function (net) {
       return '<option value="' + esc(net) + '">' + esc(net) + '</option>';
     }).join('');
     dom.addNet.value = nets.indexOf(previous) >= 0 ? previous : '';
+  }
+
+  function renderNetworks() {
+    if (!dom.networkBody) return;
+    var nets = (state.networks || []).slice().sort(function (a, b) {
+      return String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hans-CN');
+    });
+    if (dom.networkCount) dom.networkCount.textContent = nets.length + ' 个线网';
+    if (!nets.length) {
+      dom.networkBody.innerHTML = '<tr><td colspan="8" class="empty">还没有线网。</td></tr>';
+      return;
+    }
+    dom.networkBody.innerHTML = nets.map(function (n) {
+      var seg = (n.segments || [])[0] || {};
+      return '<tr>' +
+        '<td><b>' + esc(n.name || '') + '</b></td>' +
+        '<td>' + esc(seg.city || '—') + '</td>' +
+        '<td class="mono">' + esc(seg.cityCode || '—') + '</td>' +
+        '<td class="mono">' + esc(seg.citySlug || '—') + '</td>' +
+        '<td>' + esc(seg.role || '—') + '</td>' +
+        '<td class="num">' + esc(String(n.lineCount == null ? 0 : n.lineCount)) + '</td>' +
+        '<td>' + esc(seg.status || '—') + '</td>' +
+        '<td class="muted">' + esc((n.segments || []).length > 1 ? '多段' : '') + '</td>' +
+      '</tr>';
+    }).join('');
   }
 
   function addFieldValue(field) {
@@ -1759,6 +1805,126 @@
       renderApplyResult(dom.addResult, result, pub);
     }
     scheduleIdCard();
+  }
+
+  /* ================= 线网 ================= */
+
+  function networkPayload() {
+    return {
+      net: dom.netName ? dom.netName.value.trim() : '',
+      city: dom.netCity ? dom.netCity.value.trim() : '',
+      cityCode: dom.netCityCode ? dom.netCityCode.value.trim() : '',
+      citySlug: dom.netCitySlug ? dom.netCitySlug.value.trim() : '',
+      note: dom.netNote ? dom.netNote.value.trim() : ''
+    };
+  }
+
+  function hideNetworkErrors() {
+    if (dom.networkError) {
+      dom.networkError.hidden = true;
+      dom.networkError.innerHTML = '';
+    }
+  }
+
+  function showNetworkErrors(errors) {
+    if (!dom.networkError) return;
+    dom.networkError.hidden = false;
+    dom.networkError.innerHTML = '<div class="mini-error"><b>请先修正 ' + errors.length + ' 项</b><ul>' +
+      errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  function validateNetwork() {
+    var p = networkPayload();
+    var errors = [];
+    if (!p.net) errors.push('线网必填');
+    if (!p.city) errors.push('城市必填');
+    if (!/^\d{4}$/.test(p.cityCode)) errors.push('城市码必须是 4 位数字');
+    if (!/^[a-z]{3}$/.test(p.citySlug)) errors.push('三字码必须是 3 位小写字母');
+    return errors;
+  }
+
+  function networkPreviewHTML(data) {
+    var id = data.id || {};
+    return '<div class="preview-section"><b>新建线网</b>' +
+      '<p>线网：<b>' + esc(id.net || '') + '</b>　城市：<b>' + esc(id.city || '') + '</b></p>' +
+      '<p>城市段：<span class="mono">' + esc(id.cityCode || '') + ' / ' + esc(id.citySlug || '') + '</span>' +
+      (id.cityExists ? '（复用已有城市）' : '（将新增城市）') + '</p>' +
+      '<p class="hint">将写入 ' + esc((data.files || []).join('、')) + '，并做一次本地 commit；零线路不重建站点。</p>' +
+      ((data.warnings || []).length ? '<p class="hint">提示：' + esc(data.warnings.join('；')) + '</p>' : '') +
+      '</div>';
+  }
+
+  async function previewNetwork(mode) {
+    if (ui.networkBusy) return;
+    mode = mode || '';
+    var errors = validateNetwork();
+    if (errors.length) {
+      showNetworkErrors(errors);
+      return;
+    }
+    hideNetworkErrors();
+    var body = { action: 'add-network', payload: networkPayload() };
+    ui.networkBusy = true;
+    try {
+      var data = await api('/api/preview', { method: 'POST', body: body });
+      ui.networkPreview = { body: body, data: data };
+      if (dom.networkResult) {
+        dom.networkResult.className = 'preview-box';
+        dom.networkResult.dataset.kind = 'preview';
+        dom.networkResult.innerHTML = networkPreviewHTML(data);
+      }
+      if (mode === 'save') {
+        var p = networkPayload();
+        var confirmed = window.confirm(
+          '确认新建线网并本地提交？\n\n线网：' + p.net +
+          '\n城市：' + p.city +
+          '\n城市段：' + p.cityCode + ' / ' + p.citySlug +
+          '\n\n零线路时站点不会变化；之后到「新增线路」页加线。'
+        );
+        if (!confirmed) return;
+        await applyNetwork();
+      }
+    } catch (err) {
+      if (dom.networkResult) {
+        dom.networkResult.className = 'preview-box error-box';
+        dom.networkResult.dataset.kind = 'error';
+        dom.networkResult.innerHTML = errorCardHTML(err, '预检失败') +
+          (err.status === 409 ? '<div class="preview-section"><p class="hint">数据已变化，请重新预检。</p></div>' : '');
+      }
+      toast(err.message || '预检失败', 'error');
+    } finally {
+      ui.networkBusy = false;
+    }
+  }
+
+  async function applyNetwork() {
+    var preview = ui.networkPreview;
+    if (!preview || !preview.data || !preview.data.planHash) {
+      showNetworkErrors(['预检结果已失效，请重新预检']);
+      return;
+    }
+    var body = Object.assign({}, preview.body, { planHash: preview.data.planHash });
+    var result;
+    try {
+      result = await api('/api/apply', { method: 'POST', body: body });
+    } catch (err) {
+      if (dom.networkResult) {
+        dom.networkResult.className = 'preview-box error-box';
+        dom.networkResult.dataset.kind = 'error';
+        dom.networkResult.innerHTML = errorCardHTML(err, '保存失败');
+      }
+      toast(err.status === 409 ? '数据已变化，请重新预检' : (err.message || '保存失败'), 'error');
+      return;
+    }
+    ui.networkPreview = null;
+    if (dom.networkResult) renderApplyResult(dom.networkResult, result, null);
+    toast('已新建线网：' + (preview.data.id && preview.data.id.net || ''), 'success');
+    await loadState({});
+    if (dom.netName) dom.netName.value = '';
+    if (dom.netCity) dom.netCity.value = '';
+    if (dom.netCityCode) dom.netCityCode.value = '';
+    if (dom.netCitySlug) dom.netCitySlug.value = '';
+    if (dom.netNote) dom.netNote.value = '';
   }
 
   /* ================= 维护 ================= */
@@ -2186,6 +2352,12 @@
         break;
       case 'add-publish':
         runAddPreview('publish');
+        break;
+      case 'network-preview':
+        previewNetwork('');
+        break;
+      case 'network-save':
+        previewNetwork('save');
         break;
       case 'goto-rebuild':
         gotoRebuild();

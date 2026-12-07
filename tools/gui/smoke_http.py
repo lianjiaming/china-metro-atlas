@@ -144,6 +144,8 @@ def main(argv=None):
         add("state 200 / 338 条", meta.get("total") == 338, f"total={meta.get('total')}")
         add("state health green", (meta.get("health") or {}).get("level") == "green",
             str((meta.get("health") or {}).get("level")))
+        add("state networks 43", len(state.get("networks") or []) == 43,
+            str(len(state.get("networks") or [])))
 
         site = _request(base, "/site/index.html")
         add("/site/index.html 200", site["status"] == 200, f"status={site['status']}")
@@ -232,6 +234,27 @@ def main(argv=None):
             and "老一号线" in (site_line.get("aliases") or []),
             json.dumps(site_line.get("aliases"), ensure_ascii=False))
         add("rename keeps slug", site_line.get("slug") == "nkg-001", str(site_line.get("slug")))
+
+        net_payload = {
+            "action": "add-network",
+            "payload": {
+                "net": "港铁", "city": "香港", "cityCode": "8100", "citySlug": "hkg",
+                "note": "smoke network", "sourceTitle": "本地测试",
+                "sourceUrl": "https://example.invalid/smoke-network",
+            },
+        }
+        np = _json_body(_request(base, "/api/preview", "POST", net_payload, token))
+        add("network preview", bool(np.get("ok")) and bool(np.get("planHash")),
+            str(np.get("error") or ""))
+        na = _json_body(_request(base, "/api/apply", "POST", {
+            **net_payload, "planHash": np.get("planHash", ""),
+        }, token))
+        add("network apply", na.get("ok") is True, str(na.get("error") or ""))
+        state5 = _json_body(_request(base, "/api/state"))
+        net5 = next((x for x in (state5.get("networks") or []) if x.get("name") == "港铁"), {})
+        add("network state", net5.get("lineCount") == 0
+            and (net5.get("segments") or [{}])[0].get("citySlug") == "hkg",
+            json.dumps(net5, ensure_ascii=False))
     except Exception as e:
         detail = str(e)
     finally:

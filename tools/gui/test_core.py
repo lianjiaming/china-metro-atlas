@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from tools.gui.core import (  # noqa: E402
-    AUDIT_REL, BASELINE_REL, OPLOG_FIELDS, OPLOG_REL, PENDING_REL, FIXUPS_REL, GENERATED_PATHS,
+    AUDIT_REL, BASELINE_REL, CITY_REL, NETSEG_REL, OPLOG_FIELDS, OPLOG_REL, PENDING_REL, FIXUPS_REL, GENERATED_PATHS,
     MAPPING_REL, OVERLAY_REL, RENAME_REL, RENAME_FIELDS, SOURCE_REL, VERIFY_REL, Workspace,
     GuiError, _line_key,
 )
@@ -84,6 +84,14 @@ def payload_add(net="上海", name="21号线", city="上海", fields=None, advan
     }
 
 
+def payload_add_network(net="港铁", city="香港", city_code="8100", city_slug="hkg",
+                        note="测试建网"):
+    return {
+        "net": net, "city": city, "cityCode": city_code, "citySlug": city_slug,
+        "note": note, "sourceTitle": "本地测试", "sourceUrl": "https://example.invalid/network",
+    }
+
+
 def payload_edit(net="上海", name="1号线", changes=None):
     return {
         "net": net, "name": name, "changes": changes or {"车站数": "29"},
@@ -111,11 +119,17 @@ class GuiCoreTest(unittest.TestCase):
         self.assertFalse(prev["id"]["conflicts"], prev["id"]["conflicts"])
         return self.ws.apply_add(payload, prev["planHash"]), prev
 
+    def apply_add_network(self, payload):
+        prev = self.ws.preview_add_network(payload)
+        return self.ws.apply_add_network(payload, prev["planHash"]), prev
+
     def test_state_and_health(self):
         state = self.ws.state()
         self.assertEqual(state["meta"]["total"], 338)
         self.assertEqual(state["meta"]["sourceTotal"], 338)
         self.assertEqual(state["meta"]["overlayTotal"], 0)
+        self.assertEqual(len(state["networks"]), 43)
+        self.assertEqual(sum(n["lineCount"] for n in state["networks"]), 338)
         self.assertEqual(state["siteUrl"], "/site/index.html")
         self.assertIsNone(state["meta"]["pendingRebuild"])
         self.assertEqual(self.ws.health_check()["level"], "green")
@@ -154,6 +168,75 @@ class GuiCoreTest(unittest.TestCase):
         ledger = read_rows(self.tmp / "data" / "线路槽位.csv")
         self.assertTrue(any(r["线路名称"] == "7号线支线" and r["槽位"] == "907"
                             and r["类型"] == "支线" for r in ledger))
+
+    def test_add_network_creates_city_and_segment(self):
+        res, prev = self.apply_add_network(payload_add_network())
+        self.assertEqual(prev["summary"], "8100 / hkg")
+        self.assertTrue(res["commit"])
+        state = self.ws.state()
+        net = next(n for n in state["networks"] if n["name"] == "港铁")
+        self.assertEqual(net["lineCount"], 0)
+        self.assertEqual(net["segments"][0]["citySlug"], "hkg")
+        cities = read_rows(self.tmp / CITY_REL)
+        self.assertTrue(any(r["城市"] == "香港" and r["城市码"] == "8100" and r["三字码"] == "hkg"
+                            for r in cities))
+        segs = read_rows(self.tmp / NETSEG_REL)
+        self.assertTrue(any(r["线网"] == "港铁" and r["城市码"] == "8100"
+                            and r["角色"] == "primary" for r in segs))
+        self.assertEqual(self.ws.health_check()["level"], "green")
+        rc, out = self.ws.run_validate()
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(git(self.tmp, "status", "--porcelain").stdout.strip(), "")
+
+    def test_add_network_duplicate_city_code(self):
+        self.apply_add_network(payload_add_network())
+        with self.assertRaises(GuiError):
+            self.ws.preview_add_network(payload_add_network(
+                net="澳门轻轨", city="澳门", city_code="8100", city_slug="mfm"))
+
+    def test_add_network_duplicate_city_slug(self):
+        self.apply_add_network(payload_add_network())
+        with self.assertRaises(GuiError):
+            self.ws.preview_add_network(payload_add_network(
+                net="澳门轻轨", city="澳门", city_code="8200", city_slug="hkg"))
+
+    def test_add_network_city_code_mismatch(self):
+        self.apply_add_network(payload_add_network())
+        with self.assertRaises(GuiError):
+            self.ws.preview_add_network(payload_add_network(
+                net="港铁二", city="香港", city_code="8101", city_slug="hkg"))
+
+    def test_add_line_under_new_network(self):
+        self.apply_add_network(payload_add_network())
+        res, prev = self.apply_add(payload_add(
+            "港铁", "荃湾线", "香港", advanced={"slot": "001"}))
+        self.assertEqual(prev["id"]["uid"], "8100001")
+        self.assertEqual(prev["id"]["slug"], "hkg-001")
+        state = self.ws.state()
+        net = next(n for n in state["networks"] if n["name"] == "港铁")
+        self.assertEqual(net["lineCount"], 1)
+        self.assertEqual(state["meta"]["netCount"], 44)
+        rc, out = self.ws.run_validate()
+        self.assertEqual(rc, 0, out)
+
+    def test_undo_add_network(self):
+        res, _ = self.apply_add_network(payload_add_network())
+        self.ws.undo(res["operationId"])
+        cities = read_rows(self.tmp / CITY_REL)
+        segs = read_rows(self.tmp / NETSEG_REL)
+        self.assertFalse(any(r["城市"] == "香港" for r in cities))
+        self.assertFalse(any(r["线网"] == "港铁" for r in segs))
+        state = self.ws.state()
+        self.assertFalse(any(n["name"] == "港铁" for n in state["networks"]))
+        rc, out = self.ws.run_validate()
+        self.assertEqual(rc, 0, out)
+
+    def test_add_network_requires_clean_reference(self):
+        p = self.tmp / NETSEG_REL
+        p.write_text(p.read_text(encoding="utf-8-sig") + "\r\n", encoding="utf-8-sig")
+        with self.assertRaises(GuiError) as ctx:
+            self.ws.apply_add_network(payload_add_network(), "")
+        self.assertEqual(ctx.exception.code, "dirty-reference")
 
     def test_conflict_blocks_and_writes_nothing(self):
         before = (self.tmp / OVERLAY_REL).read_bytes()

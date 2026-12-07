@@ -61,6 +61,8 @@ MAPPING_FIELDS = ["源表行号", "归属线网", "线路名称", "所在城市"
                   "线路号", "槽位", "线路号来源", "内部ID", "外部短码", "规则", "状态", "备注"]
 AUDIT_FIELDS = ["源表行号", "归属线网", "线路名称", "旧内部ID", "旧外部短码", "新内部ID", "新外部短码"]
 LEDGER_FIELDS = ["城市段", "城市", "三字码", "槽位", "归属线网", "线路名称", "类型", "状态", "备注"]
+CITY_FIELDS = ["城市", "城市码", "三字码", "来源", "状态", "备注"]
+NETSEG_FIELDS = ["线网", "城市", "城市码", "三字码", "角色", "状态", "来源", "备注"]
 OPLOG_FIELDS = ["操作ID", "时间", "动作", "对象", "摘要", "说明", "来源标题", "来源URL", "备份目录", "关联操作", "结果"]
 
 GENERATED_PATHS = [
@@ -748,6 +750,31 @@ class Workspace:
                 "branch": info.get("branch", ""), "git": info}
 
     # ---------- 对外状态 ----------
+    def _networks(self, lines):
+        """线网骨架：段表 + 现有线路；零线路的新线网也要能出现在下拉框。"""
+        out = {}
+
+        def entry(name):
+            return out.setdefault(name, {"name": name, "lineCount": 0, "segments": []})
+
+        for r in self.read_net_segments():
+            net = _trim(r.get("线网"))
+            if not net:
+                continue
+            ent = entry(net)
+            ent["segments"].append({
+                "city": _trim(r.get("城市")),
+                "cityCode": _trim(r.get("城市码")),
+                "citySlug": _trim(r.get("三字码")),
+                "role": _trim(r.get("角色")) or "primary",
+                "status": _trim(r.get("状态")) or "active",
+            })
+        for line in lines:
+            net = _trim(line.get("net"))
+            if net:
+                entry(net)["lineCount"] += 1
+        return list(out.values())
+
     def state(self):
         data = self._load()
         maps = self._mapping_index(data)
@@ -784,6 +811,7 @@ class Workspace:
         }
         return {
             "ok": True, "meta": meta, "lines": lines,
+            "networks": self._networks(lines),
             "operations": self.operations(), "backups": self.list_backups(),
             "lastBuild": self.last_build,
             "siteUrl": "/site/index.html",
@@ -921,6 +949,72 @@ class Workspace:
             "id": plan_id, "files": files,
             "commitMessage": f"gui: 新增线路 {net} / {name}（{plan_id['uid']} / {plan_id['slug']}）",
             "planHash": self._plan_hash(plan), "summary": summary, "row": source_row,
+        }
+
+    # ---------- 新建线网 ----------
+    def preview_add_network(self, payload):
+        net = _trim(payload.get("net"))
+        city = _trim(payload.get("city"))
+        code = _trim(payload.get("cityCode"))
+        slug = _trim(payload.get("citySlug"))
+        if not net or not city or not code or not slug:
+            raise GuiError("线网、城市、城市码、三字码均必填")
+        if not re.fullmatch(r"\d{4}", code):
+            raise GuiError(f"城市码必须是 4 位数字：{code or '（空）'}")
+        if not re.fullmatch(r"[a-z]{3}", slug):
+            raise GuiError(f"三字码必须是 3 位小写字母：{slug or '（空）'}")
+
+        cities = self.read_cities()
+        segments = self.read_net_segments()
+        data = self._load()
+        existing_nets = {_trim(r.get("线网")) for r in segments if _trim(r.get("线网"))}
+        existing_nets |= {_trim(r.get("所属线网")) for r, _ in data["merged"] if _trim(r.get("所属线网"))}
+        if net in existing_nets:
+            raise GuiError(f"线网已存在：{net}。本版只支持新建线网，多段/编辑后续再加")
+
+        city_row = next((r for r in cities if _trim(r.get("城市")) == city), None)
+        if city_row:
+            old_code = _trim(city_row.get("城市码"))
+            old_slug = _trim(city_row.get("三字码"))
+            if old_code and old_code != code:
+                raise GuiError(f"城市已存在，城市码不一致：{city} 现有 {old_code}，本次 {code}")
+            if old_slug and old_slug != slug:
+                raise GuiError(f"城市已存在，三字码不一致：{city} 现有 {old_slug}，本次 {slug}")
+
+        for r in cities:
+            if _trim(r.get("城市")) == city:
+                continue
+            if _trim(r.get("城市码")) == code:
+                raise GuiError(f"城市码 {code} 已被 {_trim(r.get('城市'))} 使用")
+            if _trim(r.get("三字码")) == slug:
+                raise GuiError(f"三字码 {slug} 已被 {_trim(r.get('城市'))} 使用")
+        for r in segments:
+            if _trim(r.get("城市码")) == code:
+                raise GuiError(f"城市码 {code} 已被线网 {_trim(r.get('线网'))} / {_trim(r.get('城市'))} 使用")
+            if _trim(r.get("三字码")) == slug:
+                raise GuiError(f"三字码 {slug} 已被线网 {_trim(r.get('线网'))} / {_trim(r.get('城市'))} 使用")
+
+        for r in segments:
+            if _trim(r.get("线网")) == net and _trim(r.get("城市")) == city:
+                raise GuiError(f"线网 + 城市已存在：{net} / {city}")
+
+        plan = {
+            "action": "add-network", "net": net, "city": city,
+            "cityCode": code, "citySlug": slug,
+            "note": _trim(payload.get("note")),
+            "sourceTitle": _trim(payload.get("sourceTitle")),
+            "sourceUrl": _trim(payload.get("sourceUrl")),
+        }
+        summary = f"{code} / {slug}"
+        return {
+            "ok": True, "errors": [],
+            "warnings": self._source_meta_warnings(payload),
+            "changes": [],
+            "id": {"net": net, "city": city, "cityCode": code, "citySlug": slug,
+                   "cityExists": bool(city_row)},
+            "files": [CITY_REL, NETSEG_REL, OPLOG_REL],
+            "commitMessage": f"gui: 新建线网 {net}（{summary}）",
+            "planHash": self._plan_hash(plan), "summary": summary,
         }
 
     # ---------- 改名 ----------
@@ -1449,6 +1543,66 @@ class Workspace:
                 "buildSkipped": False, "pendingRebuild": None,
                 "summary": preview["summary"],
                 "next": ["git show " + (commit or "HEAD"), "python -X utf8 tools/publish.py -m \"data: 新增线路\""]}
+
+    # ---------- 新建线网（写入） ----------
+    def apply_add_network(self, payload, plan_hash=""):
+        preview = self.preview_add_network(payload)
+        if plan_hash and plan_hash != preview["planHash"]:
+            raise PlanConflict()
+        self._preflight()
+        net = _trim(payload.get("net"))
+        city = _trim(payload.get("city"))
+        code = _trim(payload.get("cityCode"))
+        slug = _trim(payload.get("citySlug"))
+        note = _trim(payload.get("note"))
+        summary = preview["summary"]
+        opid = _now_id()
+        files = [CITY_REL, NETSEG_REL, OPLOG_REL]
+        self._snapshot(files, opid, "新建线网", net, summary,
+                       _trim(payload.get("sourceTitle")), _trim(payload.get("sourceUrl")), note)
+        try:
+            cities = self.read_cities()
+            city_row = next((r for r in cities if _trim(r.get("城市")) == city), None)
+            city_changed = False
+            if city_row is None:
+                cities.append({"城市": city, "城市码": code, "三字码": slug,
+                               "来源": "GUI 新建", "状态": "confirmed", "备注": note})
+                city_changed = True
+            else:
+                if not _trim(city_row.get("城市码")):
+                    city_row["城市码"] = code
+                    city_changed = True
+                if not _trim(city_row.get("三字码")):
+                    city_row["三字码"] = slug
+                    city_changed = True
+            if city_changed:
+                self._write_csv(CITY_REL, CITY_FIELDS, cities, bom=True)
+
+            segments = self.read_net_segments()
+            segments.append({"线网": net, "城市": city, "城市码": code, "三字码": slug,
+                             "角色": "primary", "状态": "active", "来源": "GUI 新建", "备注": note})
+            self._write_csv(NETSEG_REL, NETSEG_FIELDS, segments, bom=True)
+
+            self._append_oplog(self._oplog_row(opid, "新建线网", net, summary, payload, opid))
+            rc, out = self.run_validate()
+            if rc != 0:
+                raise GuiError("数据校验未通过，已回滚", details=[out[-4000:]],
+                               code="validation", log=out)
+            source_title = _trim(payload.get("sourceTitle"))
+            source_url = _trim(payload.get("sourceUrl"))
+            msg = (f"gui: 新建线网 {net}（{summary}） [{opid}]\n\n"
+                   f"操作：新建线网\n对象：{net}\n城市：{city}\n城市段：{summary}\n"
+                   f"来源：{source_title or '未填写（本地快速修正）'}")
+            if source_url:
+                msg += f"\n      {source_url}"
+            msg += f"\n备份：{REV_DIR_REL}/{opid}（本机快照）"
+            commit = self._commit(files, msg)
+        except Exception:
+            self._restore_snapshot(opid)
+            raise
+        return {"ok": True, "operationId": opid, "commit": commit or "", "log": out,
+                "summary": summary,
+                "next": ["到「新增线路」页选择该线网并加线", "零线路时站点不会变化"]}
 
     # ---------- 撤销 / 恢复 ----------
     def undo(self, opid, reason=""):

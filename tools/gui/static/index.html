@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="gui-token" content="__GUI_TOKEN__">
-<title>线路编辑器 v0.4（G004）</title>
+<title>线路编辑器 v0.5（G005）</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,11 +13,12 @@
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
-    <span class="brand-text"><b>线路编辑器</b><small>v0.4（G004）</small></span>
+    <span class="brand-text"><b>线路编辑器</b><small>v0.5（G005）</small></span>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="工作区">
     <button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="library">线路库</button>
+    <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="networks">线网</button>
     <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="add">新增线路</button>
     <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="maint">维护</button>
   </nav>
@@ -183,6 +184,76 @@
 
         <div class="id-conflicts" id="idConflicts" hidden></div>
       </aside>
+    </div>
+  </section>
+
+  <!-- ================= 线网 ================= -->
+  <section class="view" id="view-networks" role="tabpanel" aria-label="线网">
+    <div class="maint-tools">
+      <div>
+        <h1 class="view-title">线网</h1>
+        <p class="view-sub">新建线网（单城市、单 primary 段）；建完到「新增线路」加线。</p>
+      </div>
+      <div class="tool-actions">
+        <span class="hint" id="networkCount">—</span>
+        <button class="btn sm ghost" data-action="refresh">刷新</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>现有线网</h2>
+        <span>段表 + 现有线路</span>
+      </div>
+      <div class="table-wrap compact">
+        <table class="lines-table">
+          <thead>
+            <tr>
+              <th>线网</th><th>城市</th><th>城市码</th><th>三字码</th>
+              <th>角色</th><th>线路数</th><th>状态</th><th>备注</th>
+            </tr>
+          </thead>
+          <tbody id="networkBody">
+            <tr><td colspan="8" class="empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head">
+        <h2>新建线网</h2>
+        <span>只支持新建；编辑 / 多段后续再做</span>
+      </div>
+      <div class="form-grid three">
+        <label class="field">
+          <span class="k">线网 <i class="req">*</i></span>
+          <input id="netName" class="inp" type="text" placeholder="如：港铁" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="k">城市 <i class="req">*</i></span>
+          <input id="netCity" class="inp" type="text" placeholder="如：香港" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="k">城市码 <i class="req">*</i></span>
+          <input id="netCityCode" class="inp mono" type="text" placeholder="4 位数字，如 8100" maxlength="4" pattern="\d{4}" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="k">三字码 <i class="req">*</i></span>
+          <input id="netCitySlug" class="inp mono" type="text" placeholder="3 位小写，如 hkg" maxlength="3" pattern="[a-z]{3}" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="k">备注 / 来源</span>
+          <input id="netNote" class="inp" type="text" placeholder="可选：官方来源或说明" autocomplete="off">
+        </label>
+      </div>
+      <p class="hint">城市码和城市三字码由作者手填；只校验 4 位 / 3 位小写、全局唯一、城市已存在时一致性。新建零线路线网不会改变站点。</p>
+      <div class="form-error" id="networkError" hidden></div>
+      <div class="actions">
+        <button class="btn" data-action="network-preview">预检</button>
+        <button class="btn primary" data-action="network-save">保存并提交</button>
+      </div>
+      <div id="networkResult" class="preview-box"></div>
     </div>
   </section>
 

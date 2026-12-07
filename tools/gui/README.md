@@ -1,12 +1,12 @@
 # 本地线路编辑器（tools/gui）
 
-> GUI 是独立小项目：版本线 `G001` 起（当前 `G004` / v0.4）、提交前缀 `gui:`、有自己的 CHANGELOG 和测试。
+> GUI 是独立小项目：版本线 `G001` 起（当前 `G005` / v0.5）、提交前缀 `gui:`、有自己的 CHANGELOG 和测试。
 > **不占站点 `R0xx` 版本号，不写《网站修订记录》，不打站点 `R` 标签。**
 > 用户向说明见 [`docs/guides/GUI使用说明.md`](../../docs/guides/GUI使用说明.md)。
 
 ## 1. 它是什么
 
-给维护者用的**本机网页**：改已有线路字段、加一条新线、撤销误操作、预览本地站点。标准库 HTTP 服务，只监听 `127.0.0.1`，前端是 `static/` 下的单页，不参与 `site/` 构建，也不会上线。
+给维护者用的**本机网页**：新建线网、改已有线路字段、加一条新线、撤销误操作、预览本地站点。标准库 HTTP 服务，只监听 `127.0.0.1`，前端是 `static/` 下的单页，不参与 `site/` 构建，也不会上线。
 
 设计约束：
 
@@ -29,7 +29,7 @@ tools/gui/
 ├─ smoke_http.py       # 临时仓库 + 测试 GUI + HTTP API 冒烟
 ├─ test_verify.py      # 验证工具自身的回归测试
 ├─ static/
-│  ├─ index.html       # 单页结构（三页签 + 待重建横幅 + 撤销对话框）
+│  ├─ index.html       # 单页结构（四页签 + 待重建横幅 + 撤销对话框）
 │  ├─ style.css        # 独立样式，不引用 site/
 │  └─ app.js           # 前端逻辑：预检、确认、错误卡片、站点入口、仅保存
 ├─ CHANGELOG.md        # G001 起（当前 G003）
@@ -65,7 +65,9 @@ python -X utf8 tools/gui/app.py
 python -X utf8 tools/gui/test_core.py
 ```
 
-覆盖状态/健康、普通/S 线/支线新增、冲突与重名拦截、源表线路与本地新增线路改字段、撤销、无变化不提交、单位规范化、结构漂移阻止、源表手改吸收、生成物重建、移除本地新增、非 git 仓库拒绝写入等核心路径。G003 追加：仅保存不构建、待重建状态持久化与重建后清除、待重建时发布被拒、多值字段分隔符归一与 `/` 警告、操作说明/旧记录回填、撤销原因、高级模式 ID 预检、数据基线自动接受。G004 追加：显示名/曾用名覆盖、源表键与 slug 不变、改名冲突/未命中/空值拒绝、本地新增改名清理、撤销。`/site/` 托管属 HTTP 层，不在 `test_core.py` 里，由 `smoke_http.py` 在临时实例上覆盖。测试在 `.scratch/gui-tests/` 下建临时仓库（已被 `.gitignore` 忽略），不会改当前工作区。新增/修改写操作时，先在 `test_core.py` 补用例，再改 UI。
+覆盖状态/健康、普通/S 线/支线新增、冲突与重名拦截、源表线路与本地新增线路改字段、撤销、无变化不提交、单位规范化、结构漂移阻止、源表手改吸收、生成物重建、移除本地新增、非 git 仓库拒绝写入等核心路径。G003 追加：仅保存不构建、待重建状态持久化与重建后清除、待重建时发布被拒、多值字段分隔符归一与 `/` 警告、操作说明/旧记录回填、撤销原因、高级模式 ID 预检、数据基线自动接受。G004 追加：显示名/曾用名覆盖、源表键与 slug 不变、改名冲突/未命中/空值拒绝、本地新增改名清理、撤销。G005 追加：新建线网写城市表/段表、重复城市码/三字码、城市码不一致、建网后加线、撤销建网、参考表脏阻止。`/site/` 托管属 HTTP 层，不在 `test_core.py` 里，由 `smoke_http.py` 在临时实例上覆盖。测试在 `.scratch/gui-tests/` 下建临时仓库（已被 `.gitignore` 忽略），不会改当前工作区。新增/修改写操作时，先在 `test_core.py` 补用例，再改 UI。
+
+**耗时参考**：`test_core` 约 60s（43 项，每项复制临时仓库 + build/validate）；`verify --fast` 约 20s；`verify --full` 约 87s（含 `smoke_http`）。日常用 `--fast`/`--changed`，T1 全量在收尾跑一次。
 
 日常自检（对真实仓库，只读）：
 
@@ -116,7 +118,7 @@ python -X utf8 tools/gui/smoke_http.py --keep
 
 - **T0/T1 不启浏览器、不截图**；浏览器只在 T2 跑一次。
 - T2 的浏览器检查用**一个脚本连续做多步**，返回 DOM 断言；截图只留 1 张关键图。
-- **每个 bug 必须补一个回归测试**（`test_core.py` 或 `test_verify.py`）；人工冒烟不能替代测试。
+- **每个 bug/过程问题必须补一个回归测试**（`test_core.py` 或 `test_verify.py`），并**当天**写进 `docs/reference/开发经验_GUI_G001-G005.md`；人工冒烟不能替代测试和复盘。
 - `verify.py` 的失败只打印该检查尾部日志；完整日志用 `--verbose`。
 - 超过预算就停，先报告“卡在哪”，不要无限加冒烟。
 
@@ -143,6 +145,7 @@ site/data.js、data/线路数据_清洗版.csv、data/构建统计.json（生成
 - 改已有线路：写 `手工修订.csv`；如果是本地新增线路，则直接改 `新增线路.csv`。
 - 改名：写 `线路改名.csv`；`源表线路名称` 仍是映射键，`显示名称` 只改站点/GUI 展示，`uid`/`slug` 不变；源表名自动作为曾用名。
 - 新增线路：写 `新增线路.csv` + `线路映射_DRAFT.csv` + `线路ID_6到7对照.csv` + `核对记录.csv` + 操作记录；槽位 `0`/`≥51`/`9xx` 再加 `线路槽位.csv`。
+- 新建线网（G005）：写 `城市三字码.csv`（城市不存在时）+ `线网城市码段.csv` + 操作记录；只做单城市/单 primary 段，不 build（零线路不改站点），可撤销。
 - **两种保存路径（G003）**：
   - `仅保存`：写覆盖层/台账 + 核对/操作记录 → `validate_ids.py` → 本地 commit；**不** build、不跑 `check_site.py`、不更新 `site/data.js`；写 `revisions/gui/pending.json`；
   - `保存并重建`：同上 + `build.py`/`validate_ids.py`/`check_site.py` → 生成物 + 本地 commit；成功后清除 `pending.json`。
@@ -163,8 +166,8 @@ site/data.js、data/线路数据_清洗版.csv、data/构建统计.json（生成
 | GET | `/api/state` | 线路列表、元信息、健康、最近操作、快照、待重建信息（`meta.pendingRebuild`）、站点预览地址（`siteUrl`） |
 | GET | `/api/line?net=&name=` | 单条线路详情（含源表名、显示名、曾用名、有效值、ID、核对记录） |
 | GET | `/api/health` | 健康检查 |
-| POST | `/api/preview` | `{action:"edit"\|"add"\|"rename", payload}`：预检，返回变更/建议 ID/将写文件/`planHash`，不落盘 |
-| POST | `/api/apply` | `{action:"edit"\|"add"\|"rename", payload, planHash, skipBuild?}`：快照 → 写入 →（`skipBuild:true` 时只跑 validate + 写待重建 + 本地 commit）或（build/validate/check → 本地 commit）；`rename` 强制全量构建、不支持 skipBuild；失败回滚 |
+| POST | `/api/preview` | `{action:"edit"\|"add"\|"add-network"\|"rename", payload}`：预检，返回变更/建议 ID/将写文件/`planHash`，不落盘 |
+| POST | `/api/apply` | `{action:"edit"\|"add"\|"add-network"\|"rename", payload, planHash, skipBuild?}`：快照 → 写入 →（`skipBuild:true` 时只跑 validate + 写待重建 + 本地 commit）或（build/validate/check → 本地 commit）；`add-network` 只写参考表、不构建；失败回滚 |
 | POST | `/api/pipeline` | 重建（build + validate + check + 接受基线）；生成物有变化时提交 `gui: 重建`；成功后清除待重建 |
 | POST | `/api/baseline` | `build.py --accept-baseline`，更新数据基线 |
 | POST | `/api/undo` | `{id, reason?}`：撤销最近一次操作；原因写入操作记录/快照/commit |
@@ -269,6 +272,6 @@ GUI 用五类管理“哪些能写、哪些只能读”。分类在 `core.classi
 
 ## 14. 版本与文档
 
-- 版本线：`G001`（2026-12-06 初版）、`G002`（2026-12-06 一键发布 + 来源推荐）、`G003`（2026-12-06 / v0.3 仅保存与待重建、站点预览、说明与撤销原因、ID 预检、数据基线、分隔符），之后 `G004`…；每条记入 `CHANGELOG.md`。
+- 版本线：`G001`（2026-12-06 初版）、`G002`（2026-12-06 一键发布 + 来源推荐）、`G003`（2026-12-06 / v0.3 仅保存与待重建、站点预览、说明与撤销原因、ID 预检、数据基线、分隔符）、`G004`（2026-12-06 / v0.4 改名保 ID）、`G005`（2026-12-07 / v0.5 新建线网）；每条记入 `CHANGELOG.md`。
 - 提交前缀：`gui:`；涉及站点文件时另开站点 `R0xx`，不混在 GUI 提交里。站点城市显示统一是 `R034`，不属于 GUI 版本线。
-- 相关文档：用户向 [GUI 使用说明](../../docs/guides/GUI使用说明.md)、后续规划 [线路编辑器后续规划](../../docs/planning/线路编辑器后续规划.md)、方案历史 [新增线路工具计划](../../docs/planning/新增线路工具计划.md)、协作约定 [AI 协作约定](../../docs/reference/AI协作约定.md)、失败复盘 [GUI 开发经验](../../docs/reference/开发经验_GUI_G001-G004.md)。
+- 相关文档：用户向 [GUI 使用说明](../../docs/guides/GUI使用说明.md)、后续规划 [线路编辑器后续规划](../../docs/planning/线路编辑器后续规划.md)、方案历史 [新增线路工具计划](../../docs/planning/新增线路工具计划.md)、协作约定 [AI 协作约定](../../docs/reference/AI协作约定.md)、失败复盘 [GUI 开发经验](../../docs/reference/开发经验_GUI_G001-G005.md)。

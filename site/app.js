@@ -407,6 +407,9 @@
       $('#heroLength').textContent = fmtWan(meta.length);
       $('#heroStations').textContent = fmtHundred(meta.stations);
     }
+    if ($('#netCountTitle')) {
+      $('#netCountTitle').textContent = meta.netCount + ' 个线网';
+    }
     if ($('#footTotal')) {
       $('#footTotal').textContent = meta.total;
       $('#footNets').textContent = meta.netCount;
@@ -1599,6 +1602,7 @@
       const crLink = $('#aboutProse a[href="#/copyright"]');
       t.ok('关于我们里的版权链接是站内链接', !!crLink && !crLink.getAttribute('target'));
       t.eq('页脚线路数与 meta 一致', Number($('#footTotal').textContent), meta.total);
+      t.eq('线网标题与 meta 一致', $('#netCountTitle').textContent, meta.netCount + ' 个线网');
       const hrefOf = id => { const a = document.getElementById(id); return a ? a.getAttribute('href') : null; };
       t.eq('页脚关于我们链接', hrefOf('footAbout'), '#/about');
       t.eq('页脚联系我们链接', hrefOf('footContact'), '#/contact');
