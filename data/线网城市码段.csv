@@ -45,3 +45,10 @@
 昆明,昆明,5301,kmg,primary,active,三字城市码,
 兰州,兰州,6201,lhw,primary,active,三字城市码,
 乌鲁木齐,乌鲁木齐,6501,urc,primary,active,三字城市码,
+港铁,香港,8100,hkg,primary,active,IATA,
+澳门,澳门,8200,mfm,primary,active,IATA,
+台北都会区,台北,7100,tpe,primary,active,IATA,
+台北都会区,新北,7101,ntc,member,active,UN/LOCODE,TWNTC；同网三市均建码，按线路归属选段
+台北都会区,桃园,7102,tya,member,active,用户指定,TWTYN 的 TYN 与太原冲突；同网三市均建码
+台中,台中,7103,rmq,primary,active,IATA,
+高雄,高雄,7104,khh,primary,active,IATA,

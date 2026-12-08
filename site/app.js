@@ -7,8 +7,10 @@
 
   const M = window.METRO;
   if (!M) return;
-  const L = M.lines;
-  const meta = M.meta;
+  const fullL = M.lines;
+  const onlyMainland = new URLSearchParams(location.search).get('mainland') === '1';
+  const L = onlyMainland ? fullL.filter(l => l.region !== '港澳台') : fullL;
+  let meta = M.meta;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
@@ -27,6 +29,35 @@
   }
   const f2 = v => (v == null ? '—' : (Math.round(v * 100) / 100).toFixed(2));
   const sum = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
+
+  if (onlyMainland) {
+    const nets = new Set(L.map(l => l.net));
+    const cities = new Set();
+    L.forEach(l => (l.cities || []).forEach(c => cities.add(c)));
+    const shared = {};
+    Object.keys(M.meta.netSharedTrains || {}).forEach(k => {
+      if (nets.has(k)) shared[k] = M.meta.netSharedTrains[k];
+    });
+    meta = Object.assign({}, M.meta, {
+      total: L.length,
+      netCount: nets.size,
+      cityCount: cities.size,
+      length: Math.round(sum(L, l => l.length) * 10) / 10,
+      stations: sum(L, l => l.stations),
+      trains: sum(L, l => l.trains) + sum(L, l => l.trainsOwn) + sum(Object.values(shared), x => x),
+      netSharedTrains: shared,
+      goa4: L.filter(l => l.goa === 'GoA4').length,
+      goa3: L.filter(l => l.goa === 'GoA3').length,
+      goaNA: L.filter(l => l.goaNA).length,
+      review1: L.filter(l => l.review === 1).length,
+      review2: L.filter(l => l.review === 2).length,
+      confA: L.filter(l => l.conf === 'A').length,
+      confB: L.filter(l => l.conf === 'B').length,
+      confC: L.filter(l => l.conf === 'C').length,
+      verified: L.filter(l => l.verified).length,
+      verifiedFlags: sum(L, l => (l.flags || []).filter(f => f.v).length),
+    });
+  }
   // R034：多城市统一用 " / " 展示；数据里的 city/cities 不改
   const cityText = l => {
     const parts = Array.isArray(l && l.cities) ? l.cities.filter(Boolean) : [];
@@ -169,7 +200,7 @@
     return {
       name, count: ls.length,
       length: sum(ls, l => l.length), stations: sum(ls, l => l.stations),
-      trains: sum(ls, l => l.trains) + ((meta.netSharedTrains || {})[name] || 0),
+      trains: sum(ls, l => l.trains) + sum(ls, l => l.trainsOwn) + ((meta.netSharedTrains || {})[name] || 0),
       sharedTrains: (meta.netSharedTrains || {})[name] || 0,
       goa4: ls.filter(l => l.goa === 'GoA4').length,
       cities: Array.from(new Set(ls.reduce((a, l) => a.concat(l.cities), []))),
@@ -179,11 +210,11 @@
 
   const state = {
     view: 'overview', q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '',
-    carGroups: [], tags: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
+    carGroups: [], tags: [], pids: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
   };
   // 进入线路库时先清空旧筛选，再套用本次点击带来的条件
   function emptyFilters() {
-    return { q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], spacingMin: '', spacingMax: '' };
+    return { q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], spacingMin: '', spacingMax: '' };
   }
   function applyFilters(patch) {
     const p = Object.assign({}, patch);
@@ -232,6 +263,7 @@
     if (state.cars) p.set('cars', state.cars);
     if (state.carGroups.length) p.set('cargroup', state.carGroups.join(','));
     if (state.tags.length) p.set('tag', state.tags.join(','));
+    if (state.pids.length) p.set('pid', state.pids.join(','));
     if (state.speeds.length) p.set('speed', state.speeds.join(','));
     if (state.spacingMin !== '') p.set('smin', state.spacingMin);
     if (state.spacingMax !== '') p.set('smax', state.spacingMax);
@@ -260,6 +292,7 @@
     state.cars = p.get('cars') || '';
     state.carGroups = list('cargroup');
     state.tags = list('tag');
+    state.pids = list('pid');
     state.speeds = Array.from(new Set(list('speed').map(normalizeSpeedKey)));
     state.spacingMin = p.get('smin') || '';
     state.spacingMax = p.get('smax') || '';
@@ -858,7 +891,8 @@
     { key: 'kinds', el: '#fKind' },
     { key: 'goas', el: '#fGoa' },
     { key: 'speeds', el: '#fSpeed' },
-    { key: 'tags', el: '#fTag' }
+    { key: 'tags', el: '#fTag' },
+    { key: 'pids', el: '#fPid' }
   ];
 
   function msOptions(key) {
@@ -882,6 +916,13 @@
     if (key === 'tags') {
       const map = {};
       L.forEach(l => (l.tagsList || []).forEach(t => { map[t] = (map[t] || 0) + 1; }));
+      return Object.keys(map)
+        .sort((a, b) => map[b] - map[a] || a.localeCompare(b, 'zh'))
+        .map(t => ({ value: t, label: t, count: map[t] }));
+    }
+    if (key === 'pids') {
+      const map = {};
+      L.forEach(l => (l.pidsList || []).forEach(t => { map[t] = (map[t] || 0) + 1; }));
       return Object.keys(map)
         .sort((a, b) => map[b] - map[a] || a.localeCompare(b, 'zh'))
         .map(t => ({ value: t, label: t, count: map[t] }));
@@ -1038,6 +1079,7 @@
       if (state.cars && !matchCars(l, state.cars)) return false;
       if (state.carGroups.length && !state.carGroups.includes(l.carsGroup)) return false;
       if (state.tags.length && !state.tags.some(t => (l.tagsList || []).includes(t))) return false;
+      if (state.pids.length && !state.pids.some(t => (l.pidsList || []).includes(t))) return false;
       if (state.speeds.length && !state.speeds.some(s => inSpeed(l, s))) return false;
       if (spacing.active) {
         if (l.spacing == null) return false;
@@ -1169,7 +1211,7 @@
         <td class="num">${l.length == null ? '—' : f2(l.length)}</td>
         <td class="num">${l.stations == null ? '—' : l.stations}</td>
         <td class="num">${l.spacing == null ? '—' : f2(l.spacing)}</td>
-        <td class="num">${l.trains == null ? '—' : l.trains}</td>
+        <td class="num">${l.trainsShared ? '共用' + l.trainsShared + (l.trainsOwn ? '+自有' + l.trainsOwn : '') : (l.trainsText ? esc(l.trainsText) : (l.trains == null ? '—' : l.trains))}</td>
         <td><span class="badge goa${l.goa === 'GoA4' ? ' g4' : ''}">${esc(goaLabel(l))}</span></td>
         <td><span class="badge kind" style="--c:${kindColor(l.kindMain)}">${esc(l.kindMain || '—')}</span>${extra}</td>
         <td class="feature-cell">${tagBadges(l.tagsList)}</td>
@@ -1264,7 +1306,16 @@
     const doneFlags = flags.filter(f => f.v);
     const vrecs = l.verified || [];
     const netShared = (meta.netSharedTrains || {})[l.net] || 0;
-    const sharedTrains = l.trains == null && netShared ? netShared : 0;
+    const sharedTrains = l.trainsShared || (l.trains == null ? netShared : 0);
+    const sharedWith = l.trainsSharedWith || '同线网其他线路';
+    const ownTrains = l.trainsOwn || 0;
+    const trainText = l.trainsText || (
+      sharedTrains
+        ? (ownTrains
+            ? '共用' + fmt(sharedTrains) + '+自有' + fmt(ownTrains) + ' '
+            : '共用 ' + fmt(sharedTrains) + ' ')
+        : (ownTrains ? '自有 ' + fmt(ownTrains) + ' ' : fmt(l.trains)));
+
     const tagBadges = l.tagsList.map(t => `<span class="badge tag">${esc(t)}</span>`).join('');
     const kindBadges = l.kinds.map(k => `<span class="badge kind" style="--c:${kindColor(k)}">${esc(k)}</span>`).join('');
 
@@ -1286,14 +1337,14 @@
           <div class="metric"><div class="k">运营里程</div><div class="v">${l.length == null ? '—' : f2(l.length)}<small>km</small></div></div>
           <div class="metric"><div class="k">车站数</div><div class="v">${fmt(l.stations)}<small>座</small></div></div>
           <div class="metric"><div class="k">平均站间距</div><div class="v">${l.spacing == null ? '—' : f2(l.spacing)}<small>km</small></div></div>
-          <div class="metric"><div class="k">配属列车</div><div class="v">${sharedTrains ? '共用 ' + fmt(sharedTrains) + ' ' : fmt(l.trains)}<small>列</small></div></div>
+          <div class="metric"><div class="k">配属列车</div><div class="v">${trainText}<small>${l.trainsText ? '' : '列'}</small></div></div>
         </div>
 
         <dl class="dl">
           <dt>所在城市</dt><dd>${esc(cityText(l))}</dd>
           ${l.carsGroup && l.carsGroup !== l.cars ? `<dt>编组分组</dt><dd>${esc(l.carsGroup)}</dd>` : ''}
           ${l.carsMixed ? `<dt>可编组</dt><dd>${esc((l.carsKeys || []).join(' / '))}</dd>` : ''}
-          ${sharedTrains ? `<dt>配属口径</dt><dd>与同线网其他线路共用 ${sharedTrains} 列，单线不重复计</dd>` : ''}
+          ${sharedTrains ? `<dt>配属口径</dt><dd>${ownTrains ? `参与市区线共用 ${sharedTrains} 列，单线不重复计；另有 ${ownTrains} 列${l.trainsOwnType ? ' ' + esc(l.trainsOwnType) + ' 常态专用（可车务调动）' : ' 常态专用（可车务调动）'}` : `与${esc(sharedWith)}共用 ${sharedTrains} 列，单线不重复计`}</dd>` : ''}
           <dt>制造商</dt><dd>${esc(l.maker || '—')}</dd>
           <dt>PIDS</dt><dd>${esc(l.pids || '—')}</dd>
           <dt>性质</dt><dd>${esc(l.kindRaw || '—')}</dd>
@@ -1490,7 +1541,7 @@
     $('#btnExport').addEventListener('click', () => {
       const rows = selected.size ? L.filter(l => selected.has(l.slug)) : currentRows();
       const head = ['所属线网', '线路名称', '所在城市', '编组', '编组分组', '可编组', '最高运营时速', '运营里程km', '车站数', '平均站间距km', '主要车辆制造商', '自动化运行程度', '配属列车数', 'PIDS', '线路性质', '线路特点', '备考', '吐槽', '数据等级'];
-      const body = rows.map(l => [l.net, l.name, l.city, l.cars, l.carsGroup, (l.carsKeys || []).join('；'), l.speed, l.length, l.stations, l.spacing, l.maker, l.goa, l.trains, l.pids, l.kindRaw, l.tagsRaw, l.note, l.gripe, l.conf]);
+      const body = rows.map(l => [l.net, l.name, l.city, l.cars, l.carsGroup, (l.carsKeys || []).join('；'), l.speed, l.length, l.stations, l.spacing, l.maker, l.goa, l.trainsShared ? '共用' + l.trainsShared + (l.trainsOwn ? '+自有' + l.trainsOwn : '') : (l.trainsText || l.trains), l.pids, l.kindRaw, l.tagsRaw, l.note, l.gripe, l.conf]);
       const csv = [head].concat(body).map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
       const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
@@ -1834,6 +1885,24 @@
     box.textContent = log.join('\n') + '\n\n' + pass + ' 项通过 · ' + fail + ' 项失败 · '
       + groups + ' 组 · ' + Math.round(performance.now() - tStart) + 'ms';
     document.body.appendChild(box);
+  }
+
+  const scopeToggle = $('#onlyMainland');
+  if (scopeToggle) {
+    scopeToggle.checked = onlyMainland;
+    scopeToggle.addEventListener('change', () => {
+      const p = new URLSearchParams(location.search);
+      if (scopeToggle.checked) p.set('mainland', '1');
+      else p.delete('mainland');
+      const q = p.toString();
+      location.href = location.pathname + (q ? '?' + q : '') + '#/overview';
+    });
+  }
+  const statCaveat = $('#statCaveat');
+  if (statCaveat) {
+    statCaveat.textContent = onlyMainland
+      ? '当前仅大陆；里程与车站为逐条线路的简单相加：共线、贯通区段与换乘站会重复计入，因此不等于任何官方口径的“运营总里程”。'
+      : '统计含港澳台；里程与车站为逐条线路的简单相加：共线、贯通区段与换乘站会重复计入，因此不等于任何官方口径的“运营总里程”。';
   }
 
 })();

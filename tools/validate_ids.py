@@ -36,7 +36,9 @@ def main():
         errors.append("源表/新增线路重复线网+名称：" + "；".join(f"{a} / {b}" for a, b in dups))
     mapping = rows(MAP)
     cities = {r["城市"].strip(): r for r in rows(CITY)}
+    city_by_code = {r["城市码"].strip(): r for r in cities.values()}
     nets = rows(NET)
+    net_codes = {(r["线网"].strip(), r["城市码"].strip()) for r in nets}
     ledger = rows(LEDGER)
     audit = rows(AUDIT)
 
@@ -79,10 +81,14 @@ def main():
                 errors.append(f"槽位不是 3 位：{r['线路名称']} {slot}")
         if uid and slug:
             code = r["城市段"].strip()
-            if not code or code not in {x["城市码"].strip() for x in cities.values()}:
+            if not code or code not in city_by_code:
                 errors.append(f"城市段不在城市表：{r['线路名称']} {code}")
+            elif city_by_code[code]["三字码"].strip() != r["城市三字码"].strip():
+                errors.append(f"城市码/三字码不一致：{r['线路名称']} {code} / {r['城市三字码']}")
             if r["归属线网"] not in {x["线网"] for x in nets}:
                 errors.append(f"线网不在段表：{r['线路名称']} {r['归属线网']}")
+            elif (r["归属线网"].strip(), code) not in net_codes:
+                errors.append(f"城市段不属于该线网：{r['线路名称']} {r['归属线网']} / {code}")
             if r["归属线网"] == "天津":
                 if code not in ("1200", "1205"):
                     errors.append(f"天津线路用了错误段：{r['线路名称']} {code}")

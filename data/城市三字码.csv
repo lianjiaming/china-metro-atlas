@@ -45,3 +45,10 @@
 西安,6101,xiy,IATA,confirmed,XIY；SIA 是 UN/LOCODE 机场码，不采用
 武汉,4201,wuh,三字城市码,confirmed,
 成都,5101,ctu,三字城市码,confirmed,
+香港,8100,hkg,IATA,confirmed,
+澳门,8200,mfm,IATA,confirmed,
+台北,7100,tpe,IATA,confirmed,
+新北,7101,ntc,UN/LOCODE,confirmed,TWNTC；TPE 已被台北占用
+桃园,7102,tya,用户指定,confirmed,TWTYN 的 TYN 与太原 IATA 冲突；TPE 属台北
+台中,7103,rmq,IATA,confirmed,
+高雄,7104,khh,IATA,confirmed,

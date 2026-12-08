@@ -4,21 +4,58 @@
 做的事：
   1. 把主仓库的 tracked 文件（除 docs/、preview/）同步到 .scratch/publish；
   2. 在发布仓库里 git add + commit（消息由 --message 指定）；
-  3. git push 到 GitHub，触发 Actions 部署。
+  3. git push 到 GitHub，触发 Actions 部署；
+  4. push 后检查 ref，避免“退出码 1 但已经推上去”的假失败。
 
 用法：
   python tools/publish.py -m "data: 新增 XX 线"
   python tools/publish.py -m "site: 修个样式" --dry-run
+  python tools/publish.py --push-only   # 断网/切热点后补推，不重新同步
 """
 import argparse
 import os
 import shutil
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, '.scratch', 'publish')
 SKIP = ('docs/', 'preview/')
+
+# push 输出里的错误分类。顺序重要：认证/拒绝优先，避免被当成网络抖动重试。
+AUTH_MARKERS = (
+    'authentication failed',
+    'permission denied',
+    'repository not found',
+    'invalid username or password',
+    'access denied',
+    'http 403',
+    ' 403',
+)
+REJECT_MARKERS = (
+    'non-fast-forward',
+    'fetch first',
+    'remote rejected',
+    'failed to push some refs',
+)
+TRANSIENT_MARKERS = (
+    'connection reset',
+    'connection was reset',
+    'connection aborted',
+    'failed to connect',
+    'could not resolve host',
+    'timed out',
+    'timeout',
+    'rpc failed',
+    'recv failure',
+    'early eof',
+    'unexpected disconnect',
+    'http 500',
+    'http 502',
+    'http 503',
+    'http 504',
+)
 
 
 def run(cmd, cwd, check=True):
@@ -55,12 +92,120 @@ def sync():
     return n
 
 
+def _git(args, cwd=PUB):
+    return run(['git'] + args, cwd=cwd, check=False)
+
+
+def _short_head():
+    rc, out = _git(['rev-parse', '--short', 'HEAD'])
+    return out.strip() if rc == 0 and out.strip() else '未知'
+
+
+def _ref_state():
+    """返回 (是否已同步, 原因)。
+
+    不用 push 的退出码判断：Git Bash/PowerShell 下可能已经推上去，但
+    sh.exe 的管道噪声让进程返回 1。以本地 HEAD 和 origin/main 是否
+    一致、以及 status 里是否还有 ahead 为准。
+    """
+    rc_head, head = _git(['rev-parse', 'HEAD'])
+    rc_remote, remote = _git(['rev-parse', 'origin/main'])
+    rc_status, status = _git(['status', '-sb'])
+    head = head.strip()
+    remote = remote.strip()
+    status = status.strip()
+    if rc_head != 0 or rc_remote != 0 or rc_status != 0 or not head or not remote:
+        return False, '无法读取发布库 HEAD / origin/main'
+    if head != remote:
+        return False, f'HEAD {head[:8]} 与 origin/main {remote[:8]} 不一致'
+    if any(mark in status for mark in ('[ahead', '[behind', '[diverged')):
+        return False, '发布库仍有未同步的提交'
+    return True, ''
+
+
+def _classify_push_error(out):
+    low = out.lower()
+    if any(marker in low for marker in AUTH_MARKERS):
+        return 'auth'
+    if any(marker in low for marker in REJECT_MARKERS):
+        return 'reject'
+    if any(marker in low for marker in TRANSIENT_MARKERS):
+        return 'transient'
+    return 'other'
+
+
+def _print_push_failure(reason):
+    print(f'推送未完成：{reason}')
+    print(f'本地发布提交：{_short_head()}（未丢失）')
+    print('切换网络后执行：')
+    print('  python -X utf8 tools/publish.py --push-only')
+    print('不要重新同步或重建发布库。')
+
+
+def push(retries=1):
+    """推送并确认 ref。只有失败时才重试/等待。"""
+    attempts = max(1, int(retries))
+    for attempt in range(1, attempts + 1):
+        rc, out = run(['git', 'push', '--porcelain', 'origin', 'main'],
+                      cwd=PUB, check=False)
+        tail = [line for line in out.splitlines() if line.strip()][-4:]
+        if tail:
+            print('\n'.join(tail))
+
+        ok, reason = _ref_state()
+        if ok:
+            if rc != 0:
+                print('注意：push 退出码非 0，但远端 ref 已更新；按成功处理。')
+            print(f'已推送：{_short_head()}')
+            return 0
+
+        kind = _classify_push_error(out)
+        if kind in ('auth', 'reject') or rc == 0:
+            _print_push_failure(reason)
+            return 1
+
+        if kind == 'transient' and attempt < attempts:
+            wait = 2 * attempt
+            print(f'推送失败（网络层），{wait}s 后重试（{attempt}/{attempts}）…')
+            time.sleep(wait)
+            continue
+
+        _print_push_failure(reason)
+        return 1
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('-m', '--message', required=True, help='提交信息')
+    ap.add_argument('-m', '--message', help='提交信息（正常发布必填）')
     ap.add_argument('--dry-run', action='store_true', help='只同步和显示，不提交不推送')
-    ap.add_argument('--allow-empty', action='store_true', help='没有改动时也继续')
+    ap.add_argument('--allow-empty', action='store_true', help='保留旧参数；无实际作用')
+    ap.add_argument('--push-only', action='store_true',
+                    help='重试发布优先用它；只补推待推送提交，不重新同步/提交')
+    ap.add_argument('--retries', type=int, default=1,
+                    help='push 失败后的重试次数；默认 1（不自动重试），只在失败时等待')
     args = ap.parse_args()
+
+    if args.push_only and args.dry_run:
+        ap.error('--push-only 与 --dry-run 不能同时使用')
+    if args.push_only and args.message:
+        ap.error('--push-only 不需要 -m/--message')
+
+    if not os.path.isdir(os.path.join(PUB, '.git')):
+        print(f'发布目录未配置：{os.path.join(PUB, ".git")} 不存在')
+        return 1
+
+    if args.push_only:
+        ok, reason = _ref_state()
+        if ok:
+            print('发布库已经同步，没有待推送提交。')
+            return 0
+        if 'HEAD' not in reason and '未同步' not in reason:
+            print(f'继续推送：{reason}')
+        return push(args.retries)
+
+    if not args.message:
+        ap.error('正常发布需要 -m/--message')
 
     n = sync()
     print(f'同步 {n} 个文件到 .scratch/publish')
@@ -83,14 +228,7 @@ def main():
         # 不能因为“没有新改动”就直接返回，否则重试永远不会 push。
         print('检查本地是否有待推送的发布提交…')
 
-    rc, out = run(['git', 'push', 'origin', 'main'], cwd=PUB, check=False)
-    tail = [l for l in out.splitlines() if l.strip()][-3:]
-    print('\n'.join(tail))
-    if rc != 0 or 'remote rejected' in out or 'failed to push' in out:
-        print('推送失败；如果是认证问题，见 docs/guides/部署指南.md §11。')
-        return 1
-    print('已推送；GitHub Actions 约 20 秒后完成部署。')
-    return 0
+    return push(args.retries)
 
 
 if __name__ == '__main__':

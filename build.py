@@ -5,8 +5,8 @@
   python build.py                     正常构建
   python build.py --accept-baseline   确认数据变更后，把本次汇总写进 data/数据基线.json
 """
-import pandas as pd, re, json, os, statistics, datetime, sys
-from collections import Counter, defaultdict
+import pandas as pd, re, json, os, datetime, sys
+from collections import Counter
 
 SRC = '全国地铁数据整理_数据表_表格.csv'
 OUT_DIR = 'site'
@@ -21,6 +21,8 @@ FIXUP_SRC = os.path.join(DATA_DIR, '手工修订.csv')
 OVERLAY_SRC = os.path.join(DATA_DIR, '新增线路.csv')
 RENAME_SRC = os.path.join(DATA_DIR, '线路改名.csv')
 NET_SHARED_SRC = os.path.join(DATA_DIR, '线网补充.csv')
+LINE_SHARED_SRC = os.path.join(DATA_DIR, '线路共用配属.csv')
+OVERSEAS_CITIES = {'香港', '澳门', '台北', '新北', '桃园', '台中', '高雄'}
 UID_RE = re.compile(r'^\d{7}$')
 SLUG_RE = re.compile(r'^[a-z]{3}-\d{3}$')
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -103,6 +105,53 @@ def read_net_shared(path):
 
 
 NET_SHARED = read_net_shared(NET_SHARED_SRC)
+
+
+def read_line_shared(path):
+    """线路级共用配属：线网,线路,共用组,共用列车数,共用对象,备注。
+
+    同一组的多条线路共享一个车队；每组在 meta.trains 只计一次。
+    """
+    if not os.path.exists(path):
+        return {}, {}, {}
+    sdf = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    recs, groups, group_net = {}, {}, {}
+    for _, r in sdf.iterrows():
+        net = r['线网'].strip()
+        line = r['线路'].strip()
+        group = r['共用组'].strip()
+        raw = r['共用列车数'].strip()
+        if not net or not line or not group or not raw:
+            continue
+        try:
+            count = int(float(raw))
+        except ValueError:
+            print('line_shared: 无法解析', net, line, raw)
+            continue
+        if group in groups and groups[group] != count:
+            raise SystemExit(f'共用组列车数不一致：{group} {groups[group]} / {count}')
+        if (net, line) in recs:
+            raise SystemExit(f'线路共用配属重复：{net} / {line}')
+        own_raw = (r.get('自有列车数') or '').strip()
+        try:
+            own = int(float(own_raw)) if own_raw else 0
+        except ValueError:
+            print('line_shared: 无法解析自有列车数', net, line, own_raw)
+            own = 0
+        groups[group] = count
+        group_net[group] = net
+        recs[(net, line)] = {
+            'group': group,
+            'count': count,
+            'with': r['共用对象'].strip(),
+            'note': r['备注'].strip(),
+            'own': own,
+            'ownType': (r.get('自有车型') or '').strip(),
+        }
+    return recs, groups, group_net
+
+
+LINE_SHARED, SHARED_GROUPS, SHARED_GROUP_NET = read_line_shared(LINE_SHARED_SRC)
 
 def read_table(path):
     """飞书导出可能是 UTF-8 BOM，也可能是 GB18030，自动识别。"""
@@ -425,6 +474,13 @@ for _, r in df.iterrows():
     rename = RENAME_MAP.get((net, name))
     active_rename = bool(rename and rename['active'])
     goa_raw = txt(r['自动化运行程度'])
+    trains_raw = txt(r['配属列车数'])
+    trains = None
+    if trains_raw:
+        try:
+            trains = int(float(trains_raw))
+        except ValueError:
+            pass
     d = {
         'net': net,
         'name': rename['display'] if active_rename else name,
@@ -434,7 +490,8 @@ for _, r in df.iterrows():
         'speed': None if pd.isna(r['最高运营时速']) else int(r['最高运营时速']),
         'length': None if pd.isna(r['运营里程']) else round(float(r['运营里程']), 2),
         'stations': None if pd.isna(r['车站数']) else int(r['车站数']),
-        'trains': None if pd.isna(r['配属列车数']) else int(r['配属列车数']),
+        'trains': trains,
+        'trainsText': trains_raw if trains is None and trains_raw else None,
         'maker': txt(r['主要车辆制造商']),
         'goa': goa_raw,
         'goaNA': goa_raw in GOA_NA,
@@ -448,6 +505,16 @@ for _, r in df.iterrows():
         d['sourceName'] = name
         d['aliases'] = rename['aliases']
     d['cities'] = split(d['city'])
+    d['region'] = '港澳台' if any(c in OVERSEAS_CITIES for c in d['cities']) else '内地'
+    shared = LINE_SHARED.get((net, name))
+    if shared:
+        d['trains'] = None
+        d['trainsText'] = None
+        d['trainsShared'] = shared['count']
+        d['trainsSharedWith'] = shared['with']
+        d['trainsSharedGroup'] = shared['group']
+        d['trainsOwn'] = shared['own']
+        d['trainsOwnType'] = shared['ownType']
     d['kinds'] = split(d['kind'])
     d['tagsList'] = split(d['tags'])
     d['makers'] = split(d['maker'])
@@ -484,18 +551,6 @@ print(f"cars_c: C-only {C_LINES} 条 / 市域C {RC_LINES} 条（keys {C_KEYS}/{R
 def flag(d, code, level, text):
     d['flags'].append({'c': code, 'l': level, 't': text})
 
-# 同类中位数，用于“与同类不一致”的提示
-by_kind = defaultdict(list)
-for d in lines:
-    if d['kindMain']:
-        by_kind[d['kindMain']].append(d)
-kind_median = {}
-for k, v in by_kind.items():
-    sp = [x['spacing'] for x in v if x['spacing']]
-    spd = [x['speed'] for x in v if x['speed']]
-    if len(v) >= 6 and sp:
-        kind_median[k] = {'spacing': statistics.median(sp), 'speed': statistics.median(spd) if spd else None}
-
 # ---------- 第二遍：校验标记 ----------
 MISS_FIELDS = [('length','里程','warn'), ('stations','车站数','warn'), ('trains','配属列车数','check'),
                ('cars','编组','check'), ('speed','最高运营时速','check'), ('maker','主要车辆制造商','check'),
@@ -504,7 +559,8 @@ SHARED_FLEET = re.compile(r'共用|贯通运营|无单独|不单独')
 
 for d in lines:
     # 共用列车、支线贯通：配车数没有独立值，属于“不适用”，不是“缺失”
-    shared_trains = d['trains'] is None and bool(d['note'] and SHARED_FLEET.search(d['note']))
+    shared_trains = bool(d.get('trainsShared')) or (
+        d['trains'] is None and bool(d['note'] and SHARED_FLEET.search(d['note'])))
     for field, label, level in MISS_FIELDS:
         if field == 'trains' and shared_trains:
             flag(d, 'trains_shared', 'info', '配车与主线共用，未单独统计（不适用）')
@@ -527,21 +583,7 @@ for d in lines:
         if d['kindMain'] == '干线' and d['speed'] >= 140:
             flag(d, 'kind_speed', 'warn', f'标为干线但时速 {d["speed"]}')
 
-    if d['spacing'] and not RAIL_FREE.search((d['name'] or '') + (d['tags'] or '')):
-        if d['spacing'] < 0.8:
-            flag(d, 'spacing_abs', 'info', f'站间距仅 {d["spacing"]} km')
-        elif d['spacing'] > 7:
-            flag(d, 'spacing_abs', 'info', f'站间距达 {d["spacing"]} km')
-        km = kind_median.get(d['kindMain'])
-        # 只对足够长、站数正常的普通线路做同类比较；机场线/快线/短支线天然站距大
-        if km and km['spacing'] and d['length'] >= 12 and (d['stations'] or 0) >= 6 and d['kindMain'] != '功能线':
-            ratio = d['spacing'] / km['spacing']
-            if ratio < 0.5:
-                flag(d, 'spacing_peer', 'check',
-                     f'站间距 {d["spacing"]} km，不足同类中位数（{km["spacing"]:.2f}）的一半；若为普通线路，站数可能偏多')
-            elif ratio > 3.0:
-                flag(d, 'spacing_peer', 'check',
-                     f'站间距 {d["spacing"]} km，是同类中位数（{km["spacing"]:.2f}）的 {ratio:.1f} 倍；若为普通线路，站数可能偏少')
+    # 站间距不再自动提示；里程/站点数据由作者审核。
 
     # 人工核对记录：只有“数值已核实无误”的命中才从待核实清单里移除。
     # 结论为“已查到·待补录”的，仍留在清单里，但会把建议值与来源带上（更接近一份待办）。
@@ -593,6 +635,22 @@ NET_SHARED = {k: v for k, v in NET_SHARED.items() if k in {d['net'] for d in lin
 for k, v in NET_SHARED.items():
     print(f'net_shared: {k} 共用 {v} 列，单线不计')
 
+# 线路级共用：校验所有配置都命中线路，并按“共用组”去重到线网/全站汇总
+used_shared = set()
+for d in lines:
+    if d.get('trainsSharedGroup'):
+        used_shared.add((d['net'], d.get('sourceName') or d['name']))
+missing_shared = sorted(set(LINE_SHARED) - used_shared)
+if missing_shared:
+    raise SystemExit('线路共用配属未命中线路：' + '；'.join(f'{n} / {x}' for n, x in missing_shared))
+
+SHARED_BY_NET = dict(NET_SHARED)
+for group, count in SHARED_GROUPS.items():
+    net = SHARED_GROUP_NET[group]
+    SHARED_BY_NET[net] = SHARED_BY_NET.get(net, 0) + count
+for net, count in SHARED_BY_NET.items():
+    print(f'shared_fleet: {net} 共用 {count} 列，单线不计')
+
 src_mtime = os.path.getmtime(SRC)
 if OVERLAY_N and os.path.exists(OVERLAY_SRC):
     src_mtime = max(src_mtime, os.path.getmtime(OVERLAY_SRC))
@@ -604,8 +662,9 @@ meta = {
     'cityCount': len({c for d in lines for c in d['cities']}),
     'length': round(sum(d['length'] or 0 for d in lines), 1),
     'stations': sum(d['stations'] or 0 for d in lines),
-    'trains': sum(d['trains'] or 0 for d in lines) + sum(NET_SHARED.values()),
-    'netSharedTrains': NET_SHARED,
+    'trains': sum(d['trains'] or 0 for d in lines) + sum(SHARED_BY_NET.values())
+              + sum(d.get('trainsOwn') or 0 for d in lines),
+    'netSharedTrains': SHARED_BY_NET,
     'goa4': sum(1 for d in lines if d['goa'] == 'GoA4'),
     'goa3': sum(1 for d in lines if d['goa'] == 'GoA3'),
     'goaNA': sum(1 for d in lines if d['goaNA']),
@@ -646,7 +705,7 @@ for d in lines:
         '市域/城际': '是' if d['regional'] else '否',
         '最高运营时速': d['speed'], '运营里程km': d['length'], '车站数': d['stations'],
         '平均站间距km': d['spacing'], '主要车辆制造商': d['maker'],
-        '自动化运行程度': d['goa'], '配属列车数': d['trains'],
+        '自动化运行程度': d['goa'], '配属列车数': d['trainsText'] or d['trains'],
         'PIDS': d['pids'], '线路性质': d['kindRaw'], '性质主标签': d['kindMain'],
         '线路特点': d['tagsRaw'], '备考': d['note'], '吐槽': d['gripe'],
         '字段完整度': d['conf'], '待核实': '是' if d['review'] in (1, 2) else '否',

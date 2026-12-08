@@ -35,6 +35,9 @@
     <button class="tab" data-view="data">数据说明</button>
   </nav>
   <div class="top-tools">
+    <label class="scope-toggle" title="只显示大陆线路">
+      <input id="onlyMainland" type="checkbox"> 仅大陆
+    </label>
     <label class="search">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="globalSearch" type="search" placeholder="搜索线路、城市、特点，或提问" title="搜索线路、城市、线路特点，或输入一句提问" autocomplete="off" aria-label="搜索线路、城市、线路特点，或输入一句提问">
@@ -63,7 +66,7 @@
     </div>
 
     <div class="stats" id="statGrid"></div>
-    <p class="caveat">里程与车站为逐条线路的简单相加：共线、贯通区段与换乘站会重复计入，因此不等于任何官方口径的“运营总里程”。</p>
+    <p class="caveat" id="statCaveat">统计含港澳台；里程与车站为逐条线路的简单相加：共线、贯通区段与换乘站会重复计入，因此不等于任何官方口径的“运营总里程”。</p>
 
     <div class="section-head">
       <div>
@@ -155,6 +158,10 @@
         <div class="field ms-field" data-ms="tags">
           <span class="ms-label" id="fTagLabel">特点</span>
           <button class="ms-btn" type="button" id="fTag" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fTagLabel">全部</button>
+        </div>
+        <div class="field ms-field" data-ms="pids">
+          <span class="ms-label" id="fPidLabel">PIDS</span>
+          <button class="ms-btn" type="button" id="fPid" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fPidLabel">全部</button>
         </div>
       </div>
       <div class="filter-row filter-row-inputs">

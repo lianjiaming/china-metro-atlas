@@ -1,28 +1,36 @@
 {
  "meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-12-08",
   "source": "飞书多维表格《全国地铁数据整理》",
-  "total": 338,
-  "netCount": 43,
-  "cityCount": 54,
-  "length": 12452.8,
-  "stations": 7615,
-  "trains": 13927,
+  "total": 367,
+  "netCount": 48,
+  "cityCount": 61,
+  "length": 13033.3,
+  "stations": 8043,
+  "trains": 14687,
   "netSharedTrains": {
-   "金华": 50
+   "金华": 50,
+   "台北都会区": 62,
+   "高雄": 42,
+   "港铁": 93,
+   "澳门": 55
   },
-  "goa4": 61,
-  "goa3": 15,
+  "goa4": 69,
+  "goa3": 16,
   "goaNA": 1,
   "review1": 0,
-  "review2": 0,
-  "confA": 330,
-  "confB": 8,
+  "review2": 13,
+  "confA": 346,
+  "confB": 21,
   "confC": 0,
-  "verified": 24,
-  "verifiedFlags": 20,
+  "verified": 53,
+  "verifiedFlags": 16,
   "fixups": 26,
-  "missing": {}
+  "missing": {
+   "miss_pids": 1,
+   "miss_goa": 12,
+   "miss_maker": 5
+  }
  },
- "review": 0
+ "review": 13
 }

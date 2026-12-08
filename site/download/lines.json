@@ -1,28 +1,36 @@
 {
  "meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-12-08",
   "source": "飞书多维表格《全国地铁数据整理》",
-  "total": 338,
-  "netCount": 43,
-  "cityCount": 54,
-  "length": 12452.8,
-  "stations": 7615,
-  "trains": 13927,
+  "total": 367,
+  "netCount": 48,
+  "cityCount": 61,
+  "length": 13033.3,
+  "stations": 8043,
+  "trains": 14687,
   "netSharedTrains": {
-   "金华": 50
+   "金华": 50,
+   "台北都会区": 62,
+   "高雄": 42,
+   "港铁": 93,
+   "澳门": 55
   },
-  "goa4": 61,
-  "goa3": 15,
+  "goa4": 69,
+  "goa3": 16,
   "goaNA": 1,
   "review1": 0,
-  "review2": 0,
-  "confA": 330,
-  "confB": 8,
+  "review2": 13,
+  "confA": 346,
+  "confB": 21,
   "confC": 0,
-  "verified": 24,
-  "verifiedFlags": 20,
+  "verified": 53,
+  "verifiedFlags": 16,
   "fixups": 26,
-  "missing": {}
+  "missing": {
+   "miss_pids": 1,
+   "miss_goa": 12,
+   "miss_maker": 5
+  }
  },
  "lines": [
   {
@@ -35,6 +43,7 @@
    "length": 45.44,
    "stations": 32,
    "trains": 67,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -44,6 +53,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -86,6 +96,7 @@
    "length": 43.35,
    "stations": 30,
    "trains": 59,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -95,6 +106,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -137,6 +149,7 @@
    "length": 48.17,
    "stations": 31,
    "trains": 58,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -146,6 +159,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -190,6 +204,7 @@
    "length": 33.75,
    "stations": 18,
    "trains": 29,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -199,6 +214,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -241,6 +257,7 @@
    "length": 37.4,
    "stations": 30,
    "trains": 50,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -250,6 +267,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -292,6 +310,7 @@
    "length": 32.37,
    "stations": 19,
    "trains": 43,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA3",
    "goaNA": false,
@@ -301,6 +320,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -345,6 +365,7 @@
    "length": 35.7,
    "stations": 27,
    "trains": 53,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -354,6 +375,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -398,6 +420,7 @@
    "length": 34.93,
    "stations": 24,
    "trains": 21,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -407,6 +430,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "切向线"
    ],
@@ -452,6 +476,7 @@
    "length": 36.9,
    "stations": 9,
    "trains": 15,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA3",
    "goaNA": false,
@@ -461,6 +486,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -506,6 +532,7 @@
    "length": 54.2,
    "stations": 16,
    "trains": 25,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -516,6 +543,7 @@
     "南京",
     "马鞍山"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -561,6 +589,7 @@
    "length": 36.22,
    "stations": 19,
    "trains": 24,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -570,6 +599,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -614,6 +644,7 @@
    "length": 46.2,
    "stations": 10,
    "trains": 14,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -623,6 +654,7 @@
    "cities": [
     "滁州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -665,6 +697,7 @@
    "length": 43.6,
    "stations": 13,
    "trains": 33,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -675,6 +708,7 @@
     "南京",
     "句容"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -719,6 +753,7 @@
    "length": 30.16,
    "stations": 9,
    "trains": 11,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -728,6 +763,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -770,6 +806,7 @@
    "length": 47.27,
    "stations": 19,
    "trains": 30,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -779,6 +816,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线",
     "区域线"
@@ -822,6 +860,7 @@
    "length": 52.4,
    "stations": 6,
    "trains": 12,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -831,6 +870,7 @@
    "cities": [
     "南京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -855,19 +895,7 @@
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
    "spacing": 10.48,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 10.48 km"
-    },
-    {
-     "c": "spacing_peer",
-     "l": "check",
-     "t": "站间距 10.48 km，是同类中位数（3.20）的 3.3 倍；若为普通线路，站数可能偏少",
-     "v": "已核实"
-    }
-   ],
+   "flags": [],
    "verified": [
     {
      "c": "spacing_peer",
@@ -881,7 +909,7 @@
    ],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": null,
    "kindRaw": "市郊（域）线"
   },
@@ -895,6 +923,7 @@
    "length": 38.18,
    "stations": 28,
    "trains": 84,
+   "trainsText": null,
    "maker": "浦镇, 株洲, 西门子",
    "goa": "GoA2",
    "goaNA": false,
@@ -904,6 +933,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -951,6 +981,7 @@
    "length": 62.2,
    "stations": 31,
    "trains": 100,
+   "trainsText": null,
    "maker": "浦镇, 株洲",
    "goa": "GoA3",
    "goaNA": false,
@@ -960,6 +991,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -1004,6 +1036,7 @@
    "length": 40.34,
    "stations": 29,
    "trains": 49,
+   "trainsText": null,
    "maker": "浦镇, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1013,6 +1046,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "干线",
     "共线"
@@ -1060,6 +1094,7 @@
    "length": 22.03,
    "stations": 17,
    "trains": 42,
+   "trainsText": null,
    "maker": "浦镇, 株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1069,6 +1104,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "环线",
     "共线"
@@ -1116,6 +1152,7 @@
    "length": 37.38,
    "stations": 19,
    "trains": 50,
+   "trainsText": null,
    "maker": "长客, 浦镇",
    "goa": "GoA3",
    "goaNA": false,
@@ -1125,6 +1162,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -1173,6 +1211,7 @@
    "length": 33.09,
    "stations": 28,
    "trains": 76,
+   "trainsText": null,
    "maker": "浦镇, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1182,6 +1221,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -1227,6 +1267,7 @@
    "length": 44.37,
    "stations": 33,
    "trains": 79,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1236,6 +1277,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -1279,6 +1321,7 @@
    "length": 37.5,
    "stations": 30,
    "trains": 90,
+   "trainsText": null,
    "maker": "浦镇, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1288,6 +1331,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -1337,6 +1381,7 @@
    "length": 64.4,
    "stations": 35,
    "trains": 105,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1346,6 +1391,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -1389,6 +1435,7 @@
    "length": 46.02,
    "stations": 37,
    "trains": 67,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -1398,6 +1445,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "加密线",
     "支线"
@@ -1444,6 +1492,7 @@
    "length": 82.39,
    "stations": 40,
    "trains": 82,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1454,6 +1503,7 @@
     "上海",
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线",
     "支线"
@@ -1500,6 +1550,7 @@
    "length": 40.42,
    "stations": 32,
    "trains": 75,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -1509,6 +1560,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -1552,6 +1604,7 @@
    "length": 38.83,
    "stations": 31,
    "trains": 62,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -1561,6 +1614,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -1621,6 +1675,7 @@
    "length": 38.51,
    "stations": 30,
    "trains": 49,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -1630,6 +1685,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -1675,6 +1731,7 @@
    "length": 42.3,
    "stations": 30,
    "trains": 54,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -1684,6 +1741,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "切向线"
    ],
@@ -1728,6 +1786,7 @@
    "length": 58.96,
    "stations": 13,
    "trains": 38,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -1737,6 +1796,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -1779,6 +1839,7 @@
    "length": 41.64,
    "stations": 14,
    "trains": 38,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA3",
    "goaNA": false,
@@ -1788,6 +1849,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -1830,6 +1892,7 @@
    "length": 44.0,
    "stations": 31,
    "trains": 50,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -1839,6 +1902,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "切向线"
    ],
@@ -1883,6 +1947,7 @@
    "length": 6.69,
    "stations": 6,
    "trains": 11,
+   "trainsText": null,
    "maker": "其他",
    "goa": "GoA4",
    "goaNA": false,
@@ -1892,6 +1957,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -1937,6 +2003,7 @@
    "length": 30.5,
    "stations": 2,
    "trains": 3,
+   "trainsText": null,
    "maker": "其他",
    "goa": "GoA2",
    "goaNA": false,
@@ -1946,6 +2013,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -1994,6 +2062,7 @@
    "length": 58.5,
    "stations": 7,
    "trains": 17,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -2003,6 +2072,7 @@
    "cities": [
     "上海"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -2033,19 +2103,7 @@
    "carsVariant": "C",
    "kindMain": "市郊（域）线",
    "spacing": 9.75,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 9.75 km"
-    },
-    {
-     "c": "spacing_peer",
-     "l": "check",
-     "t": "站间距 9.75 km，是同类中位数（3.20）的 3.0 倍；若为普通线路，站数可能偏少",
-     "v": "已核实"
-    }
-   ],
+   "flags": [],
    "verified": [
     {
      "c": "spacing_peer",
@@ -2059,7 +2117,7 @@
    ],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": "机场线, 独立计费, 混跑",
    "kindRaw": "市郊（域）线"
   },
@@ -2073,6 +2131,7 @@
    "length": 18.4,
    "stations": 16,
    "trains": 40,
+   "trainsText": null,
    "maker": "西门子, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -2082,6 +2141,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -2126,6 +2186,7 @@
    "length": 31.8,
    "stations": 24,
    "trains": 54,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -2135,6 +2196,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -2180,6 +2242,7 @@
    "length": 74.89,
    "stations": 33,
    "trains": 99,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -2189,6 +2252,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -2236,6 +2300,7 @@
    "length": 56.2,
    "stations": 23,
    "trains": 57,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -2245,6 +2310,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -2287,6 +2353,7 @@
    "length": 41.6,
    "stations": 30,
    "trains": 76,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -2296,6 +2363,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -2339,6 +2407,7 @@
    "length": 42.0,
    "stations": 32,
    "trains": 89,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -2348,6 +2417,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -2391,6 +2461,7 @@
    "length": 54.24,
    "stations": 27,
    "trains": 53,
+   "trainsText": null,
    "maker": "株洲, 四方",
    "goa": "GoA3",
    "goaNA": false,
@@ -2401,6 +2472,7 @@
     "广州",
     "佛山"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -2447,6 +2519,7 @@
    "length": 33.9,
    "stations": 28,
    "trains": 57,
+   "trainsText": null,
    "maker": "长客, 株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -2456,6 +2529,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -2501,6 +2575,7 @@
    "length": 20.1,
    "stations": 11,
    "trains": 16,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -2510,6 +2585,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -2552,6 +2628,7 @@
    "length": 17.2,
    "stations": 12,
    "trains": 43,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -2561,6 +2638,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -2603,6 +2681,7 @@
    "length": 44.2,
    "stations": 30,
    "trains": 55,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -2612,6 +2691,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -2654,6 +2734,7 @@
    "length": 27.9,
    "stations": 18,
    "trains": 47,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -2663,6 +2744,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -2705,6 +2787,7 @@
    "length": 36.9,
    "stations": 15,
    "trains": 59,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -2714,6 +2797,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -2757,6 +2841,7 @@
    "length": 63.1,
    "stations": 20,
    "trains": 46,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -2766,6 +2851,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -2809,6 +2895,7 @@
    "length": 22.0,
    "stations": 9,
    "trains": null,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -2818,6 +2905,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -2867,6 +2955,7 @@
    "length": 58.3,
    "stations": 8,
    "trains": 25,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA3",
    "goaNA": false,
@@ -2876,6 +2965,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -2900,17 +2990,11 @@
    "carsVariant": "D",
    "kindMain": "快线",
    "spacing": 8.33,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 8.33 km"
-    }
-   ],
+   "flags": [],
    "verified": [],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": null,
    "kindRaw": "快线"
   },
@@ -2924,6 +3008,7 @@
    "length": 60.5,
    "stations": 20,
    "trains": 33,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -2933,6 +3018,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -2976,6 +3062,7 @@
    "length": 29.7,
    "stations": 8,
    "trains": 15,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA3",
    "goaNA": false,
@@ -2985,6 +3072,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -3027,6 +3115,7 @@
    "length": 39.6,
    "stations": 25,
    "trains": 51,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -3037,6 +3126,7 @@
     "广州",
     "佛山"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3083,6 +3173,7 @@
    "length": 32.3,
    "stations": 17,
    "trains": 25,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -3093,6 +3184,7 @@
     "佛山",
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3137,6 +3229,7 @@
    "length": 66.1,
    "stations": 37,
    "trains": 48,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -3146,6 +3239,7 @@
    "cities": [
     "佛山"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3188,6 +3282,7 @@
    "length": 4.0,
    "stations": 9,
    "trains": 14,
+   "trainsText": null,
    "maker": "庞巴迪",
    "goa": "GoA2",
    "goaNA": false,
@@ -3197,6 +3292,7 @@
    "cities": [
     "广州"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -3243,6 +3339,7 @@
    "length": 41.3,
    "stations": 30,
    "trains": 85,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3252,6 +3349,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3296,6 +3394,7 @@
    "length": 39.78,
    "stations": 32,
    "trains": 57,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3305,6 +3404,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3350,6 +3450,7 @@
    "length": 52.33,
    "stations": 38,
    "trains": 98,
+   "trainsText": null,
    "maker": "浦镇, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3359,6 +3460,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3402,6 +3504,7 @@
    "length": 31.3,
    "stations": 23,
    "trains": 52,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -3411,6 +3514,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3453,6 +3557,7 @@
    "length": 50.28,
    "stations": 37,
    "trains": 97,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3462,6 +3567,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "半环线"
    ],
@@ -3505,6 +3611,7 @@
    "length": 49.39,
    "stations": 27,
    "trains": 51,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -3514,6 +3621,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -3556,6 +3664,7 @@
    "length": 11.33,
    "stations": 7,
    "trains": 9,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -3565,6 +3674,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -3627,6 +3737,7 @@
    "length": 32.32,
    "stations": 29,
    "trains": 41,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3636,6 +3747,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -3678,6 +3790,7 @@
    "length": 24.45,
    "stations": 12,
    "trains": 31,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3687,6 +3800,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -3735,6 +3849,7 @@
    "length": 36.18,
    "stations": 32,
    "trains": 51,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3744,6 +3859,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -3786,6 +3902,7 @@
    "length": 29.31,
    "stations": 24,
    "trains": 35,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -3795,6 +3912,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3837,6 +3955,7 @@
    "length": 57.3,
    "stations": 22,
    "trains": 73,
+   "trainsText": null,
    "maker": "长客, 株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -3846,6 +3965,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -3889,6 +4009,7 @@
    "length": 48.59,
    "stations": 39,
    "trains": 76,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -3898,6 +4019,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -3942,6 +4064,7 @@
    "length": 41.69,
    "stations": 26,
    "trains": 55,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -3951,6 +4074,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -3995,6 +4119,7 @@
    "length": 50.32,
    "stations": 18,
    "trains": 44,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -4004,6 +4129,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -4048,6 +4174,7 @@
    "length": 38.4,
    "stations": 32,
    "trains": 44,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -4057,6 +4184,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -4101,6 +4229,7 @@
    "length": 8.43,
    "stations": 5,
    "trains": 9,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -4110,6 +4239,7 @@
    "cities": [
     "深圳"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -4154,6 +4284,7 @@
    "length": 57.46,
    "stations": 25,
    "trains": 34,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -4163,6 +4294,7 @@
    "cities": [
     "东莞"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4205,6 +4337,7 @@
    "length": 37.8,
    "stations": 15,
    "trains": 29,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -4214,6 +4347,7 @@
    "cities": [
     "东莞"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4257,6 +4391,7 @@
    "length": 54.8,
    "stations": 39,
    "trains": 90,
+   "trainsText": null,
    "maker": "四方, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4266,6 +4401,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4326,6 +4462,7 @@
    "length": 23.1,
    "stations": 18,
    "trains": 50,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4335,6 +4472,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -4379,6 +4517,7 @@
    "length": 14.7,
    "stations": 10,
    "trains": 40,
+   "trainsText": null,
    "maker": "四方, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4388,6 +4527,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -4431,6 +4571,7 @@
    "length": 50.0,
    "stations": 37,
    "trains": 86,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -4440,6 +4581,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4482,6 +4624,7 @@
    "length": 27.6,
    "stations": 23,
    "trains": 61,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4491,6 +4634,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4534,6 +4678,7 @@
    "length": 55.8,
    "stations": 36,
    "trains": 92,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4543,6 +4688,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4587,6 +4733,7 @@
    "length": 40.3,
    "stations": 30,
    "trains": 68,
+   "trainsText": null,
    "maker": "京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4596,6 +4743,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4638,6 +4786,7 @@
    "length": 49.5,
    "stations": 35,
    "trains": 112,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -4647,6 +4796,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4689,6 +4839,7 @@
    "length": 16.5,
    "stations": 13,
    "trains": 38,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4698,6 +4849,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4743,6 +4895,7 @@
    "length": 57.1,
    "stations": 45,
    "trains": 116,
+   "trainsText": null,
    "maker": "大连, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -4752,6 +4905,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -4795,6 +4949,7 @@
    "length": 4.2,
    "stations": 4,
    "trains": 5,
+   "trainsText": null,
    "maker": "京车",
    "goa": "GoA4",
    "goaNA": false,
@@ -4804,6 +4959,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -4848,6 +5004,7 @@
    "length": 27.5,
    "stations": 20,
    "trains": 84,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA4",
    "goaNA": false,
@@ -4857,6 +5014,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -4900,6 +5058,7 @@
    "length": 40.9,
    "stations": 17,
    "trains": 56,
+   "trainsText": null,
    "maker": "京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -4909,6 +5068,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -4954,6 +5114,7 @@
    "length": 47.3,
    "stations": 33,
    "trains": 63,
+   "trainsText": null,
    "maker": "四方, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -4963,6 +5124,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5006,6 +5168,7 @@
    "length": 41.4,
    "stations": 20,
    "trains": 56,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -5015,6 +5178,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "切向线",
     "市郊（域）线"
@@ -5059,6 +5223,7 @@
    "length": 49.8,
    "stations": 30,
    "trains": 64,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5068,6 +5233,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -5111,6 +5277,7 @@
    "length": 48.9,
    "stations": 20,
    "trains": 35,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5120,6 +5287,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -5163,6 +5331,7 @@
    "length": 19.8,
    "stations": 11,
    "trains": 30,
+   "trainsText": null,
    "maker": "京车, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -5172,6 +5341,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "切向线"
    ],
@@ -5217,6 +5387,7 @@
    "length": 20.9,
    "stations": 10,
    "trains": 25,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5226,6 +5397,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -5271,6 +5443,7 @@
    "length": 23.2,
    "stations": 14,
    "trains": 23,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -5280,6 +5453,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -5323,6 +5497,7 @@
    "length": 31.8,
    "stations": 16,
    "trains": 44,
+   "trainsText": null,
    "maker": "长客, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -5332,6 +5507,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -5378,6 +5554,7 @@
    "length": 14.4,
    "stations": 9,
    "trains": 16,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -5387,6 +5564,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -5432,6 +5610,7 @@
    "length": 44.2,
    "stations": 20,
    "trains": 68,
+   "trainsText": null,
    "maker": "京车, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5441,6 +5620,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -5484,6 +5664,7 @@
    "length": 40.0,
    "stations": 5,
    "trains": 15,
+   "trainsText": null,
    "maker": "长客, 庞巴迪",
    "goa": "GoA3",
    "goaNA": false,
@@ -5493,6 +5674,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -5522,17 +5704,11 @@
    "carsVariant": "L",
    "kindMain": "功能线",
    "spacing": 10.0,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 10.0 km"
-    }
-   ],
+   "flags": [],
    "verified": [],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": "机场线, 独立计费",
    "kindRaw": "功能线"
   },
@@ -5546,6 +5722,7 @@
    "length": 41.36,
    "stations": 3,
    "trains": 12,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -5556,6 +5733,7 @@
     "北京",
     "廊坊"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -5587,17 +5765,11 @@
    "carsVariant": "D",
    "kindMain": "市郊（域）线",
    "spacing": 20.68,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 20.68 km"
-    }
-   ],
+   "flags": [],
    "verified": [],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": "POV, 跨市线, 独立计费, 共构",
    "kindRaw": "市郊（域）线"
   },
@@ -5611,6 +5783,7 @@
    "length": 10.2,
    "stations": 8,
    "trains": 10,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -5620,6 +5793,7 @@
    "cities": [
     "北京"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -5664,6 +5838,7 @@
    "length": 40.99,
    "stations": 35,
    "trains": 73,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5673,6 +5848,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5715,6 +5891,7 @@
    "length": 42.32,
    "stations": 32,
    "trains": 70,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5724,6 +5901,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5766,6 +5944,7 @@
    "length": 49.85,
    "stations": 37,
    "trains": 72,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -5775,6 +5954,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5817,6 +5997,7 @@
    "length": 43.28,
    "stations": 30,
    "trains": 62,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -5826,6 +6007,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5868,6 +6050,7 @@
    "length": 49.0,
    "stations": 41,
    "trains": 62,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -5877,6 +6060,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5919,6 +6103,7 @@
    "length": 68.76,
    "stations": 56,
    "trains": 108,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5928,6 +6113,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -5970,6 +6156,7 @@
    "length": 38.61,
    "stations": 31,
    "trains": 54,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -5979,6 +6166,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -6021,6 +6209,7 @@
    "length": 36.61,
    "stations": 32,
    "trains": 54,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6030,6 +6219,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6072,6 +6262,7 @@
    "length": 22.18,
    "stations": 13,
    "trains": 26,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -6081,6 +6272,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -6123,6 +6315,7 @@
    "length": 41.58,
    "stations": 19,
    "trains": 48,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -6132,6 +6325,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -6174,6 +6368,7 @@
    "length": 29.07,
    "stations": 21,
    "trains": 30,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -6183,6 +6378,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -6225,6 +6421,7 @@
    "length": 30.29,
    "stations": 21,
    "trains": 59,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -6234,6 +6431,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -6276,6 +6474,7 @@
    "length": 69.39,
    "stations": 12,
    "trains": 65,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -6285,6 +6484,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -6329,6 +6529,7 @@
    "length": 62.99,
    "stations": 18,
    "trains": 42,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -6338,6 +6539,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -6382,6 +6584,7 @@
    "length": 24.86,
    "stations": 22,
    "trains": 29,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -6391,6 +6594,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -6433,6 +6637,7 @@
    "length": 24.89,
    "stations": 22,
    "trains": 36,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -6442,6 +6647,7 @@
    "cities": [
     "成都"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -6484,6 +6690,7 @@
    "length": 38.7,
    "stations": 6,
    "trains": 11,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -6494,6 +6701,7 @@
     "成都",
     "资阳"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -6518,17 +6726,11 @@
    "carsVariant": "A",
    "kindMain": "市郊（域）线",
    "spacing": 7.74,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 7.74 km"
-    }
-   ],
+   "flags": [],
    "verified": [],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": null,
    "kindRaw": "市郊（域）线"
   },
@@ -6542,6 +6744,7 @@
    "length": 51.88,
    "stations": 33,
    "trains": 66,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6551,6 +6754,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -6598,6 +6802,7 @@
    "length": 46.33,
    "stations": 25,
    "trains": 58,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6607,6 +6812,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6651,6 +6857,7 @@
    "length": 30.95,
    "stations": 25,
    "trains": 47,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6660,6 +6867,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6709,6 +6917,7 @@
    "length": 66.48,
    "stations": 45,
    "trains": 81,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6718,6 +6927,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6767,6 +6977,7 @@
    "length": 60.05,
    "stations": 32,
    "trains": 49,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6776,6 +6987,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6822,6 +7034,7 @@
    "length": 49.52,
    "stations": 32,
    "trains": 56,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -6831,6 +7044,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6878,6 +7092,7 @@
    "length": 70.03,
    "stations": 32,
    "trains": 64,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6887,6 +7102,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -6950,6 +7166,7 @@
    "length": 26.35,
    "stations": 13,
    "trains": 12,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -6959,6 +7176,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -7004,6 +7222,7 @@
    "length": 40.65,
    "stations": 29,
    "trains": 47,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -7013,6 +7232,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7057,6 +7277,7 @@
    "length": 44.61,
    "stations": 26,
    "trains": 53,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -7066,6 +7287,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7112,6 +7334,7 @@
    "length": 48.2,
    "stations": 18,
    "trains": 34,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -7121,6 +7344,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -7163,6 +7387,7 @@
    "length": 29.57,
    "stations": 19,
    "trains": 37,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -7172,6 +7397,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7217,6 +7443,7 @@
    "length": 38.29,
    "stations": 8,
    "trains": 6,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA3",
    "goaNA": false,
@@ -7226,6 +7453,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -7271,6 +7499,7 @@
    "length": 26.85,
    "stations": 7,
    "trains": 15,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -7280,6 +7509,7 @@
    "cities": [
     "重庆"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -7325,6 +7555,7 @@
    "length": 53.07,
    "stations": 33,
    "trains": 80,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7334,6 +7565,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7379,6 +7611,7 @@
    "length": 42.82,
    "stations": 33,
    "trains": 66,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7388,6 +7621,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7431,6 +7665,7 @@
    "length": 57.2,
    "stations": 37,
    "trains": 78,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7440,6 +7675,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7482,6 +7718,7 @@
    "length": 46.75,
    "stations": 33,
    "trains": 61,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7491,6 +7728,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7534,6 +7772,7 @@
    "length": 56.24,
    "stations": 40,
    "trains": 70,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7543,6 +7782,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7585,6 +7825,7 @@
    "length": 58.3,
    "stations": 36,
    "trains": 54,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7594,6 +7835,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线",
     "市郊（域）线"
@@ -7639,6 +7881,7 @@
    "length": 47.63,
    "stations": 24,
    "trains": 34,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7648,6 +7891,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -7690,6 +7934,7 @@
    "length": 17.17,
    "stations": 9,
    "trains": 11,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7699,6 +7944,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -7741,6 +7987,7 @@
    "length": 29.53,
    "stations": 21,
    "trains": 31,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7750,6 +7997,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -7776,14 +8024,7 @@
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
    "spacing": 1.48,
-   "flags": [
-    {
-     "c": "spacing_peer",
-     "l": "check",
-     "t": "站间距 1.48 km，不足同类中位数（3.20）的一半；若为普通线路，站数可能偏多",
-     "v": "已核实"
-    }
-   ],
+   "flags": [],
    "verified": [
     {
      "c": "spacing_peer",
@@ -7811,6 +8052,7 @@
    "length": 13.4,
    "stations": 12,
    "trains": 16,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7820,6 +8062,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "切向线"
    ],
@@ -7862,6 +8105,7 @@
    "length": 35.12,
    "stations": 12,
    "trains": 21,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7871,6 +8115,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -7913,6 +8158,7 @@
    "length": 59.14,
    "stations": 17,
    "trains": 45,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7922,6 +8168,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -7966,6 +8213,7 @@
    "length": 46.38,
    "stations": 12,
    "trains": 29,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -7975,6 +8223,7 @@
    "cities": [
     "杭州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -8019,6 +8268,7 @@
    "length": 54.4,
    "stations": 32,
    "trains": 45,
+   "trainsText": null,
    "maker": "浦镇, 京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -8029,6 +8279,7 @@
     "杭州",
     "绍兴"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线",
     "干线"
@@ -8081,6 +8332,7 @@
    "length": 10.8,
    "stations": 9,
    "trains": 11,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -8090,6 +8342,7 @@
    "cities": [
     "绍兴"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8152,6 +8405,7 @@
    "length": 37.94,
    "stations": 32,
    "trains": 72,
+   "trainsText": null,
    "maker": "长客, 株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8161,6 +8415,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -8206,6 +8461,7 @@
    "length": 60.3,
    "stations": 38,
    "trains": 85,
+   "trainsText": null,
    "maker": "长客, 株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8215,6 +8471,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8262,6 +8519,7 @@
    "length": 29.66,
    "stations": 24,
    "trains": 48,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -8271,6 +8529,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8315,6 +8574,7 @@
    "length": 49.69,
    "stations": 37,
    "trains": 70,
+   "trainsText": null,
    "maker": "株洲, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -8324,6 +8584,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8370,6 +8631,7 @@
    "length": 37.21,
    "stations": 27,
    "trains": 42,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -8379,6 +8641,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -8423,6 +8686,7 @@
    "length": 42.53,
    "stations": 32,
    "trains": 51,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8432,6 +8696,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8476,6 +8741,7 @@
    "length": 83.01,
    "stations": 36,
    "trains": 85,
+   "trainsText": null,
    "maker": "长客, 株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8485,6 +8751,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "准快线",
     "市郊（域）线"
@@ -8533,6 +8800,7 @@
    "length": 38.19,
    "stations": 26,
    "trains": 47,
+   "trainsText": null,
    "maker": "长客, 株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8542,6 +8810,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8589,6 +8858,7 @@
    "length": 39.36,
    "stations": 23,
    "trains": 34,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -8599,6 +8869,7 @@
     "武汉",
     "鄂州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线",
     "市郊（域）线"
@@ -8646,6 +8917,7 @@
    "length": 59.9,
    "stations": 37,
    "trains": 79,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -8655,6 +8927,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -8699,6 +8972,7 @@
    "length": 37.32,
    "stations": 14,
    "trains": 23,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8708,6 +8982,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -8753,6 +9028,7 @@
    "length": 22.69,
    "stations": 7,
    "trains": 15,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8762,6 +9038,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -8806,6 +9083,7 @@
    "length": 38.1,
    "stations": 18,
    "trains": 25,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -8815,6 +9093,7 @@
    "cities": [
     "武汉"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -8860,6 +9139,7 @@
    "length": 42.2,
    "stations": 30,
    "trains": 69,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -8870,6 +9150,7 @@
     "西安",
     "咸阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8915,6 +9196,7 @@
    "length": 33.7,
    "stations": 25,
    "trains": 73,
+   "trainsText": null,
    "maker": "长客, 大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -8924,6 +9206,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -8968,6 +9251,7 @@
    "length": 39.15,
    "stations": 26,
    "trains": 70,
+   "trainsText": null,
    "maker": "长客, 大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -8977,6 +9261,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9021,6 +9306,7 @@
    "length": 45.2,
    "stations": 29,
    "trains": 82,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -9030,6 +9316,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9072,6 +9359,7 @@
    "length": 46.8,
    "stations": 34,
    "trains": 37,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -9082,6 +9370,7 @@
     "西安",
     "咸阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9126,6 +9415,7 @@
    "length": 49.6,
    "stations": 32,
    "trains": 53,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -9135,6 +9425,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9177,6 +9468,7 @@
    "length": 49.9,
    "stations": 37,
    "trains": 73,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA4",
    "goaNA": false,
@@ -9186,6 +9478,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -9230,6 +9523,7 @@
    "length": 25.3,
    "stations": 15,
    "trains": 29,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -9239,6 +9533,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -9281,6 +9576,7 @@
    "length": 34.2,
    "stations": 17,
    "trains": 31,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -9290,6 +9586,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -9354,6 +9651,7 @@
    "length": 42.96,
    "stations": 18,
    "trains": 32,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -9364,6 +9662,7 @@
     "西安",
     "咸阳"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -9408,6 +9707,7 @@
    "length": 19.5,
    "stations": 13,
    "trains": 18,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -9417,6 +9717,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -9464,6 +9765,7 @@
    "length": 15.1,
    "stations": 9,
    "trains": 13,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -9474,6 +9776,7 @@
     "西安",
     "咸阳"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -9519,6 +9822,7 @@
    "length": 26.3,
    "stations": 2,
    "trains": 1,
+   "trainsText": null,
    "maker": "其他",
    "goa": "/",
    "goaNA": true,
@@ -9528,6 +9832,7 @@
    "cities": [
     "西安"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -9552,13 +9857,7 @@
    "carsVariant": "节",
    "kindMain": "市郊（域）线",
    "spacing": 26.3,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 26.3 km"
-    }
-   ],
+   "flags": [],
    "verified": [
     {
      "c": "miss_pids",
@@ -9572,7 +9871,7 @@
    ],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": null,
    "kindRaw": "市郊（域）线"
   },
@@ -9586,6 +9885,7 @@
    "length": 25.7,
    "stations": 24,
    "trains": 47,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -9595,6 +9895,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9638,6 +9939,7 @@
    "length": 44.0,
    "stations": 35,
    "trains": 60,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -9647,6 +9949,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9690,6 +9993,7 @@
    "length": 45.2,
    "stations": 37,
    "trains": 50,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -9699,6 +10003,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9744,6 +10049,7 @@
    "length": 42.03,
    "stations": 31,
    "trains": 50,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -9753,6 +10059,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9798,6 +10105,7 @@
    "length": 44.1,
    "stations": 34,
    "trains": 50,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -9807,6 +10115,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9851,6 +10160,7 @@
    "length": 35.2,
    "stations": 30,
    "trains": 40,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -9860,6 +10170,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9904,6 +10215,7 @@
    "length": 35.2,
    "stations": 28,
    "trains": 50,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -9913,6 +10225,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -9955,6 +10268,7 @@
    "length": 36.84,
    "stations": 28,
    "trains": 41,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -9964,6 +10278,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10008,6 +10323,7 @@
    "length": 41.27,
    "stations": 28,
    "trains": 35,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -10017,6 +10333,7 @@
    "cities": [
     "苏州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -10044,14 +10361,7 @@
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
    "spacing": 1.53,
-   "flags": [
-    {
-     "c": "spacing_peer",
-     "l": "check",
-     "t": "站间距 1.53 km，不足同类中位数（3.20）的一半；若为普通线路，站数可能偏多",
-     "v": "已核实"
-    }
-   ],
+   "flags": [],
    "verified": [
     {
      "c": "spacing_peer",
@@ -10079,6 +10389,7 @@
    "length": 46.17,
    "stations": 29,
    "trains": 41,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10088,6 +10399,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10130,6 +10442,7 @@
    "length": 35.8,
    "stations": 27,
    "trains": 38,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10139,6 +10452,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10181,6 +10495,7 @@
    "length": 38.63,
    "stations": 24,
    "trains": 38,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10190,6 +10505,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10234,6 +10550,7 @@
    "length": 39.73,
    "stations": 27,
    "trains": 39,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10243,6 +10560,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10285,6 +10603,7 @@
    "length": 36.6,
    "stations": 27,
    "trains": 34,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -10294,6 +10613,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10338,6 +10658,7 @@
    "length": 35.6,
    "stations": 23,
    "trains": 37,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -10347,6 +10668,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10391,6 +10713,7 @@
    "length": 39.4,
    "stations": 15,
    "trains": 40,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -10400,6 +10723,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10444,6 +10768,7 @@
    "length": 21.81,
    "stations": 18,
    "trains": 23,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -10453,6 +10778,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10497,6 +10823,7 @@
    "length": 62.4,
    "stations": 10,
    "trains": 18,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10506,6 +10833,7 @@
    "cities": [
     "宁波"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -10550,6 +10878,7 @@
    "length": 34.6,
    "stations": 27,
    "trains": 28,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10559,6 +10888,7 @@
    "cities": [
     "无锡"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10603,6 +10933,7 @@
    "length": 25.14,
    "stations": 21,
    "trains": 23,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -10612,6 +10943,7 @@
    "cities": [
     "无锡"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10654,6 +10986,7 @@
    "length": 28.5,
    "stations": 21,
    "trains": 28,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -10663,6 +10996,7 @@
    "cities": [
     "无锡"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10705,6 +11039,7 @@
    "length": 25.4,
    "stations": 18,
    "trains": 25,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10714,6 +11049,7 @@
    "cities": [
     "无锡"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10756,6 +11092,7 @@
    "length": 30.4,
    "stations": 10,
    "trains": 32,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -10765,6 +11102,7 @@
    "cities": [
     "无锡"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -10809,6 +11147,7 @@
    "length": 34.24,
    "stations": 29,
    "trains": 20,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -10818,6 +11157,7 @@
    "cities": [
     "常州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10860,6 +11200,7 @@
    "length": 19.79,
    "stations": 15,
    "trains": 21,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -10869,6 +11210,7 @@
    "cities": [
     "常州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10911,6 +11253,7 @@
    "length": 21.97,
    "stations": 18,
    "trains": 23,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -10920,6 +11263,7 @@
    "cities": [
     "徐州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -10962,6 +11306,7 @@
    "length": 24.25,
    "stations": 20,
    "trains": 22,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -10971,6 +11316,7 @@
    "cities": [
     "徐州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11013,6 +11359,7 @@
    "length": 26.32,
    "stations": 22,
    "trains": 30,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11022,6 +11369,7 @@
    "cities": [
     "徐州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11066,6 +11414,7 @@
    "length": 22.91,
    "stations": 16,
    "trains": 24,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -11075,6 +11424,7 @@
    "cities": [
     "徐州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -11120,6 +11470,7 @@
    "length": 39.18,
    "stations": 28,
    "trains": 35,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11129,6 +11480,7 @@
    "cities": [
     "南通"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11171,6 +11523,7 @@
    "length": 20.85,
    "stations": 17,
    "trains": 21,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11180,6 +11533,7 @@
    "cities": [
     "南通"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11239,6 +11593,7 @@
    "length": 53.91,
    "stations": 18,
    "trains": 32,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA3",
    "goaNA": false,
@@ -11248,6 +11603,7 @@
    "cities": [
     "温州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -11290,6 +11646,7 @@
    "length": 62.95,
    "stations": 20,
    "trains": 37,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA3",
    "goaNA": false,
@@ -11299,6 +11656,7 @@
    "cities": [
     "温州"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -11341,6 +11699,7 @@
    "length": 52.4,
    "stations": 15,
    "trains": 31,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA3",
    "goaNA": false,
@@ -11350,6 +11709,7 @@
    "cities": [
     "台州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -11410,6 +11770,7 @@
    "length": 58.07,
    "stations": 16,
    "trains": null,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA3",
    "goaNA": false,
@@ -11419,6 +11780,12 @@
    "cities": [
     "金华"
    ],
+   "region": "内地",
+   "trainsShared": 50,
+   "trainsSharedWith": "义东线",
+   "trainsSharedGroup": "金华-金义东",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
    "kinds": [
     "市郊（域）线"
    ],
@@ -11467,6 +11834,7 @@
    "length": 48.38,
    "stations": 15,
    "trains": null,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA3",
    "goaNA": false,
@@ -11476,6 +11844,12 @@
    "cities": [
     "金华"
    ],
+   "region": "内地",
+   "trainsShared": 50,
+   "trainsSharedWith": "金义线",
+   "trainsSharedGroup": "金华-金义东",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
    "kinds": [
     "市郊（域）线"
    ],
@@ -11524,6 +11898,7 @@
    "length": 28.77,
    "stations": 26,
    "trains": 50,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11533,6 +11908,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11575,6 +11951,7 @@
    "length": 41.46,
    "stations": 35,
    "trains": 60,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11584,6 +11961,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11626,6 +12004,7 @@
    "length": 46.17,
    "stations": 40,
    "trains": 63,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11635,6 +12014,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11677,6 +12057,7 @@
    "length": 45.99,
    "stations": 34,
    "trains": 52,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11686,6 +12067,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11730,6 +12112,7 @@
    "length": 39.48,
    "stations": 33,
    "trains": 46,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11739,6 +12122,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -11781,6 +12165,7 @@
    "length": 34.43,
    "stations": 21,
    "trains": 42,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -11790,6 +12175,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "准快线"
    ],
@@ -11832,6 +12218,7 @@
    "length": 16.2,
    "stations": 14,
    "trains": 19,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -11841,6 +12228,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -11883,6 +12271,7 @@
    "length": 22.22,
    "stations": 12,
    "trains": 19,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -11892,6 +12281,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -11934,6 +12324,7 @@
    "length": 34.18,
    "stations": 10,
    "trains": 17,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -11943,6 +12334,7 @@
    "cities": [
     "合肥"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -12004,6 +12396,7 @@
    "length": 30.52,
    "stations": 25,
    "trains": 28,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -12013,6 +12406,7 @@
    "cities": [
     "芜湖"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12075,6 +12469,7 @@
    "length": 15.79,
    "stations": 11,
    "trains": 18,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA4",
    "goaNA": false,
@@ -12084,6 +12479,7 @@
    "cities": [
     "芜湖"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12146,6 +12542,7 @@
    "length": 42.23,
    "stations": 29,
    "trains": 60,
+   "trainsText": null,
    "maker": "长客, 唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -12155,6 +12552,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12198,6 +12596,7 @@
    "length": 27.16,
    "stations": 20,
    "trains": 27,
+   "trainsText": null,
    "maker": "大连, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -12207,6 +12606,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12250,6 +12650,7 @@
    "length": 33.7,
    "stations": 16,
    "trains": 31,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12259,6 +12660,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12301,6 +12703,7 @@
    "length": 39.4,
    "stations": 30,
    "trains": 42,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -12310,6 +12713,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12358,6 +12762,7 @@
    "length": 36.1,
    "stations": 29,
    "trains": 35,
+   "trainsText": null,
    "maker": "唐山, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12367,6 +12772,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12410,6 +12816,7 @@
    "length": 43.6,
    "stations": 35,
    "trains": 45,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12419,6 +12826,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12461,6 +12869,7 @@
    "length": 20.06,
    "stations": 15,
    "trains": 28,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12470,6 +12879,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -12512,6 +12922,7 @@
    "length": 36.4,
    "stations": 30,
    "trains": 34,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -12521,6 +12932,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12590,6 +13002,7 @@
    "length": 52.76,
    "stations": 21,
    "trains": 47,
+   "trainsText": null,
    "maker": "长客, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12599,6 +13012,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -12642,6 +13056,7 @@
    "length": 21.18,
    "stations": 21,
    "trains": 22,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12651,6 +13066,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -12693,6 +13109,7 @@
    "length": 22.6,
    "stations": 21,
    "trains": 23,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -12702,6 +13119,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -12744,6 +13162,7 @@
    "length": 13.4,
    "stations": 4,
    "trains": 10,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12753,6 +13172,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -12799,6 +13219,7 @@
    "length": 23.8,
    "stations": 10,
    "trains": 12,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -12808,6 +13229,7 @@
    "cities": [
     "天津"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -12868,6 +13290,7 @@
    "length": 34.3,
    "stations": 26,
    "trains": 36,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -12877,6 +13300,7 @@
    "cities": [
     "石家庄"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12919,6 +13343,7 @@
    "length": 15.1,
    "stations": 15,
    "trains": 18,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12928,6 +13353,7 @@
    "cities": [
     "石家庄"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -12970,6 +13396,7 @@
    "length": 26.7,
    "stations": 22,
    "trains": 27,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -12979,6 +13406,7 @@
    "cities": [
     "石家庄"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13021,6 +13449,7 @@
    "length": 28.74,
    "stations": 24,
    "trains": 28,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA4",
    "goaNA": false,
@@ -13030,6 +13459,7 @@
    "cities": [
     "太原"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13072,6 +13502,7 @@
    "length": 23.65,
    "stations": 23,
    "trains": 24,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA4",
    "goaNA": false,
@@ -13081,6 +13512,7 @@
    "cities": [
     "太原"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13123,6 +13555,7 @@
    "length": 21.72,
    "stations": 20,
    "trains": 24,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -13132,6 +13565,7 @@
    "cities": [
     "呼和浩特"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13174,6 +13608,7 @@
    "length": 27.31,
    "stations": 24,
    "trains": 28,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -13183,6 +13618,7 @@
    "cities": [
     "呼和浩特"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13225,6 +13661,7 @@
    "length": 26.27,
    "stations": 11,
    "trains": 24,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13234,6 +13671,7 @@
    "cities": [
     "济南"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -13276,6 +13714,7 @@
    "length": 36.39,
    "stations": 19,
    "trains": 34,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -13285,6 +13724,7 @@
    "cities": [
     "济南"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13329,6 +13769,7 @@
    "length": 33.68,
    "stations": 18,
    "trains": 31,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13338,6 +13779,7 @@
    "cities": [
     "济南"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13380,6 +13822,7 @@
    "length": 40.05,
    "stations": 33,
    "trains": 54,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -13389,6 +13832,7 @@
    "cities": [
     "济南"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13434,6 +13878,7 @@
    "length": 19.5,
    "stations": 17,
    "trains": 22,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -13443,6 +13888,7 @@
    "cities": [
     "济南"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13487,6 +13933,7 @@
    "length": 25.5,
    "stations": 14,
    "trains": 12,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -13496,6 +13943,7 @@
    "cities": [
     "济南"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -13541,6 +13989,7 @@
    "length": 60.11,
    "stations": 41,
    "trains": 67,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13550,6 +13999,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13595,6 +14045,7 @@
    "length": 28.93,
    "stations": 25,
    "trains": 44,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13604,6 +14055,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13646,6 +14098,7 @@
    "length": 24.95,
    "stations": 22,
    "trains": 45,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13655,6 +14108,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13697,6 +14151,7 @@
    "length": 30.7,
    "stations": 25,
    "trains": 37,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13706,6 +14161,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13748,6 +14204,7 @@
    "length": 30.76,
    "stations": 21,
    "trains": 29,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -13757,6 +14214,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -13801,6 +14259,7 @@
    "length": 60.74,
    "stations": 18,
    "trains": 42,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13810,6 +14269,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线",
     "快线"
@@ -13874,6 +14334,7 @@
    "length": 54.37,
    "stations": 21,
    "trains": 40,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13883,6 +14344,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -13925,6 +14387,7 @@
    "length": 70.06,
    "stations": 23,
    "trains": 62,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -13934,6 +14397,7 @@
    "cities": [
     "青岛"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -13976,6 +14440,7 @@
    "length": 43.8,
    "stations": 32,
    "trains": 60,
+   "trainsText": null,
    "maker": "长客, 大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -13985,6 +14450,7 @@
    "cities": [
     "沈阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14028,6 +14494,7 @@
    "length": 45.58,
    "stations": 33,
    "trains": 74,
+   "trainsText": null,
    "maker": "四方, 大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14037,6 +14504,7 @@
    "cities": [
     "沈阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14080,6 +14548,7 @@
    "length": 41.27,
    "stations": 27,
    "trains": 48,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14089,6 +14558,7 @@
    "cities": [
     "沈阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14131,6 +14601,7 @@
    "length": 34.11,
    "stations": 23,
    "trains": 35,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14140,6 +14611,7 @@
    "cities": [
     "沈阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14182,6 +14654,7 @@
    "length": 28.99,
    "stations": 23,
    "trains": 30,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14191,6 +14664,7 @@
    "cities": [
     "沈阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14233,6 +14707,7 @@
    "length": 27.16,
    "stations": 21,
    "trains": 27,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14242,6 +14717,7 @@
    "cities": [
     "沈阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14284,6 +14760,7 @@
    "length": 26.46,
    "stations": 22,
    "trains": 41,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14293,6 +14770,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14335,6 +14813,7 @@
    "length": 36.56,
    "stations": 29,
    "trains": 52,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14344,6 +14823,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14386,6 +14866,7 @@
    "length": 49.15,
    "stations": 12,
    "trains": 38,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14395,6 +14876,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -14437,6 +14919,7 @@
    "length": 13.06,
    "stations": 7,
    "trains": null,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14446,6 +14929,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -14496,6 +14980,7 @@
    "length": 24.48,
    "stations": 18,
    "trains": 29,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14505,6 +14990,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14547,6 +15033,7 @@
    "length": 40.35,
    "stations": 8,
    "trains": 16,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14556,6 +15043,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -14615,6 +15103,7 @@
    "length": 43.15,
    "stations": 11,
    "trains": 20,
+   "trainsText": null,
    "maker": "大连",
    "goa": "GoA2",
    "goaNA": false,
@@ -14624,6 +15113,7 @@
    "cities": [
     "大连"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -14668,6 +15158,7 @@
    "length": 18.14,
    "stations": 15,
    "trains": 22,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14677,6 +15168,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14719,6 +15211,7 @@
    "length": 35.47,
    "stations": 27,
    "trains": 29,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14728,6 +15221,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14770,6 +15264,7 @@
    "length": 34.1,
    "stations": 34,
    "trains": 58,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14779,6 +15274,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14824,6 +15320,7 @@
    "length": 20.82,
    "stations": 21,
    "trains": 33,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14833,6 +15330,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14878,6 +15376,7 @@
    "length": 19.66,
    "stations": 17,
    "trains": 22,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14887,6 +15386,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14935,6 +15435,7 @@
    "length": 29.57,
    "stations": 22,
    "trains": 31,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14944,6 +15445,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -14986,6 +15488,7 @@
    "length": 23.16,
    "stations": 19,
    "trains": 20,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -14995,6 +15498,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15043,6 +15547,7 @@
    "length": 13.3,
    "stations": 12,
    "trains": 17,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15052,6 +15557,7 @@
    "cities": [
     "长春"
    ],
+   "region": "内地",
    "kinds": [
     "区域线"
    ],
@@ -15112,6 +15618,7 @@
    "length": 26.17,
    "stations": 23,
    "trains": 42,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15121,6 +15628,7 @@
    "cities": [
     "哈尔滨"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15164,6 +15672,7 @@
    "length": 28.19,
    "stations": 19,
    "trains": 36,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15173,6 +15682,7 @@
    "cities": [
     "哈尔滨"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15215,6 +15725,7 @@
    "length": 37.6,
    "stations": 36,
    "trains": 44,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15224,6 +15735,7 @@
    "cities": [
     "哈尔滨"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -15266,6 +15778,7 @@
    "length": 29.84,
    "stations": 25,
    "trains": 28,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -15275,6 +15788,7 @@
    "cities": [
     "福州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15318,6 +15832,7 @@
    "length": 30.63,
    "stations": 22,
    "trains": 31,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -15327,6 +15842,7 @@
    "cities": [
     "福州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15369,6 +15885,7 @@
    "length": 28.4,
    "stations": 23,
    "trains": 32,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA4",
    "goaNA": false,
@@ -15378,6 +15895,7 @@
    "cities": [
     "福州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15422,6 +15940,7 @@
    "length": 27.7,
    "stations": 20,
    "trains": 22,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -15431,6 +15950,7 @@
    "cities": [
     "福州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15479,6 +15999,7 @@
    "length": 36.28,
    "stations": 19,
    "trains": 22,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -15488,6 +16009,7 @@
    "cities": [
     "福州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -15550,6 +16072,7 @@
    "length": 62.4,
    "stations": 12,
    "trains": 30,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -15559,6 +16082,7 @@
    "cities": [
     "福州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -15604,6 +16128,7 @@
    "length": 30.3,
    "stations": 24,
    "trains": 40,
+   "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
@@ -15613,6 +16138,7 @@
    "cities": [
     "厦门"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15657,6 +16183,7 @@
    "length": 41.64,
    "stations": 34,
    "trains": 51,
+   "trainsText": null,
    "maker": "唐山, 长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15666,6 +16193,7 @@
    "cities": [
     "厦门"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15711,6 +16239,7 @@
    "length": 26.52,
    "stations": 21,
    "trains": 43,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15720,6 +16249,7 @@
    "cities": [
     "厦门"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15764,6 +16294,7 @@
    "length": 33.0,
    "stations": 8,
    "trains": 18,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -15773,6 +16304,7 @@
    "cities": [
     "厦门"
    ],
+   "region": "内地",
    "kinds": [
     "外围线"
    ],
@@ -15817,6 +16349,7 @@
    "length": 26.5,
    "stations": 17,
    "trains": 26,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
@@ -15826,6 +16359,7 @@
    "cities": [
     "厦门"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15876,6 +16410,7 @@
    "length": 50.13,
    "stations": 34,
    "trains": 65,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15885,6 +16420,7 @@
    "cities": [
     "南昌"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15928,6 +16464,7 @@
    "length": 41.93,
    "stations": 37,
    "trains": 60,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15937,6 +16474,7 @@
    "cities": [
     "南昌"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -15979,6 +16517,7 @@
    "length": 28.5,
    "stations": 22,
    "trains": 32,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -15988,6 +16527,7 @@
    "cities": [
     "南昌"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16030,6 +16570,7 @@
    "length": 39.6,
    "stations": 29,
    "trains": 46,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -16039,6 +16580,7 @@
    "cities": [
     "南昌"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16081,6 +16623,7 @@
    "length": 41.2,
    "stations": 30,
    "trains": 65,
+   "trainsText": null,
    "maker": "株洲, 四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16090,6 +16633,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16140,6 +16684,7 @@
    "length": 30.89,
    "stations": 22,
    "trains": 41,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -16149,6 +16694,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16194,6 +16740,7 @@
    "length": 31.8,
    "stations": 25,
    "trains": 44,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16203,6 +16750,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16251,6 +16799,7 @@
    "length": 29.2,
    "stations": 27,
    "trains": 31,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16260,6 +16809,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16302,6 +16852,7 @@
    "length": 40.4,
    "stations": 32,
    "trains": 59,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -16311,6 +16862,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "环线"
    ],
@@ -16353,6 +16905,7 @@
    "length": 43.41,
    "stations": 28,
    "trains": 31,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16362,6 +16915,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16404,6 +16958,7 @@
    "length": 26.8,
    "stations": 20,
    "trains": 30,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16413,6 +16968,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16455,6 +17011,7 @@
    "length": 51.78,
    "stations": 28,
    "trains": 35,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16464,6 +17021,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -16506,6 +17064,7 @@
    "length": 40.7,
    "stations": 18,
    "trains": 33,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16515,6 +17074,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -16559,6 +17119,7 @@
    "length": 21.85,
    "stations": 12,
    "trains": 14,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -16568,6 +17129,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "快线"
    ],
@@ -16629,6 +17191,7 @@
    "length": 16.54,
    "stations": 11,
    "trains": 15,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16638,6 +17201,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "加密线"
    ],
@@ -16680,6 +17244,7 @@
    "length": 7.46,
    "stations": 5,
    "trains": 6,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
@@ -16689,6 +17254,7 @@
    "cities": [
     "郑州"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -16731,6 +17297,7 @@
    "length": 67.12,
    "stations": 27,
    "trains": 20,
+   "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
@@ -16741,6 +17308,7 @@
     "郑州",
     "许昌"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -16803,6 +17371,7 @@
    "length": 25.34,
    "stations": 19,
    "trains": 22,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -16812,6 +17381,7 @@
    "cities": [
     "洛阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16862,6 +17432,7 @@
    "length": 18.22,
    "stations": 15,
    "trains": 19,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -16871,6 +17442,7 @@
    "cities": [
     "洛阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16919,6 +17491,7 @@
    "length": 33.51,
    "stations": 25,
    "trains": 33,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -16928,6 +17501,7 @@
    "cities": [
     "长沙"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -16976,6 +17550,7 @@
    "length": 37.59,
    "stations": 21,
    "trains": 64,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -16985,6 +17560,7 @@
    "cities": [
     "长沙"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17028,6 +17604,7 @@
    "length": 53.71,
    "stations": 33,
    "trains": 50,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17038,6 +17615,7 @@
     "长沙",
     "湘潭"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17082,6 +17660,7 @@
    "length": 33.52,
    "stations": 25,
    "trains": 32,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17091,6 +17670,7 @@
    "cities": [
     "长沙"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17133,6 +17713,7 @@
    "length": 22.42,
    "stations": 18,
    "trains": 24,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17142,6 +17723,7 @@
    "cities": [
     "长沙"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17184,6 +17766,7 @@
    "length": 48.11,
    "stations": 34,
    "trains": 51,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17193,6 +17776,7 @@
    "cities": [
     "长沙"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17235,6 +17819,7 @@
    "length": 18.55,
    "stations": 3,
    "trains": 9,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17244,6 +17829,7 @@
    "cities": [
     "长沙"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -17270,17 +17856,11 @@
    "carsVariant": "节",
    "kindMain": "功能线",
    "spacing": 9.28,
-   "flags": [
-    {
-     "c": "spacing_abs",
-     "l": "info",
-     "t": "站间距达 9.28 km"
-    }
-   ],
+   "flags": [],
    "verified": [],
    "missingN": 0,
    "conf": "A",
-   "review": 3,
+   "review": 0,
    "tagsRaw": "独立计费",
    "kindRaw": "功能线"
   },
@@ -17294,6 +17874,7 @@
    "length": 32.1,
    "stations": 25,
    "trains": 41,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17303,6 +17884,7 @@
    "cities": [
     "南宁"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17345,6 +17927,7 @@
    "length": 27.5,
    "stations": 23,
    "trains": 38,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17354,6 +17937,7 @@
    "cities": [
     "南宁"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17396,6 +17980,7 @@
    "length": 27.9,
    "stations": 23,
    "trains": 28,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17405,6 +17990,7 @@
    "cities": [
     "南宁"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17447,6 +18033,7 @@
    "length": 25.05,
    "stations": 18,
    "trains": 25,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17456,6 +18043,7 @@
    "cities": [
     "南宁"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17498,6 +18086,7 @@
    "length": 20.2,
    "stations": 17,
    "trains": 24,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA4",
    "goaNA": false,
@@ -17507,6 +18096,7 @@
    "cities": [
     "南宁"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17549,6 +18139,7 @@
    "length": 35.11,
    "stations": 25,
    "trains": 34,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -17558,6 +18149,7 @@
    "cities": [
     "贵阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17600,6 +18192,7 @@
    "length": 40.6,
    "stations": 32,
    "trains": 49,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -17609,6 +18202,7 @@
    "cities": [
     "贵阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17651,6 +18245,7 @@
    "length": 43.03,
    "stations": 29,
    "trains": 44,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -17660,6 +18255,7 @@
    "cities": [
     "贵阳"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17702,6 +18298,7 @@
    "length": 30.32,
    "stations": 13,
    "trains": 20,
+   "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
@@ -17711,6 +18308,7 @@
    "cities": [
     "贵阳"
    ],
+   "region": "内地",
    "kinds": [
     "市郊（域）线"
    ],
@@ -17753,6 +18351,7 @@
    "length": 34.3,
    "stations": 18,
    "trains": 46,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17762,6 +18361,7 @@
    "cities": [
     "昆明"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17808,6 +18408,7 @@
    "length": 12.39,
    "stations": 14,
    "trains": null,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17817,6 +18418,7 @@
    "cities": [
     "昆明"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17869,6 +18471,7 @@
    "length": 23.36,
    "stations": 20,
    "trains": 30,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17878,6 +18481,7 @@
    "cities": [
     "昆明"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17920,6 +18524,7 @@
    "length": 43.42,
    "stations": 29,
    "trains": 36,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17929,6 +18534,7 @@
    "cities": [
     "昆明"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -17971,6 +18577,7 @@
    "length": 26.45,
    "stations": 22,
    "trains": 26,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -17980,6 +18587,7 @@
    "cities": [
     "昆明"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -18022,6 +18630,7 @@
    "length": 25.28,
    "stations": 8,
    "trains": 10,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -18031,6 +18640,7 @@
    "cities": [
     "昆明"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -18073,6 +18683,7 @@
    "length": 25.23,
    "stations": 20,
    "trains": 26,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -18082,6 +18693,7 @@
    "cities": [
     "兰州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -18124,6 +18736,7 @@
    "length": 7.93,
    "stations": 9,
    "trains": 10,
+   "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
@@ -18133,6 +18746,7 @@
    "cities": [
     "兰州"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -18175,6 +18789,7 @@
    "length": 27.61,
    "stations": 21,
    "trains": 27,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -18184,6 +18799,7 @@
    "cities": [
     "乌鲁木齐"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -18226,6 +18842,7 @@
    "length": 3.89,
    "stations": 2,
    "trains": null,
+   "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
@@ -18235,6 +18852,7 @@
    "cities": [
     "乌鲁木齐"
    ],
+   "region": "内地",
    "kinds": [
     "功能线"
    ],
@@ -18283,6 +18901,7 @@
    "length": 13.94,
    "stations": 10,
    "trains": 12,
+   "trainsText": null,
    "maker": "京车",
    "goa": "GoA2",
    "goaNA": false,
@@ -18292,6 +18911,7 @@
    "cities": [
     "乌鲁木齐"
    ],
+   "region": "内地",
    "kinds": [
     "干线"
    ],
@@ -18323,6 +18943,2161 @@
    "review": 0,
    "tagsRaw": null,
    "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "观塘线",
+   "slug": "hkg-001",
+   "city": "香港",
+   "cars": "8节",
+   "speed": 80,
+   "length": 18.4,
+   "stations": 17,
+   "trains": null,
+   "trainsText": null,
+   "maker": "都城嘉慕、长客、四方",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD，灯图",
+   "note": "8 节；18.4 km/17 站",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "trainsShared": 93,
+   "trainsSharedWith": "市区线其他线路",
+   "trainsSharedGroup": "港铁-市区线",
+   "trainsOwn": 22,
+   "trainsOwnType": "C-Train",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [],
+   "makers": [
+    "都城嘉慕",
+    "长客",
+    "四方"
+   ],
+   "pidsList": [
+    "LCD",
+    "灯图"
+   ],
+   "carsCount": 8,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "8节",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "8节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.15,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "8 节",
+     "s": "观塘线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/觀塘綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": null,
+   "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "荃湾线",
+   "slug": "hkg-002",
+   "city": "香港",
+   "cars": "8节",
+   "speed": 80,
+   "length": 16.0,
+   "stations": 16,
+   "trains": null,
+   "trainsText": null,
+   "maker": "都城嘉慕、四方",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD，灯图",
+   "note": "8 节；16.0 km/16 站；过海。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "trainsShared": 93,
+   "trainsSharedWith": "市区线其他线路",
+   "trainsSharedGroup": "港铁-市区线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨海线"
+   ],
+   "makers": [
+    "都城嘉慕",
+    "四方"
+   ],
+   "pidsList": [
+    "LCD",
+    "灯图"
+   ],
+   "carsCount": 8,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "8节",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "8节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.07,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "8 节",
+     "s": "荃湾线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/荃灣綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": "跨海线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "港岛线",
+   "slug": "hkg-003",
+   "city": "香港",
+   "cars": "8节",
+   "speed": 80,
+   "length": 16.3,
+   "stations": 17,
+   "trains": null,
+   "trainsText": null,
+   "maker": "都城嘉慕、四方",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD，灯图",
+   "note": "8 节；16.3 km/17 站。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "trainsShared": 93,
+   "trainsSharedWith": "市区线其他线路",
+   "trainsSharedGroup": "港铁-市区线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [],
+   "makers": [
+    "都城嘉慕",
+    "四方"
+   ],
+   "pidsList": [
+    "LCD",
+    "灯图"
+   ],
+   "carsCount": 8,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "8节",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "8节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.02,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "8 节",
+     "s": "港岛线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/港島綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": null,
+   "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "南港岛线",
+   "slug": "hkg-004",
+   "city": "香港",
+   "cars": "3节",
+   "speed": 80,
+   "length": 7.4,
+   "stations": 5,
+   "trains": 10,
+   "trainsText": null,
+   "maker": "长客",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": null,
+   "note": "3 节；7.4 km/5 站；UTO GoA4；区域线。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "POV"
+   ],
+   "makers": [
+    "长客"
+   ],
+   "pidsList": [],
+   "carsCount": 3,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "3节",
+   "carsCounts": [
+    3
+   ],
+   "carsKeys": [
+    "3节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 1.85,
+   "flags": [
+    {
+     "c": "miss_pids",
+     "l": "check",
+     "t": "PIDS缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "3 节；GoA 待核。",
+     "s": "南港岛线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/南港島綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "POV",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "港铁",
+   "name": "东涌线",
+   "slug": "hkg-005",
+   "city": "香港",
+   "cars": "8节",
+   "speed": 135,
+   "length": 31.1,
+   "stations": 8,
+   "trains": 28,
+   "trainsText": null,
+   "maker": "Adtranz、CAF、现代Rotem",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD，灯图",
+   "note": "8 节；31.1 km/8 站；与机场快线共线。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "市郊（域）线"
+   ],
+   "tagsList": [
+    "跨海线",
+    "共线"
+   ],
+   "makers": [
+    "Adtranz",
+    "CAF",
+    "现代Rotem"
+   ],
+   "pidsList": [
+    "LCD",
+    "灯图"
+   ],
+   "carsCount": 8,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "8节",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "8节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "市郊（域）线",
+   "spacing": 4.44,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "8 节；最高时速待复核。",
+     "s": "东涌线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/東涌綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "跨海线、共线",
+   "kindRaw": "市郊（域）线"
+  },
+  {
+   "net": "港铁",
+   "name": "迪士尼线",
+   "slug": "hkg-006",
+   "city": "香港",
+   "cars": "4节",
+   "speed": 80,
+   "length": 3.8,
+   "stations": 2,
+   "trains": 3,
+   "trainsText": null,
+   "maker": "都城嘉慕（改造）",
+   "goa": "GoA3",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "4 节；3.8 km/2 站；旅客捷运。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "功能线"
+   ],
+   "tagsList": [
+    "APM",
+    "POV"
+   ],
+   "makers": [
+    "都城嘉慕（改造）"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 4,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "4节",
+   "carsCounts": [
+    4
+   ],
+   "carsKeys": [
+    "4节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "功能线",
+   "spacing": 3.8,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "4 节；短途接驳。",
+     "s": "迪士尼线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/迪士尼綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "APM、POV",
+   "kindRaw": "功能线"
+  },
+  {
+   "net": "港铁",
+   "name": "将军澳线",
+   "slug": "hkg-007",
+   "city": "香港",
+   "cars": "8节",
+   "speed": 80,
+   "length": 12.3,
+   "stations": 8,
+   "trains": null,
+   "trainsText": null,
+   "maker": "都城嘉慕、现代Rotem",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD，灯图",
+   "note": "8 节；12.3 km/8 站；含康城支线。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "trainsShared": 93,
+   "trainsSharedWith": "市区线其他线路",
+   "trainsSharedGroup": "港铁-市区线",
+   "trainsOwn": 13,
+   "trainsOwnType": "K-Train",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨海线"
+   ],
+   "makers": [
+    "都城嘉慕",
+    "现代Rotem"
+   ],
+   "pidsList": [
+    "LCD",
+    "灯图"
+   ],
+   "carsCount": 8,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "8节",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "8节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.76,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "8 节；含宝琳/康城支线。",
+     "s": "将军澳线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/將軍澳綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": "跨海线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "东铁线",
+   "slug": "hkg-008",
+   "city": "香港",
+   "cars": "9节",
+   "speed": 120,
+   "length": 47.5,
+   "stations": 16,
+   "trains": 37,
+   "trainsText": null,
+   "maker": "现代Rotem",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "9 节；47.5 km/16 站；承担干线运输，非市郊。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨海线"
+   ],
+   "makers": [
+    "现代Rotem"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 9,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "9节",
+   "carsCounts": [
+    9
+   ],
+   "carsKeys": [
+    "9节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 3.17,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "9 节；含落马洲/罗湖支线。",
+     "s": "东铁线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/東鐵綫",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "跨海线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "屯马线",
+   "slug": "hkg-009",
+   "city": "香港",
+   "cars": "8节",
+   "speed": 130,
+   "length": 56.2,
+   "stations": 27,
+   "trains": 65,
+   "trainsText": null,
+   "maker": "长客、近畿车辆",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "8 节；56.2 km/27 站；2021 年开通后由西铁线与马鞍山线合并。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [],
+   "makers": [
+    "长客",
+    "近畿车辆"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 8,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "8节",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "8节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 2.16,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "8 节；56.2 km/27 站。",
+     "s": "屯马线 - 路政署",
+     "u": "https://www.hyd.gov.hk/tc/road_and_railway/railway_network/tml/",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": null,
+   "kindRaw": "干线"
+  },
+  {
+   "net": "港铁",
+   "name": "机场快线",
+   "slug": "hkg-010",
+   "city": "香港",
+   "cars": "7节",
+   "speed": 135,
+   "length": 35.2,
+   "stations": 5,
+   "trains": 22,
+   "trainsText": null,
+   "maker": "Adtranz、CAF",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "灯图",
+   "note": "7 节；35.2 km/5 站；机场联络；与东涌线共线；独立计费。",
+   "gripe": null,
+   "cities": [
+    "香港"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "功能线"
+   ],
+   "tagsList": [
+    "机场线",
+    "跨海线",
+    "共线",
+    "独立计费"
+   ],
+   "makers": [
+    "Adtranz",
+    "CAF"
+   ],
+   "pidsList": [
+    "灯图"
+   ],
+   "carsCount": 7,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "7节",
+   "carsCounts": [
+    7
+   ],
+   "carsKeys": [
+    "7节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "功能线",
+   "spacing": 8.8,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "机场联络功能。",
+     "s": "机场快线 - 百度百科",
+     "u": "https://baike.baidu.com/item/港铁机场快线",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "机场线、跨海线、共线、独立计费",
+   "kindRaw": "功能线"
+  },
+  {
+   "net": "澳门",
+   "name": "氹仔线",
+   "slug": "mfm-001",
+   "city": "澳门",
+   "cars": "2/4节",
+   "speed": 80,
+   "length": 12.5,
+   "stations": 13,
+   "trains": null,
+   "trainsText": null,
+   "maker": "三菱重工",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "氹仔线 12.5 km/13 站；2/4节混编；GoA4；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
+   "gripe": null,
+   "cities": [
+    "澳门"
+   ],
+   "region": "港澳台",
+   "trainsShared": 55,
+   "trainsSharedWith": "横琴线、石排湾线",
+   "trainsSharedGroup": "澳门-三线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "APM",
+    "POV",
+    "跨海线"
+   ],
+   "makers": [
+    "三菱重工"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 2,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "2/4节",
+   "carsCounts": [
+    2,
+    4
+   ],
+   "carsKeys": [
+    "2节",
+    "4节"
+   ],
+   "carsMixed": true,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.04,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "2 节/GoA 待复核。",
+     "s": "澳门轻轨氹仔线 - 澳门政府",
+     "u": "https://www.gcs.gov.mo/news/detail/zh-hans/N24Jc7ygAm",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": "APM、POV、跨海线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "澳门",
+   "name": "横琴线",
+   "slug": "mfm-002",
+   "city": "澳门",
+   "cars": "2/4节",
+   "speed": 80,
+   "length": 2.2,
+   "stations": 2,
+   "trains": null,
+   "trainsText": null,
+   "maker": "三菱重工",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "横琴线 2.2 km/2 站；2/4节混编；不算跨市线；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
+   "gripe": null,
+   "cities": [
+    "澳门"
+   ],
+   "region": "港澳台",
+   "trainsShared": 55,
+   "trainsSharedWith": "氹仔线、石排湾线",
+   "trainsSharedGroup": "澳门-三线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "APM",
+    "POV"
+   ],
+   "makers": [
+    "三菱重工"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 2,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "2/4节",
+   "carsCounts": [
+    2,
+    4
+   ],
+   "carsKeys": [
+    "2节",
+    "4节"
+   ],
+   "carsMixed": true,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 2.2,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "2 站/2.2 km 已核。",
+     "s": "澳门轻轨横琴线 - 公共建设局",
+     "u": "https://www.dsop.gov.mo/construction/4/30/",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": "APM、POV",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "澳门",
+   "name": "石排湾线",
+   "slug": "mfm-003",
+   "city": "澳门",
+   "cars": "2/4节",
+   "speed": 80,
+   "length": 1.6,
+   "stations": 2,
+   "trains": null,
+   "trainsText": null,
+   "maker": "三菱重工",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "石排湾线 1.6 km/2 站；2/4节混编；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
+   "gripe": null,
+   "cities": [
+    "澳门"
+   ],
+   "region": "港澳台",
+   "trainsShared": 55,
+   "trainsSharedWith": "氹仔线、横琴线",
+   "trainsSharedGroup": "澳门-三线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "APM",
+    "POV"
+   ],
+   "makers": [
+    "三菱重工"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 2,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "2/4节",
+   "carsCounts": [
+    2,
+    4
+   ],
+   "carsKeys": [
+    "2节",
+    "4节"
+   ],
+   "carsMixed": true,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 1.6,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "2 站/1.6 km 已核。",
+     "s": "澳门轻轨石排湾线 - 澳门政府",
+     "u": "https://www.gcs.gov.mo/news/detail/zh-hans/N24Jc7ygAm",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": "APM、POV",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "文湖线",
+   "slug": "tpe-001",
+   "city": "台北",
+   "cars": "4节",
+   "speed": 70,
+   "length": 25.7,
+   "stations": 24,
+   "trains": 76,
+   "trainsText": null,
+   "maker": "马特拉/庞巴迪（VAL256）",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "25.7 km/24 站；胶轮；4节=2组×2辆；GoA4。",
+   "gripe": null,
+   "cities": [
+    "台北"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "APM",
+    "POV"
+   ],
+   "makers": [
+    "马特拉/庞巴迪（VAL256）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 4,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "4节",
+   "carsCounts": [
+    4
+   ],
+   "carsKeys": [
+    "4节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.12,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "中运量胶轮；4 节。",
+     "s": "文湖线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/文湖線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "APM、POV",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "淡水信义线",
+   "slug": "tpe-002",
+   "city": "台北，新北",
+   "cars": "6节",
+   "speed": 80,
+   "length": 31.1,
+   "stations": 28,
+   "trains": 37,
+   "trainsText": null,
+   "maker": "川崎重工（C301）、台湾车辆（C381）",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "32.3 km/29 站为含新北投支线口径；支线独立后主线 31.1 km/28 站。",
+   "gripe": null,
+   "cities": [
+    "台北",
+    "新北"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨市线"
+   ],
+   "makers": [
+    "川崎重工（C301）",
+    "台湾车辆（C381）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 6,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "6节",
+   "carsCounts": [
+    6
+   ],
+   "carsKeys": [
+    "6节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.15,
+   "flags": [
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "站数含新北投支线口径。",
+     "s": "淡水信义线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/淡水信義線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "跨市线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "松山新店线",
+   "slug": "tpe-003",
+   "city": "台北，新北",
+   "cars": "6节",
+   "speed": 80,
+   "length": 19.4,
+   "stations": 19,
+   "trains": null,
+   "trainsText": null,
+   "maker": "西门子（C371）、台湾车辆（C381）",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "21.3 km/20 站为含小碧潭支线口径；支线独立后主线 19.4 km/19 站。",
+   "gripe": null,
+   "cities": [
+    "台北",
+    "新北"
+   ],
+   "region": "港澳台",
+   "trainsShared": 59,
+   "trainsSharedWith": "中和新芦线",
+   "trainsSharedGroup": "台北-松山",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨市线"
+   ],
+   "makers": [
+    "西门子（C371）",
+    "台湾车辆（C381）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 6,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "6节",
+   "carsCounts": [
+    6
+   ],
+   "carsKeys": [
+    "6节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.08,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "",
+     "s": "松山新店线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/松山新店線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "跨市线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "中和新芦线",
+   "slug": "tpe-004",
+   "city": "台北，新北",
+   "cars": "6节",
+   "speed": 80,
+   "length": 31.5,
+   "stations": 26,
+   "trains": null,
+   "trainsText": null,
+   "maker": "西门子（C371）",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "31.5 km/26 站；6节。",
+   "gripe": null,
+   "cities": [
+    "台北",
+    "新北"
+   ],
+   "region": "港澳台",
+   "trainsShared": 59,
+   "trainsSharedWith": "松山新店线",
+   "trainsSharedGroup": "台北-松山",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨市线"
+   ],
+   "makers": [
+    "西门子（C371）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 6,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "6节",
+   "carsCounts": [
+    6
+   ],
+   "carsKeys": [
+    "6节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.26,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "26 站/31.5 km。",
+     "s": "中和新芦线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/中和新蘆線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "跨市线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "板南线",
+   "slug": "tpe-005",
+   "city": "台北，新北",
+   "cars": "6节",
+   "speed": 80,
+   "length": 28.2,
+   "stations": 23,
+   "trains": 42,
+   "trainsText": null,
+   "maker": "西门子（C321/C341）、台湾车辆（C381）",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "28.2 km/23 站；6节。",
+   "gripe": null,
+   "cities": [
+    "台北",
+    "新北"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "跨市线"
+   ],
+   "makers": [
+    "西门子（C321/C341）",
+    "台湾车辆（C381）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 6,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "6节",
+   "carsCounts": [
+    6
+   ],
+   "carsKeys": [
+    "6节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.28,
+   "flags": [
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "23 站/28.2 km。",
+     "s": "板南线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/板南線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "跨市线",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "环状线",
+   "slug": "ntc-001",
+   "city": "新北",
+   "cars": "4节",
+   "speed": 80,
+   "length": 15.4,
+   "stations": 14,
+   "trains": 17,
+   "trainsText": null,
+   "maker": "阿尔斯通（610型）",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "新北环状线西环段 15.4 km/14 站；4节；GoA4；非环线，按外围线记。",
+   "gripe": null,
+   "cities": [
+    "新北"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "外围线"
+   ],
+   "tagsList": [
+    "POV"
+   ],
+   "makers": [
+    "阿尔斯通（610型）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 4,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "4节",
+   "carsCounts": [
+    4
+   ],
+   "carsKeys": [
+    "4节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "外围线",
+   "spacing": 1.18,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "新北环状线西环段；4 节。",
+     "s": "新北捷运环状线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/新北捷運環狀線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "POV",
+   "kindRaw": "外围线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "淡海轻轨",
+   "slug": "ntc-004",
+   "city": "新北",
+   "cars": "5节",
+   "speed": 70,
+   "length": 9.52,
+   "stations": 14,
+   "trains": 15,
+   "trainsText": null,
+   "maker": null,
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "淡海轻轨 9.52 km/14 站；区域线；5节待核。",
+   "gripe": null,
+   "cities": [
+    "新北"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "轻轨"
+   ],
+   "makers": [],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 5,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "5节",
+   "carsCounts": [
+    5
+   ],
+   "carsKeys": [
+    "5节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 0.73,
+   "flags": [
+    {
+     "c": "miss_maker",
+     "l": "check",
+     "t": "主要车辆制造商缺失"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    },
+    {
+     "c": "uncertain",
+     "l": "check",
+     "t": "备注自称不确定：待核…"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "轻轨边界，建议作者确认；5 节待核。",
+     "s": "淡海轻轨 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/淡海輕軌",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 2,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "轻轨",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "安坑轻轨",
+   "slug": "ntc-005",
+   "city": "新北",
+   "cars": "5节",
+   "speed": 70,
+   "length": 7.5,
+   "stations": 9,
+   "trains": 15,
+   "trainsText": null,
+   "maker": null,
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "安坑轻轨 7.5 km/9 站；区域线；5节待核。",
+   "gripe": null,
+   "cities": [
+    "新北"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "轻轨"
+   ],
+   "makers": [],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 5,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "5节",
+   "carsCounts": [
+    5
+   ],
+   "carsKeys": [
+    "5节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 0.94,
+   "flags": [
+    {
+     "c": "miss_maker",
+     "l": "check",
+     "t": "主要车辆制造商缺失"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    },
+    {
+     "c": "uncertain",
+     "l": "check",
+     "t": "备注自称不确定：待核…"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "轻轨边界，建议作者确认；5 节待核。",
+     "s": "安坑轻轨 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/安坑輕軌",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 2,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "轻轨",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "机场线",
+   "slug": "tya-001",
+   "city": "台北，新北，桃园",
+   "cars": "4节",
+   "speed": 100,
+   "length": 51.33,
+   "stations": 22,
+   "trains": 31,
+   "trainsText": null,
+   "maker": "川崎重工（1000/2000型）",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "51.33 km/22 站；A1–A22；4节；GoA2（A21–A22 GoA4）。",
+   "gripe": null,
+   "cities": [
+    "台北",
+    "新北",
+    "桃园"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "市郊（域）线"
+   ],
+   "tagsList": [
+    "跨市线",
+    "机场线"
+   ],
+   "makers": [
+    "川崎重工（1000/2000型）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 4,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "4节",
+   "carsCounts": [
+    4
+   ],
+   "carsKeys": [
+    "4节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "市郊（域）线",
+   "spacing": 2.44,
+   "flags": [
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "53.09 km 含机场段",
+     "s": "桃园机场捷运 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/桃園機場捷運",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "跨市线、机场线",
+   "kindRaw": "市郊（域）线"
+  },
+  {
+   "net": "台中",
+   "name": "绿线",
+   "slug": "rmq-001",
+   "city": "台中",
+   "cars": "2节",
+   "speed": 75,
+   "length": 16.71,
+   "stations": 18,
+   "trains": 18,
+   "trainsText": null,
+   "maker": "川崎重工",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "16.71 km/18 站；2节；GoA4。",
+   "gripe": null,
+   "cities": [
+    "台中"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [
+    "POV"
+   ],
+   "makers": [
+    "川崎重工"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 2,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "2节",
+   "carsCounts": [
+    2
+   ],
+   "carsKeys": [
+    "2节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 0.98,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "2 节/18 站/16.71 km。",
+     "s": "台中捷运绿线 - 台中市政府",
+     "u": "https://www.taichung.gov.tw/1270368/post",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "POV",
+   "kindRaw": "干线"
+  },
+  {
+   "net": "高雄",
+   "name": "红线",
+   "slug": "khh-001",
+   "city": "高雄",
+   "cars": "3节",
+   "speed": 80,
+   "length": 29.76,
+   "stations": 25,
+   "trains": null,
+   "trainsText": null,
+   "maker": "西门子",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "29.76 km/25 站；3节；2024-06-30 冈山站通车。",
+   "gripe": null,
+   "cities": [
+    "高雄"
+   ],
+   "region": "港澳台",
+   "trainsShared": 42,
+   "trainsSharedWith": "橘线",
+   "trainsSharedGroup": "高雄-红橘",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [],
+   "makers": [
+    "西门子"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 3,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "3节",
+   "carsCounts": [
+    3
+   ],
+   "carsKeys": [
+    "3节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.24,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "25 站/29.76 km。",
+     "s": "高雄捷运红线 - 高雄市捷运局",
+     "u": "https://mtbu.kcg.gov.tw/",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": null,
+   "kindRaw": "干线"
+  },
+  {
+   "net": "高雄",
+   "name": "橘线",
+   "slug": "khh-002",
+   "city": "高雄",
+   "cars": "3节",
+   "speed": 80,
+   "length": 14.4,
+   "stations": 14,
+   "trains": null,
+   "trainsText": null,
+   "maker": "西门子",
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "14.4 km/14 站；3节。",
+   "gripe": null,
+   "cities": [
+    "高雄"
+   ],
+   "region": "港澳台",
+   "trainsShared": 42,
+   "trainsSharedWith": "红线",
+   "trainsSharedGroup": "高雄-红橘",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "干线"
+   ],
+   "tagsList": [],
+   "makers": [
+    "西门子"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 3,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "3节",
+   "carsCounts": [
+    3
+   ],
+   "carsKeys": [
+    "3节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "干线",
+   "spacing": 1.11,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "14 站/14.4 km。",
+     "s": "高雄捷运橘线 - 高雄市捷运局",
+     "u": "https://mtbu.kcg.gov.tw/",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 1,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": null,
+   "kindRaw": "干线"
+  },
+  {
+   "net": "高雄",
+   "name": "环状轻轨",
+   "slug": "khh-003",
+   "city": "高雄",
+   "cars": "5节",
+   "speed": 70,
+   "length": 22.1,
+   "stations": 38,
+   "trains": 28,
+   "trainsText": null,
+   "maker": null,
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "高雄环状轻轨 22.1 km/38 站；按作者意见暂记加密线。",
+   "gripe": null,
+   "cities": [
+    "高雄"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "加密线"
+   ],
+   "tagsList": [
+    "轻轨"
+   ],
+   "makers": [],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 5,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "5节",
+   "carsCounts": [
+    5
+   ],
+   "carsKeys": [
+    "5节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "加密线",
+   "spacing": 0.6,
+   "flags": [
+    {
+     "c": "miss_maker",
+     "l": "check",
+     "t": "主要车辆制造商缺失"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "轻轨边界，建议作者确认；38 站/22.1 km。",
+     "s": "高雄捷运环状轻轨 - 高雄市捷运局",
+     "u": "https://mtbu.kcg.gov.tw/",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 2,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "轻轨",
+   "kindRaw": "加密线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "三莺线",
+   "slug": "ntc-002",
+   "city": "新北，桃园",
+   "cars": "2节",
+   "speed": 80,
+   "length": 14.29,
+   "stations": 12,
+   "trains": 29,
+   "trainsText": null,
+   "maker": "日立轨道意大利（待核）",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "2026-06-30 通车；14.29 km/12 站；2节无人驾驶；大湳延伸在建。",
+   "gripe": null,
+   "cities": [
+    "新北",
+    "桃园"
+   ],
+   "region": "港澳台",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "跨市线",
+    "POV"
+   ],
+   "makers": [
+    "日立轨道意大利（待核）"
+   ],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 2,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "2节",
+   "carsCounts": [
+    2
+   ],
+   "carsKeys": [
+    "2节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 1.3,
+   "flags": [],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "2026-06-30 通车；14.29 km/12 站；2节；GoA4；29列。",
+     "s": "三莺线 - 新北捷运局",
+     "u": "https://www.dorts.ntpc.gov.tw/about/route/1MJjdJr7dAv6",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
+   "tagsRaw": "跨市线、POV",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "新北投支线",
+   "slug": "tpe-006",
+   "city": "台北",
+   "cars": "3节",
+   "speed": 80,
+   "length": 1.2,
+   "stations": 2,
+   "trains": null,
+   "trainsText": null,
+   "maker": null,
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "新北投支线独立，1.2 km/2 站/3 节；非旅游线。",
+   "gripe": null,
+   "cities": [
+    "台北"
+   ],
+   "region": "港澳台",
+   "trainsShared": 3,
+   "trainsSharedWith": "小碧潭支线",
+   "trainsSharedGroup": "台北-支线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "支线"
+   ],
+   "makers": [],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 3,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "3节",
+   "carsCounts": [
+    3
+   ],
+   "carsKeys": [
+    "3节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 1.2,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "miss_maker",
+     "l": "check",
+     "t": "主要车辆制造商缺失"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "新北投支线独立，1.2 km/2 站/3 节；非旅游线。",
+     "s": "新北投支线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/新北投支線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 2,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "支线",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "台北都会区",
+   "name": "小碧潭支线",
+   "slug": "ntc-003",
+   "city": "新北",
+   "cars": "3节",
+   "speed": 80,
+   "length": 1.9,
+   "stations": 2,
+   "trains": null,
+   "trainsText": null,
+   "maker": null,
+   "goa": null,
+   "goaNA": false,
+   "pids": "走字屏",
+   "note": "小碧潭支线独立，1.9 km/2 站/3 节；非旅游线。",
+   "gripe": null,
+   "cities": [
+    "新北"
+   ],
+   "region": "港澳台",
+   "trainsShared": 3,
+   "trainsSharedWith": "新北投支线",
+   "trainsSharedGroup": "台北-支线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "支线"
+   ],
+   "makers": [],
+   "pidsList": [
+    "走字屏"
+   ],
+   "carsCount": 3,
+   "carsType": null,
+   "regional": false,
+   "carsGroup": "3节",
+   "carsCounts": [
+    3
+   ],
+   "carsKeys": [
+    "3节"
+   ],
+   "carsMixed": false,
+   "carsVariant": "节",
+   "kindMain": "区域线",
+   "spacing": 1.9,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "miss_maker",
+     "l": "check",
+     "t": "主要车辆制造商缺失"
+    },
+    {
+     "c": "miss_goa",
+     "l": "check",
+     "t": "自动化运行程度缺失"
+    }
+   ],
+   "verified": [
+    {
+     "c": "source",
+     "r": "已核实",
+     "t": "小碧潭支线独立，1.9 km/2 站/3 节；非旅游线。",
+     "s": "小碧潭支线 - 维基百科",
+     "u": "https://zh.wikipedia.org/wiki/小碧潭支線",
+     "d": "2026-12-07",
+     "u2": ""
+    }
+   ],
+   "missingN": 2,
+   "conf": "B",
+   "review": 2,
+   "tagsRaw": "支线",
+   "kindRaw": "区域线"
   }
  ]
 }
