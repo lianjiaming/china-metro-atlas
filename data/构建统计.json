@@ -5,7 +5,7 @@
   "total": 367,
   "netCount": 48,
   "cityCount": 61,
-  "length": 13033.3,
+  "length": 13023.1,
   "stations": 8043,
   "trains": 14687,
   "netSharedTrains": {
@@ -19,18 +19,17 @@
   "goa3": 16,
   "goaNA": 1,
   "review1": 0,
-  "review2": 13,
-  "confA": 346,
-  "confB": 21,
+  "review2": 12,
+  "confA": 347,
+  "confB": 20,
   "confC": 0,
-  "verified": 53,
-  "verifiedFlags": 16,
-  "fixups": 26,
+  "verified": 54,
+  "verifiedFlags": 17,
+  "fixups": 29,
   "missing": {
-   "miss_pids": 1,
    "miss_goa": 12,
    "miss_maker": 5
   }
  },
- "review": 13
+ "review": 12
 }

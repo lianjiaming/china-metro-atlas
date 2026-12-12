@@ -5,7 +5,7 @@
   "total": 367,
   "netCount": 48,
   "cityCount": 61,
-  "length": 13033.3,
+  "length": 13023.1,
   "stations": 8043,
   "trains": 14687,
   "netSharedTrains": {
@@ -19,15 +19,14 @@
   "goa3": 16,
   "goaNA": 1,
   "review1": 0,
-  "review2": 13,
-  "confA": 346,
-  "confB": 21,
+  "review2": 12,
+  "confA": 347,
+  "confB": 20,
   "confC": 0,
-  "verified": 53,
-  "verifiedFlags": 16,
-  "fixups": 26,
+  "verified": 54,
+  "verifiedFlags": 17,
+  "fixups": 29,
   "missing": {
-   "miss_pids": 1,
    "miss_goa": 12,
    "miss_maker": 5
   }
@@ -5660,8 +5659,8 @@
    "slug": "bjs-052",
    "city": "北京",
    "cars": "4L",
-   "speed": 80,
-   "length": 40.0,
+   "speed": 110,
+   "length": 29.8,
    "stations": 5,
    "trains": 15,
    "trainsText": null,
@@ -5703,9 +5702,27 @@
    "carsMixed": false,
    "carsVariant": "L",
    "kindMain": "功能线",
-   "spacing": 10.0,
-   "flags": [],
-   "verified": [],
+   "spacing": 7.45,
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "最高运营时速 80 → 110；运营里程 40 → 29.8。修订时发现里程显然不符合实际，一起予以更改"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "最高运营时速 80 → 110；运营里程 40 → 29.8。修订时发现里程显然不符合实际，一起予以更改",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-12",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -17293,7 +17310,7 @@
    "slug": "cgo-051",
    "city": "郑州, 许昌",
    "cars": "4B",
-   "speed": 100,
+   "speed": 120,
    "length": 67.12,
    "stations": 27,
    "trains": 20,
@@ -17341,17 +17358,17 @@
      "l": "info",
      "t": "人工补录",
      "v": "已补录",
-     "h": "自动化运行程度 GoA2 → GoA4；吐槽 空 → 竟然是GoA4吗。。。好厉害。本地快速修正"
+     "h": "最高运营时速 100 → 120。本地快速修正"
     }
    ],
    "verified": [
     {
      "c": "manual",
      "r": "已补录",
-     "t": "自动化运行程度 GoA2 → GoA4；吐槽 空 → 竟然是GoA4吗。。。好厉害。本地快速修正",
+     "t": "最高运营时速 100 → 120。本地快速修正",
      "s": "本地快速修正",
      "u": "",
-     "d": "2026-12-06",
+     "d": "2026-12-12",
      "u2": ""
     }
    ],
@@ -18959,7 +18976,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "8 节；18.4 km/17 站",
+   "note": null,
    "gripe": null,
    "cities": [
     "香港"
@@ -19036,7 +19053,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "8 节；16.0 km/16 站；过海。",
+   "note": "过海。",
    "gripe": null,
    "cities": [
     "香港"
@@ -19114,7 +19131,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "8 节；16.3 km/17 站。",
+   "note": null,
    "gripe": null,
    "cities": [
     "香港"
@@ -19189,8 +19206,8 @@
    "maker": "长客",
    "goa": "GoA4",
    "goaNA": false,
-   "pids": null,
-   "note": "3 节；7.4 km/5 站；UTO GoA4；区域线。",
+   "pids": "灯图",
+   "note": null,
    "gripe": null,
    "cities": [
     "香港"
@@ -19205,7 +19222,9 @@
    "makers": [
     "长客"
    ],
-   "pidsList": [],
+   "pidsList": [
+    "灯图"
+   ],
    "carsCount": 3,
    "carsType": null,
    "regional": false,
@@ -19220,13 +19239,7 @@
    "carsVariant": "节",
    "kindMain": "区域线",
    "spacing": 1.85,
-   "flags": [
-    {
-     "c": "miss_pids",
-     "l": "check",
-     "t": "PIDS缺失"
-    }
-   ],
+   "flags": [],
    "verified": [
     {
      "c": "source",
@@ -19238,9 +19251,9 @@
      "u2": ""
     }
    ],
-   "missingN": 1,
-   "conf": "B",
-   "review": 2,
+   "missingN": 0,
+   "conf": "A",
+   "review": 0,
    "tagsRaw": "POV",
    "kindRaw": "区域线"
   },
@@ -19259,7 +19272,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "8 节；31.1 km/8 站；与机场快线共线。",
+   "note": "与机场快线共线。",
    "gripe": null,
    "cities": [
     "香港"
@@ -19328,7 +19341,7 @@
    "goa": "GoA3",
    "goaNA": false,
    "pids": "LCD",
-   "note": "4 节；3.8 km/2 站；旅客捷运。",
+   "note": null,
    "gripe": null,
    "cities": [
     "香港"
@@ -19338,7 +19351,6 @@
     "功能线"
    ],
    "tagsList": [
-    "APM",
     "POV"
    ],
    "makers": [
@@ -19376,7 +19388,7 @@
    "missingN": 0,
    "conf": "A",
    "review": 0,
-   "tagsRaw": "APM、POV",
+   "tagsRaw": "POV",
    "kindRaw": "功能线"
   },
   {
@@ -19394,7 +19406,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "8 节；12.3 km/8 站；含康城支线。",
+   "note": "含康城支线。",
    "gripe": null,
    "cities": [
     "香港"
@@ -19472,7 +19484,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": "9 节；47.5 km/16 站；承担干线运输，非市郊。",
+   "note": "承担干线运输，非市郊。",
    "gripe": null,
    "cities": [
     "香港"
@@ -19537,7 +19549,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": "8 节；56.2 km/27 站；2021 年开通后由西铁线与马鞍山线合并。",
+   "note": "2021 年开通后由西铁线与马鞍山线合并。",
    "gripe": null,
    "cities": [
     "香港"
@@ -19601,7 +19613,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "灯图",
-   "note": "7 节；35.2 km/5 站；机场联络；与东涌线共线；独立计费。",
+   "note": "机场联络；与东涌线共线；独立计费。",
    "gripe": null,
    "cities": [
     "香港"
@@ -19670,7 +19682,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
-   "note": "氹仔线 12.5 km/13 站；2/4节混编；GoA4；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
+   "note": "2/4节混编；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
    "gripe": null,
    "cities": [
     "澳门"
@@ -19750,7 +19762,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
-   "note": "横琴线 2.2 km/2 站；2/4节混编；不算跨市线；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
+   "note": "2/4节混编；不算跨市线；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
    "gripe": null,
    "cities": [
     "澳门"
@@ -19829,7 +19841,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
-   "note": "石排湾线 1.6 km/2 站；2/4节混编；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
+   "note": "2/4节混编；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
    "gripe": null,
    "cities": [
     "澳门"
@@ -19908,7 +19920,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "走字屏",
-   "note": "25.7 km/24 站；胶轮；4节=2组×2辆；GoA4。",
+   "note": "胶轮。",
    "gripe": null,
    "cities": [
     "台北"
@@ -19974,7 +19986,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "32.3 km/29 站为含新北投支线口径；支线独立后主线 31.1 km/28 站。",
+   "note": null,
    "gripe": null,
    "cities": [
     "台北",
@@ -20047,7 +20059,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "21.3 km/20 站为含小碧潭支线口径；支线独立后主线 19.4 km/19 站。",
+   "note": null,
    "gripe": null,
    "cities": [
     "台北",
@@ -20130,7 +20142,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "31.5 km/26 站；6节。",
+   "note": null,
    "gripe": null,
    "cities": [
     "台北",
@@ -20212,7 +20224,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "28.2 km/23 站；6节。",
+   "note": null,
    "gripe": null,
    "cities": [
     "台北",
@@ -20285,7 +20297,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "走字屏",
-   "note": "新北环状线西环段 15.4 km/14 站；4节；GoA4；非环线，按外围线记。",
+   "note": "非环线，按外围线记。",
    "gripe": null,
    "cities": [
     "新北"
@@ -20350,7 +20362,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "淡海轻轨 9.52 km/14 站；区域线；5节待核。",
+   "note": null,
    "gripe": null,
    "cities": [
     "新北"
@@ -20359,9 +20371,7 @@
    "kinds": [
     "区域线"
    ],
-   "tagsList": [
-    "轻轨"
-   ],
+   "tagsList": [],
    "makers": [],
    "pidsList": [
     "走字屏"
@@ -20390,11 +20400,6 @@
      "c": "miss_goa",
      "l": "check",
      "t": "自动化运行程度缺失"
-    },
-    {
-     "c": "uncertain",
-     "l": "check",
-     "t": "备注自称不确定：待核…"
     }
    ],
    "verified": [
@@ -20411,7 +20416,7 @@
    "missingN": 2,
    "conf": "B",
    "review": 2,
-   "tagsRaw": "轻轨",
+   "tagsRaw": null,
    "kindRaw": "区域线"
   },
   {
@@ -20429,7 +20434,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "安坑轻轨 7.5 km/9 站；区域线；5节待核。",
+   "note": null,
    "gripe": null,
    "cities": [
     "新北"
@@ -20438,9 +20443,7 @@
    "kinds": [
     "区域线"
    ],
-   "tagsList": [
-    "轻轨"
-   ],
+   "tagsList": [],
    "makers": [],
    "pidsList": [
     "走字屏"
@@ -20469,11 +20472,6 @@
      "c": "miss_goa",
      "l": "check",
      "t": "自动化运行程度缺失"
-    },
-    {
-     "c": "uncertain",
-     "l": "check",
-     "t": "备注自称不确定：待核…"
     }
    ],
    "verified": [
@@ -20490,7 +20488,7 @@
    "missingN": 2,
    "conf": "B",
    "review": 2,
-   "tagsRaw": "轻轨",
+   "tagsRaw": null,
    "kindRaw": "区域线"
   },
   {
@@ -20508,7 +20506,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "51.33 km/22 站；A1–A22；4节；GoA2（A21–A22 GoA4）。",
+   "note": "机场联络。",
    "gripe": null,
    "cities": [
     "台北",
@@ -20582,7 +20580,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "走字屏",
-   "note": "16.71 km/18 站；2节；GoA4。",
+   "note": null,
    "gripe": null,
    "cities": [
     "台中"
@@ -20647,7 +20645,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "29.76 km/25 站；3节；2024-06-30 冈山站通车。",
+   "note": "2024-06-30 冈山站通车。",
    "gripe": null,
    "cities": [
     "高雄"
@@ -20726,7 +20724,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "14.4 km/14 站；3节。",
+   "note": null,
    "gripe": null,
    "cities": [
     "高雄"
@@ -20805,8 +20803,8 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "高雄环状轻轨 22.1 km/38 站；按作者意见暂记加密线。",
-   "gripe": null,
+   "note": null,
+   "gripe": "我个人认为它显然不以旅游为主要功能。",
    "cities": [
     "高雄"
    ],
@@ -20814,9 +20812,7 @@
    "kinds": [
     "加密线"
    ],
-   "tagsList": [
-    "轻轨"
-   ],
+   "tagsList": [],
    "makers": [],
    "pidsList": [
     "走字屏"
@@ -20861,7 +20857,7 @@
    "missingN": 2,
    "conf": "B",
    "review": 2,
-   "tagsRaw": "轻轨",
+   "tagsRaw": null,
    "kindRaw": "加密线"
   },
   {
@@ -20879,7 +20875,7 @@
    "goa": "GoA4",
    "goaNA": false,
    "pids": "走字屏",
-   "note": "2026-06-30 通车；14.29 km/12 站；2节无人驾驶；大湳延伸在建。",
+   "note": "2026-06-30 通车；大湳延伸在建。",
    "gripe": null,
    "cities": [
     "新北",
@@ -20946,7 +20942,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "新北投支线独立，1.2 km/2 站/3 节；非旅游线。",
+   "note": "非旅游线。",
    "gripe": null,
    "cities": [
     "台北"
@@ -21030,7 +21026,7 @@
    "goa": null,
    "goaNA": false,
    "pids": "走字屏",
-   "note": "小碧潭支线独立，1.9 km/2 站/3 节；非旅游线。",
+   "note": "非旅游线。",
    "gripe": null,
    "cities": [
     "新北"

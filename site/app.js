@@ -210,11 +210,11 @@
 
   const state = {
     view: 'overview', q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '',
-    carGroups: [], tags: [], pids: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
+    carGroups: [], tags: [], pids: [], regions: [], makers: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
   };
   // 进入线路库时先清空旧筛选，再套用本次点击带来的条件
   function emptyFilters() {
-    return { q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], spacingMin: '', spacingMax: '' };
+    return { q: '', nets: [], regions: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], makers: [], spacingMin: '', spacingMax: '' };
   }
   function applyFilters(patch) {
     const p = Object.assign({}, patch);
@@ -258,12 +258,14 @@
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.nets.length) p.set('net', state.nets.join(','));
+    if (state.regions.length) p.set('region', state.regions.join(','));
     if (state.kinds.length) p.set('kind', state.kinds.join(','));
     if (state.goas.length) p.set('goa', state.goas.join(','));
     if (state.cars) p.set('cars', state.cars);
     if (state.carGroups.length) p.set('cargroup', state.carGroups.join(','));
     if (state.tags.length) p.set('tag', state.tags.join(','));
     if (state.pids.length) p.set('pid', state.pids.join(','));
+    if (state.makers.length) p.set('maker', state.makers.join(','));
     if (state.speeds.length) p.set('speed', state.speeds.join(','));
     if (state.spacingMin !== '') p.set('smin', state.spacingMin);
     if (state.spacingMax !== '') p.set('smax', state.spacingMax);
@@ -287,12 +289,14 @@
     const list = key => Array.from(new Set((p.get(key) || '').split(',').map(s => s.trim()).filter(Boolean)));
     state.q = p.get('q') || '';
     state.nets = list('net');
+    state.regions = list('region');
     state.kinds = list('kind');
     state.goas = list('goa');
     state.cars = p.get('cars') || '';
     state.carGroups = list('cargroup');
     state.tags = list('tag');
     state.pids = list('pid');
+    state.makers = list('maker');
     state.speeds = Array.from(new Set(list('speed').map(normalizeSpeedKey)));
     state.spacingMin = p.get('smin') || '';
     state.spacingMax = p.get('smax') || '';
@@ -856,9 +860,11 @@
           title="${esc(k)} ${s.count} 条 · 合计 ${km} km"
           aria-label="${esc(k)} ${s.count} 条，合计 ${km} 公里"></button>`;
       }).join('');
-      // 水印写全称（去掉“都市圈”），字号不缩，超宽就让它溢出卡片
+      // 水印写全称（去掉“都市圈”）；2 字保持 76px，3 字以上按字数缩小，避免横向重起来
       const wm = String(n.name || '').replace('都市圈', '');
-      return `<div class="net-card" data-net="${esc(n.name)}" data-wm="${esc(wm)}">
+      const wmLen = Array.from(wm).length;
+      const wmSize = wmLen <= 2 ? 76 : Math.max(24, Math.round(152 / wmLen));
+      return `<div class="net-card" data-net="${esc(n.name)}" data-wm="${esc(wm)}" style="--wm-size:${wmSize}px">
         <button type="button" class="net-card-main" data-net="${esc(n.name)}">
           <div class="net-top"><span class="net-name">${esc(n.name)}</span><span class="net-count">${n.count} 条线路</span></div>
           <div class="net-metrics">
@@ -888,10 +894,12 @@
   const MS = {};
   const MS_DEFS = [
     { key: 'nets', el: '#fNet' },
+    { key: 'regions', el: '#fRegion' },
     { key: 'kinds', el: '#fKind' },
     { key: 'goas', el: '#fGoa' },
     { key: 'speeds', el: '#fSpeed' },
     { key: 'tags', el: '#fTag' },
+    { key: 'makers', el: '#fMaker' },
     { key: 'pids', el: '#fPid' }
   ];
 
@@ -899,6 +907,12 @@
     if (key === 'nets') {
       return nets.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh'))
         .map(n => ({ value: n.name, label: n.name, count: n.count }));
+    }
+    if (key === 'regions') {
+      return [
+        { value: 'mainland', label: '内地', count: L.filter(l => l.region !== '港澳台').length },
+        { value: 'overseas', label: '港澳台', count: L.filter(l => l.region === '港澳台').length }
+      ];
     }
     if (key === 'kinds') {
       return KIND_ORDER.map(k => ({
@@ -926,6 +940,20 @@
       return Object.keys(map)
         .sort((a, b) => map[b] - map[a] || a.localeCompare(b, 'zh'))
         .map(t => ({ value: t, label: t, count: map[t] }));
+    }
+    if (key === 'makers') {
+      const map = {};
+      let missing = 0;
+      L.forEach(l => {
+        const ms = l.makers || [];
+        if (!ms.length) missing += 1;
+        ms.forEach(t => { map[t] = (map[t] || 0) + 1; });
+      });
+      const out = Object.keys(map)
+        .sort((a, b) => map[b] - map[a] || a.localeCompare(b, 'zh'))
+        .map(t => ({ value: t, label: t, count: map[t] }));
+      if (missing) out.push({ value: '__missing__', label: '未注明', count: missing });
+      return out;
     }
     return SPEED_BUCKETS.map(b => ({
       value: b.key, label: b.label, count: L.filter(l => inSpeed(l, b.key)).length
@@ -1071,6 +1099,10 @@
     const spacing = spacingBounds();
     let rows = L.filter(l => {
       if (state.nets.length && !state.nets.includes(l.net)) return false;
+      if (state.regions.length) {
+        const hit = state.regions.some(r => r === 'overseas' ? l.region === '港澳台' : l.region !== '港澳台');
+        if (!hit) return false;
+      }
       if (state.kinds.length && !state.kinds.some(k => (l.kinds || []).includes(k))) return false;
       if (state.goas.length) {
         const hit = state.goas.some(g => g === 'NA' ? l.goaNA : l.goa === g);
@@ -1079,6 +1111,10 @@
       if (state.cars && !matchCars(l, state.cars)) return false;
       if (state.carGroups.length && !state.carGroups.includes(l.carsGroup)) return false;
       if (state.tags.length && !state.tags.some(t => (l.tagsList || []).includes(t))) return false;
+      if (state.makers.length) {
+        const hit = state.makers.some(m => m === '__missing__' ? !(l.makers || []).length : (l.makers || []).includes(m));
+        if (!hit) return false;
+      }
       if (state.pids.length && !state.pids.some(t => (l.pidsList || []).includes(t))) return false;
       if (state.speeds.length && !state.speeds.some(s => inSpeed(l, s))) return false;
       if (spacing.active) {

@@ -21,7 +21,16 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, '.scratch', 'publish')
-SKIP = ('docs/', 'preview/')
+SKIP = (
+    'docs/', 'preview/',
+    # 标识色 A1 实验未定稿，暂不进入公开仓库；定稿后删除以下条目
+    'data/线路标识色',
+    'archive/color-',
+    'tools/extract_line_colors.py',
+    'tools/build_color_workbook.py',
+    'tools/render_color_chart.py',
+    'tools/requirements-colors.txt',
+)
 
 # push 输出里的错误分类。顺序重要：认证/拒绝优先，避免被当成网络抖动重试。
 AUTH_MARKERS = (
