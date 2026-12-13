@@ -1,13 +1,13 @@
 {
  "meta": {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "source": "飞书多维表格《全国地铁数据整理》",
-  "total": 368,
+  "total": 365,
   "netCount": 48,
   "cityCount": 61,
-  "length": 13023.1,
-  "stations": 8045,
-  "trains": 14687,
+  "length": 12984.0,
+  "stations": 7984,
+  "trains": 14629,
   "netSharedTrains": {
    "金华": 50,
    "台北都会区": 62,
@@ -16,20 +16,115 @@
    "澳门": 55,
    "杭州都市圈": 45
   },
+  "provinceOrder": [
+   "北京",
+   "天津",
+   "河北",
+   "山西",
+   "内蒙古",
+   "辽宁",
+   "吉林",
+   "黑龙江",
+   "上海",
+   "江苏",
+   "浙江",
+   "安徽",
+   "福建",
+   "江西",
+   "山东",
+   "河南",
+   "湖北",
+   "湖南",
+   "广东",
+   "广西",
+   "重庆",
+   "四川",
+   "贵州",
+   "云南",
+   "陕西",
+   "甘肃",
+   "新疆",
+   "香港",
+   "澳门",
+   "台湾"
+  ],
+  "cityProvince": {
+   "北京": "北京",
+   "天津": "天津",
+   "石家庄": "河北",
+   "廊坊": "河北",
+   "太原": "山西",
+   "呼和浩特": "内蒙古",
+   "沈阳": "辽宁",
+   "大连": "辽宁",
+   "长春": "吉林",
+   "哈尔滨": "黑龙江",
+   "上海": "上海",
+   "南京": "江苏",
+   "无锡": "江苏",
+   "徐州": "江苏",
+   "常州": "江苏",
+   "苏州": "江苏",
+   "南通": "江苏",
+   "句容": "江苏",
+   "杭州": "浙江",
+   "宁波": "浙江",
+   "温州": "浙江",
+   "绍兴": "浙江",
+   "金华": "浙江",
+   "台州": "浙江",
+   "合肥": "安徽",
+   "芜湖": "安徽",
+   "马鞍山": "安徽",
+   "滁州": "安徽",
+   "福州": "福建",
+   "厦门": "福建",
+   "南昌": "江西",
+   "济南": "山东",
+   "青岛": "山东",
+   "郑州": "河南",
+   "洛阳": "河南",
+   "许昌": "河南",
+   "武汉": "湖北",
+   "鄂州": "湖北",
+   "长沙": "湖南",
+   "湘潭": "湖南",
+   "广州": "广东",
+   "深圳": "广东",
+   "佛山": "广东",
+   "东莞": "广东",
+   "南宁": "广西",
+   "重庆": "重庆",
+   "成都": "四川",
+   "资阳": "四川",
+   "贵阳": "贵州",
+   "昆明": "云南",
+   "西安": "陕西",
+   "咸阳": "陕西",
+   "兰州": "甘肃",
+   "乌鲁木齐": "新疆",
+   "香港": "香港",
+   "澳门": "澳门",
+   "台北": "台湾",
+   "新北": "台湾",
+   "桃园": "台湾",
+   "台中": "台湾",
+   "高雄": "台湾"
+  },
   "goa4": 69,
-  "goa3": 16,
+  "goa3": 17,
   "goaNA": 1,
   "review1": 0,
-  "review2": 12,
+  "review2": 9,
   "confA": 348,
-  "confB": 20,
+  "confB": 17,
   "confC": 0,
-  "verified": 55,
-  "verifiedFlags": 18,
-  "fixups": 32,
+  "verified": 54,
+  "verifiedFlags": 20,
+  "fixups": 34,
   "missing": {
-   "miss_goa": 12,
-   "miss_maker": 5
+   "miss_goa": 9,
+   "miss_maker": 2
   }
  },
  "lines": [
@@ -52,6 +147,9 @@
    "gripe": null,
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -106,6 +204,9 @@
    "cities": [
     "南京"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -158,6 +259,9 @@
    "gripe": null,
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -214,6 +318,9 @@
    "cities": [
     "南京"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "准快线"
@@ -267,6 +374,9 @@
    "cities": [
     "南京"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -319,6 +429,9 @@
    "gripe": null,
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -375,6 +488,9 @@
    "cities": [
     "南京"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -429,6 +545,9 @@
    "gripe": "不是继承1你也不配6A",
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -486,6 +605,9 @@
    "cities": [
     "南京"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -534,7 +656,7 @@
    "trains": 25,
    "trainsText": null,
    "maker": "浦镇",
-   "goa": "GoA2",
+   "goa": "GoA3",
    "goaNA": false,
    "pids": "LCD",
    "note": "南京地铁第一个LCD",
@@ -542,6 +664,10 @@
    "cities": [
     "南京",
     "马鞍山"
+   ],
+   "provinces": [
+    "江苏",
+    "安徽"
    ],
    "region": "内地",
    "kinds": [
@@ -571,8 +697,26 @@
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
    "spacing": 3.61,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "自动化运行程度 GoA2 → GoA3。群友认为有可进行GoA3运营的依据"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "自动化运行程度 GoA2 → GoA3。群友认为有可进行GoA3运营的依据",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-13",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -598,6 +742,9 @@
    "gripe": null,
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -654,6 +801,9 @@
    "cities": [
     "滁州"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -707,6 +857,9 @@
    "cities": [
     "南京",
     "句容"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -763,6 +916,9 @@
    "cities": [
     "南京"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -815,6 +971,9 @@
    "gripe": null,
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -869,6 +1028,9 @@
    "gripe": null,
    "cities": [
     "南京"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -933,6 +1095,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -991,6 +1156,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -1044,6 +1212,9 @@
    "note": "34号线部分共线运营",
    "gripe": "几乎全地上给到夯",
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1104,6 +1275,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "环线",
@@ -1160,6 +1334,9 @@
    "note": "05C01车厢之间不连通 17列4C 33列6C",
    "gripe": null,
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1221,6 +1398,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -1277,6 +1457,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -1329,6 +1512,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1391,6 +1577,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -1443,6 +1632,9 @@
    "note": "全国第一条GoA4线路",
    "gripe": "优秀的……加密线 虽然部分官方说法认为是干线 但是从RML与其在上海线网中的地位 我更倾向于这是加密线\n话说才67列车吗",
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1503,6 +1695,10 @@
     "上海",
     "苏州"
    ],
+   "provinces": [
+    "上海",
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线",
@@ -1560,6 +1756,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -1612,6 +1811,9 @@
    "note": "暂未记录13A03",
    "gripe": "同上",
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1685,6 +1887,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -1739,6 +1944,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1796,6 +2004,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -1849,6 +2060,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -1900,6 +2114,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -1957,6 +2174,9 @@
    "cities": [
     "上海"
    ],
+   "provinces": [
+    "上海"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -2011,6 +2231,9 @@
    "note": null,
    "gripe": "原来才3列吗……？",
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -2070,6 +2293,9 @@
    "note": "4节车可重连混跑 3列8节车",
    "gripe": null,
    "cities": [
+    "上海"
+   ],
+   "provinces": [
     "上海"
    ],
    "region": "内地",
@@ -2141,6 +2367,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -2195,6 +2424,9 @@
    "gripe": null,
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2251,6 +2483,9 @@
    "gripe": "那么多车平峰整出番禺7分半。。。",
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2310,6 +2545,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -2362,6 +2600,9 @@
    "gripe": null,
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2417,6 +2658,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -2471,6 +2715,9 @@
    "cities": [
     "广州",
     "佛山"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2529,6 +2776,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -2585,6 +2835,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -2637,6 +2890,9 @@
    "gripe": "同上海12/13号线",
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2691,6 +2947,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "环线"
@@ -2744,6 +3003,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -2796,6 +3058,9 @@
    "gripe": "羊角 8A 走字屏 现在还是不能给5带来太大负担 只能保持一定间隔",
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2851,6 +3116,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -2900,10 +3168,13 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "走字屏, LCD",
-   "note": "共用主线列车；官方客流数据中将其单独列出",
+   "note": "共用主线列车；官方客流数据中将其单独列出（使用KCL名义）",
    "gripe": null,
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -2936,9 +3207,26 @@
      "c": "trains_shared",
      "l": "info",
      "t": "配车与主线共用，未单独统计（不适用）"
+    },
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "备考 共用主线列车；官方客流数据中将其单独列出 → 共用主线列车；官方客流数据中将其单独列出（使用KCL名义）。保留更常见的名称"
     }
    ],
-   "verified": [],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "备考 共用主线列车；官方客流数据中将其单独列出 → 共用主线列车；官方客流数据中将其单独列出（使用KCL名义）。保留更常见的名称",
+     "s": "本地快速修正",
+     "u": "",
+     "d": "2026-12-13",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 3,
@@ -2964,6 +3252,9 @@
    "gripe": null,
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3017,6 +3308,9 @@
    "gripe": null,
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3072,6 +3366,9 @@
    "cities": [
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -3125,6 +3422,9 @@
    "cities": [
     "广州",
     "佛山"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3184,6 +3484,9 @@
     "佛山",
     "广州"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -3239,6 +3542,9 @@
    "cities": [
     "佛山"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -3291,6 +3597,9 @@
    "gripe": null,
    "cities": [
     "广州"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3349,6 +3658,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -3403,6 +3715,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3460,6 +3775,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -3514,6 +3832,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -3566,6 +3887,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3621,6 +3945,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "准快线"
@@ -3673,6 +4000,9 @@
    "gripe": "支线与主线编组不同也是牛逼",
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3747,6 +4077,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -3799,6 +4132,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3859,6 +4195,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -3911,6 +4250,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -3965,6 +4307,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -4018,6 +4363,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -4074,6 +4422,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "准快线"
@@ -4128,6 +4479,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -4184,6 +4538,9 @@
    "cities": [
     "深圳"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -4238,6 +4595,9 @@
    "gripe": null,
    "cities": [
     "深圳"
+   ],
+   "provinces": [
+    "广东"
    ],
    "region": "内地",
    "kinds": [
@@ -4294,6 +4654,9 @@
    "cities": [
     "东莞"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -4347,6 +4710,9 @@
    "cities": [
     "东莞"
    ],
+   "provinces": [
+    "广东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -4399,6 +4765,9 @@
    "note": "1号线 22 31.4 八通线13 23.4\nDKZ4退役中，车辆数可能有一定偏差\n1号线八通线运营一体化",
    "gripe": "我的DKZ4呜呜",
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -4472,6 +4841,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "环线"
@@ -4525,6 +4897,9 @@
    "note": null,
    "gripe": "封窗好坏！",
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -4581,6 +4956,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -4632,6 +5010,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -4686,6 +5067,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -4743,6 +5127,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -4796,6 +5183,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -4847,6 +5237,9 @@
    "note": "部分列车直通房山线",
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -4905,6 +5298,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "环线"
@@ -4957,6 +5353,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -5014,6 +5413,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -5066,6 +5468,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -5124,6 +5529,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -5176,6 +5584,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -5233,6 +5644,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -5287,6 +5701,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -5339,6 +5756,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -5397,6 +5817,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -5453,6 +5876,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -5505,6 +5931,9 @@
    "note": "数字编号为25号线；部分列车跨线至9号线",
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -5564,6 +5993,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -5620,6 +6052,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -5672,6 +6107,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "北京"
+   ],
+   "provinces": [
     "北京"
    ],
    "region": "内地",
@@ -5751,6 +6189,10 @@
     "北京",
     "廊坊"
    ],
+   "provinces": [
+    "北京",
+    "河北"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -5811,6 +6253,9 @@
    "cities": [
     "北京"
    ],
+   "provinces": [
+    "北京"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -5866,6 +6311,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -5918,6 +6366,9 @@
    "gripe": null,
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -5972,6 +6423,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -6024,6 +6478,9 @@
    "gripe": null,
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -6078,6 +6535,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -6130,6 +6590,9 @@
    "gripe": "108辆8A牛逼呗",
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -6184,6 +6647,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "环线"
@@ -6236,6 +6702,9 @@
    "gripe": null,
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -6290,6 +6759,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "外围线"
@@ -6342,6 +6814,9 @@
    "gripe": null,
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -6396,6 +6871,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "准快线"
@@ -6449,6 +6927,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "准快线"
@@ -6501,6 +6982,9 @@
    "gripe": null,
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -6557,6 +7041,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "外围线"
@@ -6612,6 +7099,9 @@
    "cities": [
     "成都"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -6664,6 +7154,9 @@
    "gripe": null,
    "cities": [
     "成都"
+   ],
+   "provinces": [
+    "四川"
    ],
    "region": "内地",
    "kinds": [
@@ -6719,6 +7212,9 @@
     "成都",
     "资阳"
    ],
+   "provinces": [
+    "四川"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -6770,6 +7266,9 @@
    "note": "设计时速100km/h",
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -6830,6 +7329,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -6883,6 +7385,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -6945,6 +7450,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7005,6 +7513,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7060,6 +7571,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -7118,6 +7632,9 @@
    "note": "6号线东站支线目前独立运营",
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -7194,6 +7711,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -7250,6 +7770,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7303,6 +7826,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -7362,6 +7888,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -7413,6 +7942,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -7471,6 +8003,9 @@
    "cities": [
     "重庆"
    ],
+   "provinces": [
+    "重庆"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -7525,6 +8060,9 @@
    "note": "在石林寺站西侧进行交直流变换",
    "gripe": null,
    "cities": [
+    "重庆"
+   ],
+   "provinces": [
     "重庆"
    ],
    "region": "内地",
@@ -7583,6 +8121,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7639,6 +8180,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7693,6 +8237,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7745,6 +8292,9 @@
    "gripe": null,
    "cities": [
     "杭州"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -7800,6 +8350,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7852,6 +8405,9 @@
    "gripe": "区分的时候其实也会考虑批复名义 比如6富阳段的批复名义是杭富城际",
    "cities": [
     "杭州"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -7909,6 +8465,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -7962,6 +8521,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -8014,6 +8576,9 @@
    "gripe": null,
    "cities": [
     "杭州"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -8080,6 +8645,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "切向线"
@@ -8133,6 +8701,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -8185,6 +8756,9 @@
    "gripe": "给到夯",
    "cities": [
     "杭州"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -8241,6 +8815,9 @@
    "cities": [
     "杭州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -8296,6 +8873,9 @@
    "cities": [
     "杭州",
     "绍兴"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "trainsShared": 45,
@@ -8387,6 +8967,9 @@
    "cities": [
     "绍兴"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -8460,6 +9043,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -8515,6 +9101,9 @@
    "gripe": null,
    "cities": [
     "武汉"
+   ],
+   "provinces": [
+    "湖北"
    ],
    "region": "内地",
    "kinds": [
@@ -8574,6 +9163,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -8628,6 +9220,9 @@
    "gripe": null,
    "cities": [
     "武汉"
+   ],
+   "provinces": [
+    "湖北"
    ],
    "region": "内地",
    "kinds": [
@@ -8686,6 +9281,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -8741,6 +9339,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -8795,6 +9396,9 @@
    "gripe": "预留个啥8A。。。",
    "cities": [
     "武汉"
+   ],
+   "provinces": [
+    "湖北"
    ],
    "region": "内地",
    "kinds": [
@@ -8855,6 +9459,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -8914,6 +9521,9 @@
     "武汉",
     "鄂州"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "加密线",
@@ -8972,6 +9582,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "环线"
@@ -9026,6 +9639,9 @@
    "gripe": null,
    "cities": [
     "武汉"
+   ],
+   "provinces": [
+    "湖北"
    ],
    "region": "内地",
    "kinds": [
@@ -9083,6 +9699,9 @@
    "cities": [
     "武汉"
    ],
+   "provinces": [
+    "湖北"
+   ],
    "region": "内地",
    "kinds": [
     "外围线"
@@ -9137,6 +9756,9 @@
    "gripe": null,
    "cities": [
     "武汉"
+   ],
+   "provinces": [
+    "湖北"
    ],
    "region": "内地",
    "kinds": [
@@ -9195,6 +9817,9 @@
     "西安",
     "咸阳"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -9251,6 +9876,9 @@
    "cities": [
     "西安"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -9305,6 +9933,9 @@
    "gripe": null,
    "cities": [
     "西安"
+   ],
+   "provinces": [
+    "陕西"
    ],
    "region": "内地",
    "kinds": [
@@ -9361,6 +9992,9 @@
    "cities": [
     "西安"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -9414,6 +10048,9 @@
    "cities": [
     "西安",
     "咸阳"
+   ],
+   "provinces": [
+    "陕西"
    ],
    "region": "内地",
    "kinds": [
@@ -9470,6 +10107,9 @@
    "cities": [
     "西安"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -9522,6 +10162,9 @@
    "gripe": null,
    "cities": [
     "西安"
+   ],
+   "provinces": [
+    "陕西"
    ],
    "region": "内地",
    "kinds": [
@@ -9578,6 +10221,9 @@
    "cities": [
     "西安"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -9630,6 +10276,9 @@
    "gripe": null,
    "cities": [
     "西安"
+   ],
+   "provinces": [
+    "陕西"
    ],
    "region": "内地",
    "kinds": [
@@ -9707,6 +10356,9 @@
     "西安",
     "咸阳"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -9761,6 +10413,9 @@
    "gripe": null,
    "cities": [
     "西安"
+   ],
+   "provinces": [
+    "陕西"
    ],
    "region": "内地",
    "kinds": [
@@ -9821,6 +10476,9 @@
     "西安",
     "咸阳"
    ],
+   "provinces": [
+    "陕西"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -9876,6 +10534,9 @@
    "gripe": "因其与地铁线网高度融合，无需重复安检，日票可用，故收录",
    "cities": [
     "西安"
+   ],
+   "provinces": [
+    "陕西"
    ],
    "region": "内地",
    "kinds": [
@@ -9940,6 +10601,9 @@
    "cities": [
     "苏州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -9994,6 +10658,9 @@
    "cities": [
     "苏州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10047,6 +10714,9 @@
    "gripe": null,
    "cities": [
     "苏州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -10104,6 +10774,9 @@
    "cities": [
     "苏州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10160,6 +10833,9 @@
    "cities": [
     "苏州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10214,6 +10890,9 @@
    "gripe": null,
    "cities": [
     "苏州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -10270,6 +10949,9 @@
    "cities": [
     "苏州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10322,6 +11004,9 @@
    "gripe": null,
    "cities": [
     "苏州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -10377,6 +11062,9 @@
    "gripe": null,
    "cities": [
     "苏州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -10444,6 +11132,9 @@
    "cities": [
     "宁波"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10497,6 +11188,9 @@
    "cities": [
     "宁波"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10549,6 +11243,9 @@
    "gripe": null,
    "cities": [
     "宁波"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -10605,6 +11302,9 @@
    "cities": [
     "宁波"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10657,6 +11357,9 @@
    "gripe": null,
    "cities": [
     "宁波"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -10713,6 +11416,9 @@
    "cities": [
     "宁波"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10767,6 +11473,9 @@
    "gripe": null,
    "cities": [
     "宁波"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -10823,6 +11532,9 @@
    "cities": [
     "宁波"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10877,6 +11589,9 @@
    "gripe": null,
    "cities": [
     "宁波"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -10933,6 +11648,9 @@
    "cities": [
     "无锡"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -10988,6 +11706,9 @@
    "cities": [
     "无锡"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -11040,6 +11761,9 @@
    "gripe": null,
    "cities": [
     "无锡"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -11094,6 +11818,9 @@
    "cities": [
     "无锡"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -11146,6 +11873,9 @@
    "gripe": null,
    "cities": [
     "无锡"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -11202,6 +11932,9 @@
    "cities": [
     "常州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -11254,6 +11987,9 @@
    "gripe": null,
    "cities": [
     "常州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -11308,6 +12044,9 @@
    "cities": [
     "徐州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -11361,6 +12100,9 @@
    "cities": [
     "徐州"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -11413,6 +12155,9 @@
    "gripe": "徐州能有混跑还是蛮厉害的来着",
    "cities": [
     "徐州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -11468,6 +12213,9 @@
    "gripe": "徐州能有GoA4还是蛮厉害的来着",
    "cities": [
     "徐州"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -11525,6 +12273,9 @@
    "cities": [
     "南通"
    ],
+   "provinces": [
+    "江苏"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -11577,6 +12328,9 @@
    "gripe": null,
    "cities": [
     "南通"
+   ],
+   "provinces": [
+    "江苏"
    ],
    "region": "内地",
    "kinds": [
@@ -11648,6 +12402,9 @@
    "cities": [
     "温州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -11701,6 +12458,9 @@
    "cities": [
     "温州"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "kinds": [
     "外围线"
@@ -11753,6 +12513,9 @@
    "gripe": null,
    "cities": [
     "台州"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "kinds": [
@@ -11825,6 +12588,9 @@
    "cities": [
     "金华"
    ],
+   "provinces": [
+    "浙江"
+   ],
    "region": "内地",
    "trainsShared": 50,
    "trainsSharedWith": "义东线",
@@ -11888,6 +12654,9 @@
    "gripe": "不过市域6B羡慕啊。。。而且客流是真不错",
    "cities": [
     "金华"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "trainsShared": 50,
@@ -11953,6 +12722,9 @@
    "cities": [
     "合肥"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12005,6 +12777,9 @@
    "gripe": null,
    "cities": [
     "合肥"
+   ],
+   "provinces": [
+    "安徽"
    ],
    "region": "内地",
    "kinds": [
@@ -12059,6 +12834,9 @@
    "cities": [
     "合肥"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12111,6 +12889,9 @@
    "gripe": null,
    "cities": [
     "合肥"
+   ],
+   "provinces": [
+    "安徽"
    ],
    "region": "内地",
    "kinds": [
@@ -12167,6 +12948,9 @@
    "cities": [
     "合肥"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12219,6 +13003,9 @@
    "gripe": "为啥chinaemu不写是goa4呢。得亏政府有报道",
    "cities": [
     "合肥"
+   ],
+   "provinces": [
+    "安徽"
    ],
    "region": "内地",
    "kinds": [
@@ -12273,6 +13060,9 @@
    "cities": [
     "合肥"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -12326,6 +13116,9 @@
    "cities": [
     "合肥"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "区域线"
@@ -12378,6 +13171,9 @@
    "gripe": "热知识这东西寿县段受到T2开通的影响",
    "cities": [
     "合肥"
+   ],
+   "provinces": [
+    "安徽"
    ],
    "region": "内地",
    "kinds": [
@@ -12450,6 +13246,9 @@
    "gripe": null,
    "cities": [
     "芜湖"
+   ],
+   "provinces": [
+    "安徽"
    ],
    "region": "内地",
    "kinds": [
@@ -12524,6 +13323,9 @@
    "cities": [
     "芜湖"
    ],
+   "provinces": [
+    "安徽"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12597,6 +13399,9 @@
    "cities": [
     "天津"
    ],
+   "provinces": [
+    "天津"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12649,6 +13454,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -12705,6 +13513,9 @@
    "cities": [
     "天津"
    ],
+   "provinces": [
+    "天津"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12756,6 +13567,9 @@
    "note": "南段19列 北段23列为招标数量",
    "gripe": null,
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -12817,6 +13631,9 @@
    "cities": [
     "天津"
    ],
+   "provinces": [
+    "天津"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -12869,6 +13686,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -12924,6 +13744,9 @@
    "cities": [
     "天津"
    ],
+   "provinces": [
+    "天津"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -12975,6 +13798,9 @@
    "note": "天津第一条GoA4线路；配车数目来源为政府招标；包含6-2的15列车",
    "gripe": null,
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -13057,6 +13883,9 @@
    "cities": [
     "天津"
    ],
+   "provinces": [
+    "天津"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -13109,6 +13938,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -13164,6 +13996,9 @@
    "cities": [
     "天津"
    ],
+   "provinces": [
+    "天津"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -13215,6 +14050,9 @@
    "note": "3B4列 6B6列",
    "gripe": null,
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -13272,6 +14110,9 @@
    "note": "配车数来自Metro Data",
    "gripe": "建啥6A……你有钱你牛逼呗",
    "cities": [
+    "天津"
+   ],
+   "provinces": [
     "天津"
    ],
    "region": "内地",
@@ -13345,6 +14186,9 @@
    "cities": [
     "石家庄"
    ],
+   "provinces": [
+    "河北"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -13397,6 +14241,9 @@
    "gripe": null,
    "cities": [
     "石家庄"
+   ],
+   "provinces": [
+    "河北"
    ],
    "region": "内地",
    "kinds": [
@@ -13451,6 +14298,9 @@
    "cities": [
     "石家庄"
    ],
+   "provinces": [
+    "河北"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -13503,6 +14353,9 @@
    "gripe": "你信不信配车数是报道里面挖的。。。",
    "cities": [
     "太原"
+   ],
+   "provinces": [
+    "山西"
    ],
    "region": "内地",
    "kinds": [
@@ -13557,6 +14410,9 @@
    "cities": [
     "太原"
    ],
+   "provinces": [
+    "山西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -13609,6 +14465,9 @@
    "gripe": "呼市刷码刷脸乘车人群更大，且改造难度较大，",
    "cities": [
     "呼和浩特"
+   ],
+   "provinces": [
+    "内蒙古"
    ],
    "region": "内地",
    "kinds": [
@@ -13663,6 +14522,9 @@
    "cities": [
     "呼和浩特"
    ],
+   "provinces": [
+    "内蒙古"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -13716,6 +14578,9 @@
    "cities": [
     "济南"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "外围线"
@@ -13768,6 +14633,9 @@
    "gripe": "你竟然是GoA4吗 济南的自动化运营程度还是蛮高的",
    "cities": [
     "济南"
+   ],
+   "provinces": [
+    "山东"
    ],
    "region": "内地",
    "kinds": [
@@ -13824,6 +14692,9 @@
    "cities": [
     "济南"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -13876,6 +14747,9 @@
    "gripe": "所以能想出依据时间段决定是否贯通还是太先进了",
    "cities": [
     "济南"
+   ],
+   "provinces": [
+    "山东"
    ],
    "region": "内地",
    "kinds": [
@@ -13933,6 +14807,9 @@
    "cities": [
     "济南"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -13987,6 +14864,9 @@
    "gripe": "考虑到济阳线若收入的话，表格将过于混乱，故不考虑收录。",
    "cities": [
     "济南"
+   ],
+   "provinces": [
+    "山东"
    ],
    "region": "内地",
    "kinds": [
@@ -14044,6 +14924,9 @@
    "cities": [
     "青岛"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14100,6 +14983,9 @@
    "cities": [
     "青岛"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14152,6 +15038,9 @@
    "gripe": null,
    "cities": [
     "青岛"
+   ],
+   "provinces": [
+    "山东"
    ],
    "region": "内地",
    "kinds": [
@@ -14206,6 +15095,9 @@
    "cities": [
     "青岛"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14258,6 +15150,9 @@
    "gripe": null,
    "cities": [
     "青岛"
+   ],
+   "provinces": [
+    "山东"
    ],
    "region": "内地",
    "kinds": [
@@ -14313,6 +15208,9 @@
    "gripe": null,
    "cities": [
     "青岛"
+   ],
+   "provinces": [
+    "山东"
    ],
    "region": "内地",
    "kinds": [
@@ -14389,6 +15287,9 @@
    "cities": [
     "青岛"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -14442,6 +15343,9 @@
    "cities": [
     "青岛"
    ],
+   "provinces": [
+    "山东"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -14494,6 +15398,9 @@
    "gripe": null,
    "cities": [
     "沈阳"
+   ],
+   "provinces": [
+    "辽宁"
    ],
    "region": "内地",
    "kinds": [
@@ -14549,6 +15456,9 @@
    "cities": [
     "沈阳"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14603,6 +15513,9 @@
    "cities": [
     "沈阳"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14655,6 +15568,9 @@
    "gripe": null,
    "cities": [
     "沈阳"
+   ],
+   "provinces": [
+    "辽宁"
    ],
    "region": "内地",
    "kinds": [
@@ -14709,6 +15625,9 @@
    "cities": [
     "沈阳"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14761,6 +15680,9 @@
    "gripe": null,
    "cities": [
     "沈阳"
+   ],
+   "provinces": [
+    "辽宁"
    ],
    "region": "内地",
    "kinds": [
@@ -14815,6 +15737,9 @@
    "cities": [
     "大连"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -14867,6 +15792,9 @@
    "gripe": "喜欢干线平峰10分钟吗。。。",
    "cities": [
     "大连"
+   ],
+   "provinces": [
+    "辽宁"
    ],
    "region": "内地",
    "kinds": [
@@ -14921,6 +15849,9 @@
    "cities": [
     "大连"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -14973,6 +15904,9 @@
    "gripe": null,
    "cities": [
     "大连"
+   ],
+   "provinces": [
+    "辽宁"
    ],
    "region": "内地",
    "kinds": [
@@ -15035,6 +15969,9 @@
    "cities": [
     "大连"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15087,6 +16024,9 @@
    "gripe": "20分钟一班其实蛮难等的 可以定点候车了",
    "cities": [
     "大连"
+   ],
+   "provinces": [
+    "辽宁"
    ],
    "region": "内地",
    "kinds": [
@@ -15158,6 +16098,9 @@
    "cities": [
     "大连"
    ],
+   "provinces": [
+    "辽宁"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -15213,6 +16156,9 @@
    "cities": [
     "长春"
    ],
+   "provinces": [
+    "吉林"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15266,6 +16212,9 @@
    "cities": [
     "长春"
    ],
+   "provinces": [
+    "吉林"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15318,6 +16267,9 @@
    "gripe": "其实真的很有意思呀 明年争取去长春看航展！蘑菇的航展肯定不会失望的",
    "cities": [
     "长春"
+   ],
+   "provinces": [
+    "吉林"
    ],
    "region": "内地",
    "kinds": [
@@ -15375,6 +16327,9 @@
    "cities": [
     "长春"
    ],
+   "provinces": [
+    "吉林"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15430,6 +16385,9 @@
    "gripe": null,
    "cities": [
     "长春"
+   ],
+   "provinces": [
+    "吉林"
    ],
    "region": "内地",
    "kinds": [
@@ -15490,6 +16448,9 @@
    "cities": [
     "长春"
    ],
+   "provinces": [
+    "吉林"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15542,6 +16503,9 @@
    "gripe": null,
    "cities": [
     "长春"
+   ],
+   "provinces": [
+    "吉林"
    ],
    "region": "内地",
    "kinds": [
@@ -15601,6 +16565,9 @@
    "gripe": null,
    "cities": [
     "长春"
+   ],
+   "provinces": [
+    "吉林"
    ],
    "region": "内地",
    "kinds": [
@@ -15673,6 +16640,9 @@
    "cities": [
     "哈尔滨"
    ],
+   "provinces": [
+    "黑龙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15727,6 +16697,9 @@
    "cities": [
     "哈尔滨"
    ],
+   "provinces": [
+    "黑龙江"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15780,6 +16753,9 @@
    "cities": [
     "哈尔滨"
    ],
+   "provinces": [
+    "黑龙江"
+   ],
    "region": "内地",
    "kinds": [
     "环线"
@@ -15832,6 +16808,9 @@
    "gripe": "话说为什么还有灯图 所以增购了才28辆吗！",
    "cities": [
     "福州"
+   ],
+   "provinces": [
+    "福建"
    ],
    "region": "内地",
    "kinds": [
@@ -15887,6 +16866,9 @@
    "cities": [
     "福州"
    ],
+   "provinces": [
+    "福建"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -15939,6 +16921,9 @@
    "gripe": null,
    "cities": [
     "福州"
+   ],
+   "provinces": [
+    "福建"
    ],
    "region": "内地",
    "kinds": [
@@ -15994,6 +16979,9 @@
    "gripe": "令人费解的配车数……不过似乎够用了",
    "cities": [
     "福州"
+   ],
+   "provinces": [
+    "福建"
    ],
    "region": "内地",
    "kinds": [
@@ -16053,6 +17041,9 @@
    "gripe": "令人费解的配车数 分类理由与西安9号线相同",
    "cities": [
     "福州"
+   ],
+   "provinces": [
+    "福建"
    ],
    "region": "内地",
    "kinds": [
@@ -16127,6 +17118,9 @@
    "cities": [
     "福州"
    ],
+   "provinces": [
+    "福建"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -16183,6 +17177,9 @@
    "cities": [
     "厦门"
    ],
+   "provinces": [
+    "福建"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16237,6 +17234,9 @@
    "gripe": null,
    "cities": [
     "厦门"
+   ],
+   "provinces": [
+    "福建"
    ],
    "region": "内地",
    "kinds": [
@@ -16294,6 +17294,9 @@
    "cities": [
     "厦门"
    ],
+   "provinces": [
+    "福建"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16349,6 +17352,9 @@
    "cities": [
     "厦门"
    ],
+   "provinces": [
+    "福建"
+   ],
    "region": "内地",
    "kinds": [
     "外围线"
@@ -16403,6 +17409,9 @@
    "gripe": "想想还是给了干线 虽然全程在岛外 连接的是外围各个区域 但是应该不属于加密线 而且功能上而言确实可以作为连接集美 杏林 角美的干线",
    "cities": [
     "厦门"
+   ],
+   "provinces": [
+    "福建"
    ],
    "region": "内地",
    "kinds": [
@@ -16465,6 +17474,9 @@
    "cities": [
     "南昌"
    ],
+   "provinces": [
+    "江西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16519,6 +17531,9 @@
    "cities": [
     "南昌"
    ],
+   "provinces": [
+    "江西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16571,6 +17586,9 @@
    "gripe": null,
    "cities": [
     "南昌"
+   ],
+   "provinces": [
+    "江西"
    ],
    "region": "内地",
    "kinds": [
@@ -16625,6 +17643,9 @@
    "cities": [
     "南昌"
    ],
+   "provinces": [
+    "江西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16677,6 +17698,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -16739,6 +17763,9 @@
    "cities": [
     "郑州"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16794,6 +17821,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -16854,6 +17884,9 @@
    "cities": [
     "郑州"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -16906,6 +17939,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -16960,6 +17996,9 @@
    "cities": [
     "郑州"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17012,6 +18051,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -17066,6 +18108,9 @@
    "cities": [
     "郑州"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "快线"
@@ -17118,6 +18163,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -17173,6 +18221,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -17246,6 +18297,9 @@
    "cities": [
     "郑州"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "加密线"
@@ -17298,6 +18352,9 @@
    "gripe": null,
    "cities": [
     "郑州"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -17352,6 +18409,9 @@
    "cities": [
     "郑州",
     "许昌"
+   ],
+   "provinces": [
+    "河南"
    ],
    "region": "内地",
    "kinds": [
@@ -17426,6 +18486,9 @@
    "cities": [
     "洛阳"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17487,6 +18550,9 @@
    "cities": [
     "洛阳"
    ],
+   "provinces": [
+    "河南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17545,6 +18611,9 @@
    "gripe": "你确定才33列？还是增购10列以后的结果？？？",
    "cities": [
     "长沙"
+   ],
+   "provinces": [
+    "湖南"
    ],
    "region": "内地",
    "kinds": [
@@ -17605,6 +18674,9 @@
    "cities": [
     "长沙"
    ],
+   "provinces": [
+    "湖南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17659,6 +18731,9 @@
    "cities": [
     "长沙",
     "湘潭"
+   ],
+   "provinces": [
+    "湖南"
    ],
    "region": "内地",
    "kinds": [
@@ -17715,6 +18790,9 @@
    "cities": [
     "长沙"
    ],
+   "provinces": [
+    "湖南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17767,6 +18845,9 @@
    "gripe": null,
    "cities": [
     "长沙"
+   ],
+   "provinces": [
+    "湖南"
    ],
    "region": "内地",
    "kinds": [
@@ -17821,6 +18902,9 @@
    "cities": [
     "长沙"
    ],
+   "provinces": [
+    "湖南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17873,6 +18957,9 @@
    "gripe": null,
    "cities": [
     "长沙"
+   ],
+   "provinces": [
+    "湖南"
    ],
    "region": "内地",
    "kinds": [
@@ -17929,6 +19016,9 @@
    "cities": [
     "南宁"
    ],
+   "provinces": [
+    "广西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -17981,6 +19071,9 @@
    "gripe": null,
    "cities": [
     "南宁"
+   ],
+   "provinces": [
+    "广西"
    ],
    "region": "内地",
    "kinds": [
@@ -18035,6 +19128,9 @@
    "cities": [
     "南宁"
    ],
+   "provinces": [
+    "广西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18087,6 +19183,9 @@
    "gripe": null,
    "cities": [
     "南宁"
+   ],
+   "provinces": [
+    "广西"
    ],
    "region": "内地",
    "kinds": [
@@ -18141,6 +19240,9 @@
    "cities": [
     "南宁"
    ],
+   "provinces": [
+    "广西"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18193,6 +19295,9 @@
    "gripe": "展线有点意思（",
    "cities": [
     "贵阳"
+   ],
+   "provinces": [
+    "贵州"
    ],
    "region": "内地",
    "kinds": [
@@ -18247,6 +19352,9 @@
    "cities": [
     "贵阳"
    ],
+   "provinces": [
+    "贵州"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18299,6 +19407,9 @@
    "gripe": null,
    "cities": [
     "贵阳"
+   ],
+   "provinces": [
+    "贵州"
    ],
    "region": "内地",
    "kinds": [
@@ -18353,6 +19464,9 @@
    "cities": [
     "贵阳"
    ],
+   "provinces": [
+    "贵州"
+   ],
    "region": "内地",
    "kinds": [
     "市郊（域）线"
@@ -18405,6 +19519,9 @@
    "gripe": "可惜我是没机会看两条线贯通运营了",
    "cities": [
     "昆明"
+   ],
+   "provinces": [
+    "云南"
    ],
    "region": "内地",
    "kinds": [
@@ -18462,6 +19579,9 @@
    "gripe": "话说为啥站距这么小。。。10年磨一线。",
    "cities": [
     "昆明"
+   ],
+   "provinces": [
+    "云南"
    ],
    "region": "内地",
    "kinds": [
@@ -18526,6 +19646,9 @@
    "cities": [
     "昆明"
    ],
+   "provinces": [
+    "云南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18578,6 +19701,9 @@
    "gripe": null,
    "cities": [
     "昆明"
+   ],
+   "provinces": [
+    "云南"
    ],
    "region": "内地",
    "kinds": [
@@ -18632,6 +19758,9 @@
    "cities": [
     "昆明"
    ],
+   "provinces": [
+    "云南"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18684,6 +19813,9 @@
    "gripe": null,
    "cities": [
     "昆明"
+   ],
+   "provinces": [
+    "云南"
    ],
    "region": "内地",
    "kinds": [
@@ -18738,6 +19870,9 @@
    "cities": [
     "兰州"
    ],
+   "provinces": [
+    "甘肃"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18790,6 +19925,9 @@
    "gripe": null,
    "cities": [
     "兰州"
+   ],
+   "provinces": [
+    "甘肃"
    ],
    "region": "内地",
    "kinds": [
@@ -18844,6 +19982,9 @@
    "cities": [
     "乌鲁木齐"
    ],
+   "provinces": [
+    "新疆"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -18896,6 +20037,9 @@
    "gripe": "想得出来的平峰20分钟一班，，，",
    "cities": [
     "乌鲁木齐"
+   ],
+   "provinces": [
+    "新疆"
    ],
    "region": "内地",
    "kinds": [
@@ -18956,6 +20100,9 @@
    "cities": [
     "乌鲁木齐"
    ],
+   "provinces": [
+    "新疆"
+   ],
    "region": "内地",
    "kinds": [
     "干线"
@@ -19007,6 +20154,9 @@
    "note": null,
    "gripe": null,
    "cities": [
+    "香港"
+   ],
+   "provinces": [
     "香港"
    ],
    "region": "港澳台",
@@ -19084,6 +20234,9 @@
    "note": "过海。",
    "gripe": null,
    "cities": [
+    "香港"
+   ],
+   "provinces": [
     "香港"
    ],
    "region": "港澳台",
@@ -19164,6 +20317,9 @@
    "cities": [
     "香港"
    ],
+   "provinces": [
+    "香港"
+   ],
    "region": "港澳台",
    "trainsShared": 93,
    "trainsSharedWith": "市区线其他线路",
@@ -19240,6 +20396,9 @@
    "cities": [
     "香港"
    ],
+   "provinces": [
+    "香港"
+   ],
    "region": "港澳台",
    "kinds": [
     "区域线"
@@ -19303,6 +20462,9 @@
    "note": "与机场快线共线。",
    "gripe": null,
    "cities": [
+    "香港"
+   ],
+   "provinces": [
     "香港"
    ],
    "region": "港澳台",
@@ -19374,6 +20536,9 @@
    "cities": [
     "香港"
    ],
+   "provinces": [
+    "香港"
+   ],
    "region": "港澳台",
    "kinds": [
     "功能线"
@@ -19437,6 +20602,9 @@
    "note": "含康城支线。",
    "gripe": null,
    "cities": [
+    "香港"
+   ],
+   "provinces": [
     "香港"
    ],
    "region": "港澳台",
@@ -19517,6 +20685,9 @@
    "cities": [
     "香港"
    ],
+   "provinces": [
+    "香港"
+   ],
    "region": "港澳台",
    "kinds": [
     "干线"
@@ -19582,6 +20753,9 @@
    "cities": [
     "香港"
    ],
+   "provinces": [
+    "香港"
+   ],
    "region": "港澳台",
    "kinds": [
     "干线"
@@ -19644,6 +20818,9 @@
    "note": "机场联络；与东涌线共线；独立计费。",
    "gripe": null,
    "cities": [
+    "香港"
+   ],
+   "provinces": [
     "香港"
    ],
    "region": "港澳台",
@@ -19713,6 +20890,9 @@
    "note": "2/4节混编；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
    "gripe": null,
    "cities": [
+    "澳门"
+   ],
+   "provinces": [
     "澳门"
    ],
    "region": "港澳台",
@@ -19795,6 +20975,9 @@
    "cities": [
     "澳门"
    ],
+   "provinces": [
+    "澳门"
+   ],
    "region": "港澳台",
    "trainsShared": 55,
    "trainsSharedWith": "氹仔线、石排湾线",
@@ -19872,6 +21055,9 @@
    "note": "2/4节混编；三条线共用 55 个 2 节基本单元（110 节），按线无法拆分。",
    "gripe": null,
    "cities": [
+    "澳门"
+   ],
+   "provinces": [
     "澳门"
    ],
    "region": "港澳台",
@@ -19953,6 +21139,9 @@
    "cities": [
     "台北"
    ],
+   "provinces": [
+    "台湾"
+   ],
    "region": "港澳台",
    "kinds": [
     "干线"
@@ -20019,6 +21208,9 @@
    "cities": [
     "台北",
     "新北"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "kinds": [
@@ -20092,6 +21284,9 @@
    "cities": [
     "台北",
     "新北"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "trainsShared": 59,
@@ -20176,6 +21371,9 @@
     "台北",
     "新北"
    ],
+   "provinces": [
+    "台湾"
+   ],
    "region": "港澳台",
    "trainsShared": 59,
    "trainsSharedWith": "松山新店线",
@@ -20258,6 +21456,9 @@
     "台北",
     "新北"
    ],
+   "provinces": [
+    "台湾"
+   ],
    "region": "港澳台",
    "kinds": [
     "干线"
@@ -20330,6 +21531,9 @@
    "cities": [
     "新北"
    ],
+   "provinces": [
+    "台湾"
+   ],
    "region": "港澳台",
    "kinds": [
     "外围线"
@@ -20377,150 +21581,6 @@
   },
   {
    "net": "台北都会区",
-   "name": "淡海轻轨",
-   "slug": "ntc-004",
-   "city": "新北",
-   "cars": "5节",
-   "speed": 70,
-   "length": 9.52,
-   "stations": 14,
-   "trains": 15,
-   "trainsText": null,
-   "maker": null,
-   "goa": null,
-   "goaNA": false,
-   "pids": "走字屏",
-   "note": null,
-   "gripe": null,
-   "cities": [
-    "新北"
-   ],
-   "region": "港澳台",
-   "kinds": [
-    "区域线"
-   ],
-   "tagsList": [],
-   "makers": [],
-   "pidsList": [
-    "走字屏"
-   ],
-   "carsCount": 5,
-   "carsType": null,
-   "regional": false,
-   "carsGroup": "5节",
-   "carsCounts": [
-    5
-   ],
-   "carsKeys": [
-    "5节"
-   ],
-   "carsMixed": false,
-   "carsVariant": "节",
-   "kindMain": "区域线",
-   "spacing": 0.73,
-   "flags": [
-    {
-     "c": "miss_maker",
-     "l": "check",
-     "t": "主要车辆制造商缺失"
-    },
-    {
-     "c": "miss_goa",
-     "l": "check",
-     "t": "自动化运行程度缺失"
-    }
-   ],
-   "verified": [
-    {
-     "c": "source",
-     "r": "已核实",
-     "t": "轻轨边界，建议作者确认；5 节待核。",
-     "s": "淡海轻轨 - 维基百科",
-     "u": "https://zh.wikipedia.org/wiki/淡海輕軌",
-     "d": "2026-12-07",
-     "u2": ""
-    }
-   ],
-   "missingN": 2,
-   "conf": "B",
-   "review": 2,
-   "tagsRaw": null,
-   "kindRaw": "区域线"
-  },
-  {
-   "net": "台北都会区",
-   "name": "安坑轻轨",
-   "slug": "ntc-005",
-   "city": "新北",
-   "cars": "5节",
-   "speed": 70,
-   "length": 7.5,
-   "stations": 9,
-   "trains": 15,
-   "trainsText": null,
-   "maker": null,
-   "goa": null,
-   "goaNA": false,
-   "pids": "走字屏",
-   "note": null,
-   "gripe": null,
-   "cities": [
-    "新北"
-   ],
-   "region": "港澳台",
-   "kinds": [
-    "区域线"
-   ],
-   "tagsList": [],
-   "makers": [],
-   "pidsList": [
-    "走字屏"
-   ],
-   "carsCount": 5,
-   "carsType": null,
-   "regional": false,
-   "carsGroup": "5节",
-   "carsCounts": [
-    5
-   ],
-   "carsKeys": [
-    "5节"
-   ],
-   "carsMixed": false,
-   "carsVariant": "节",
-   "kindMain": "区域线",
-   "spacing": 0.94,
-   "flags": [
-    {
-     "c": "miss_maker",
-     "l": "check",
-     "t": "主要车辆制造商缺失"
-    },
-    {
-     "c": "miss_goa",
-     "l": "check",
-     "t": "自动化运行程度缺失"
-    }
-   ],
-   "verified": [
-    {
-     "c": "source",
-     "r": "已核实",
-     "t": "轻轨边界，建议作者确认；5 节待核。",
-     "s": "安坑轻轨 - 维基百科",
-     "u": "https://zh.wikipedia.org/wiki/安坑輕軌",
-     "d": "2026-12-07",
-     "u2": ""
-    }
-   ],
-   "missingN": 2,
-   "conf": "B",
-   "review": 2,
-   "tagsRaw": null,
-   "kindRaw": "区域线"
-  },
-  {
-   "net": "台北都会区",
    "name": "机场线",
    "slug": "tya-001",
    "city": "台北，新北，桃园",
@@ -20540,6 +21600,9 @@
     "台北",
     "新北",
     "桃园"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "kinds": [
@@ -20613,6 +21676,9 @@
    "cities": [
     "台中"
    ],
+   "provinces": [
+    "台湾"
+   ],
    "region": "港澳台",
    "kinds": [
     "干线"
@@ -20677,6 +21743,9 @@
    "gripe": null,
    "cities": [
     "高雄"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "trainsShared": 42,
@@ -20757,6 +21826,9 @@
    "cities": [
     "高雄"
    ],
+   "provinces": [
+    "台湾"
+   ],
    "region": "港澳台",
    "trainsShared": 42,
    "trainsSharedWith": "红线",
@@ -20817,78 +21889,6 @@
    "kindRaw": "干线"
   },
   {
-   "net": "高雄",
-   "name": "环状轻轨",
-   "slug": "khh-003",
-   "city": "高雄",
-   "cars": "5节",
-   "speed": 70,
-   "length": 22.1,
-   "stations": 38,
-   "trains": 28,
-   "trainsText": null,
-   "maker": null,
-   "goa": null,
-   "goaNA": false,
-   "pids": "走字屏",
-   "note": null,
-   "gripe": "我个人认为它显然不以旅游为主要功能。",
-   "cities": [
-    "高雄"
-   ],
-   "region": "港澳台",
-   "kinds": [
-    "加密线"
-   ],
-   "tagsList": [],
-   "makers": [],
-   "pidsList": [
-    "走字屏"
-   ],
-   "carsCount": 5,
-   "carsType": null,
-   "regional": false,
-   "carsGroup": "5节",
-   "carsCounts": [
-    5
-   ],
-   "carsKeys": [
-    "5节"
-   ],
-   "carsMixed": false,
-   "carsVariant": "节",
-   "kindMain": "加密线",
-   "spacing": 0.6,
-   "flags": [
-    {
-     "c": "miss_maker",
-     "l": "check",
-     "t": "主要车辆制造商缺失"
-    },
-    {
-     "c": "miss_goa",
-     "l": "check",
-     "t": "自动化运行程度缺失"
-    }
-   ],
-   "verified": [
-    {
-     "c": "source",
-     "r": "已核实",
-     "t": "轻轨边界，建议作者确认；38 站/22.1 km。",
-     "s": "高雄捷运环状轻轨 - 高雄市捷运局",
-     "u": "https://mtbu.kcg.gov.tw/",
-     "d": "2026-12-07",
-     "u2": ""
-    }
-   ],
-   "missingN": 2,
-   "conf": "B",
-   "review": 2,
-   "tagsRaw": null,
-   "kindRaw": "加密线"
-  },
-  {
    "net": "台北都会区",
    "name": "三莺线",
    "slug": "ntc-002",
@@ -20908,6 +21908,9 @@
    "cities": [
     "新北",
     "桃园"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "kinds": [
@@ -20974,6 +21977,9 @@
    "gripe": null,
    "cities": [
     "台北"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "trainsShared": 3,
@@ -21058,6 +22064,9 @@
    "gripe": null,
    "cities": [
     "新北"
+   ],
+   "provinces": [
+    "台湾"
    ],
    "region": "港澳台",
    "trainsShared": 3,
@@ -21147,6 +22156,9 @@
    ],
    "cities": [
     "绍兴"
+   ],
+   "provinces": [
+    "浙江"
    ],
    "region": "内地",
    "trainsShared": 45,

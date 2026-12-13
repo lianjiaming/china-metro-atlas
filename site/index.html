@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>轨道数据 · 全国城市轨道交通线路图谱</title>
-<meta name="description" content="一份个人整理的中国城市轨道交通线路数据库：全国主要城市的线路、编组、时速与自动化等级，可按城市、线网筛选，并逐条标注数据缺口与待核实项。">
+<title>城市轨脉 · 中国城市轨道交通数据图谱</title>
+<meta name="description" content="城市轨脉：中国城市轨道交通线路数据库，记录全国主要城市的线路、编组、时速与自动化等级；可按城市、线网筛选，并逐条标注数据缺口与待核实项。">
 <meta name="theme-color" content="#F7F5F0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="轨道数据 · 全国城市轨道交通线路图谱">
-<meta property="og:description" content="全国城市轨道交通线路数据库；可筛选、可下载，逐条标注数据缺口。">
+<meta property="og:title" content="城市轨脉 · 中国城市轨道交通数据图谱">
+<meta property="og:description" content="中国城市轨道交通数据图谱；可筛选、可下载，逐条标注数据缺口。">
 <meta property="og:url" content="https://metro.jimmylianqwq.top/">
-<meta property="og:site_name" content="轨道数据">
+<meta property="og:site_name" content="城市轨脉">
 <meta property="og:image" content="https://metro.jimmylianqwq.top/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
   <a class="brand" href="#/overview" aria-label="返回概览">
     <!-- 预留 logo 位：作者设计好 SVG 后替换这个空槽 -->
     <span class="brand-slot" aria-hidden="true"></span>
-    <span class="brand-text"><b>轨道数据</b><small>China Metro Atlas</small></span>
+    <span class="brand-text"><b>城市轨脉</b><small>中国城市轨道交通数据图谱</small></span>
   </a>
   <nav class="tabs" id="tabs" aria-label="主导航">
     <button class="tab active" data-view="overview">概览</button>
@@ -68,7 +68,6 @@
       </div>
       <div class="cta-row">
         <button class="btn primary" data-goto="lines">进入线路库 →</button>
-        <button class="btn ghost" data-goto="about">先看统计口径</button>
       </div>
     </div>
 
@@ -77,8 +76,8 @@
 
     <div class="section-head">
       <div>
-        <p class="eyebrow">Structure</p>
-        <h2>先看结构</h2>
+        <p class="eyebrow">Gallery</p>
+        <h2>总览</h2>
         <p class="section-note">编组、时速、自动化、性质四个维度，基本能描述一条线在中国地铁里的位置。</p>
       </div>
     </div>
@@ -140,7 +139,7 @@
       <div>
         <p class="eyebrow">Database</p>
         <h2>线路库</h2>
-        <p class="section-note">点表头排序，点行看详情。筛选条件会同步到地址栏，可以直接分享给朋友。顶栏“统计范围（含港澳台 / 仅大陆）”改变统计范围；下方“地区”只筛线路库。港澳台数据可能不完整，欢迎<a href="#/contact">纠错或补数据</a>。</p>
+        <p class="section-note">点表头排序，点行看详情。筛选条件会同步到地址栏，可以直接分享给朋友。顶栏“统计范围（含港澳台 / 仅大陆）”改变统计范围；下方“省市”只筛线路库，可只选省、直接选市，或两者同时选。港澳台数据可能不完整，欢迎<a href="#/contact">纠错或补数据</a>。</p>
       </div>
     </div>
 
@@ -150,9 +149,9 @@
           <span class="ms-label" id="fNetLabel">线网</span>
           <button class="ms-btn" type="button" id="fNet" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fNetLabel">全部</button>
         </div>
-        <div class="field ms-field" data-ms="regions">
-          <span class="ms-label" id="fRegionLabel">地区</span>
-          <button class="ms-btn" type="button" id="fRegion" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fRegionLabel">全部</button>
+        <div class="field ms-field geo-field">
+          <span class="ms-label" id="fGeoLabel">省市</span>
+          <button class="ms-btn" type="button" id="fGeo" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="fGeoLabel">全部</button>
         </div>
         <div class="field ms-field" data-ms="kinds">
           <span class="ms-label" id="fKindLabel">性质</span>
@@ -228,6 +227,38 @@
   </section>
 
 
+  <!-- ================= 站点地图 ================= -->
+  <section class="view" id="view-sitemap">
+    <div class="page-solo">
+      <div class="page-head">
+        <p class="eyebrow">Sitemap</p>
+        <h2>站点地图</h2>
+      </div>
+      <div class="prose">
+        <p>这张地图按读者使用顺序列出站内入口；数据、说明和版权页在页脚也有入口。</p>
+        <h3>浏览数据</h3>
+        <ul class="sitemap-list">
+          <li><a href="#/overview">概览</a>：规模、结构、图表与统计口径。</li>
+          <li><a href="#/nets">线网</a>：按线网浏览线路与性质构成。</li>
+          <li><a href="#/lines">线路库</a>：全量表格、筛选、排序与导出。</li>
+          <li><a href="#/data">数据说明</a>：字段、口径、来源、数据质量与待核实清单。</li>
+        </ul>
+        <h3>说明与使用</h3>
+        <ul class="sitemap-list">
+          <li><a href="#/about">关于我们</a>：项目缘起、方法与致谢。</li>
+          <li><a href="#/contact">联系我们</a>：纠错、补数据与联系方式。</li>
+          <li><a href="#/copyright">版权与使用</a>：文字、事实性数据与原创数据的授权边界。</li>
+          <li><a href="https://github.com/lianjiaming/china-metro-atlas/blob/main/CHANGELOG.md" target="_blank" rel="noopener">版本历史</a>：读者版版本说明。</li>
+        </ul>
+        <h3>下载与兜底</h3>
+        <ul class="sitemap-list">
+          <li><a href="download/lines.csv" download>全量线路 CSV</a> · <a href="download/lines.json" download>JSON</a></li>
+          <li><a href="404.html">404 页面</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 关于我们 ================= -->
   <section class="view" id="view-about">
     <div class="page-solo">
@@ -296,17 +327,20 @@
 <footer>
   <div class="foot-in">
     <div class="foot-brand">
-      <b>轨道数据</b>
-      <span><span id="footTotal">—</span> 条线路 / <span id="footNets">—</span> 个线网 / <span id="footCities">—</span> 座城市</span>
+      <b>城市轨脉</b>
+      <div class="foot-quote" id="footQuote" aria-live="polite">
+        <span class="foot-quote-text" id="footQuoteText">—</span>
+        <span class="foot-quote-src" id="footQuoteSrc">本地句库</span>
+      </div>
     </div>
     <div class="foot-links">全量数据：<a id="dlCsv" href="download/lines.csv" download>CSV</a> · <a id="dlJson" href="download/lines.json" download>JSON</a></div>
     <div class="foot-note">
-      <span>个人整理，非官方数据</span>
       <a id="footAbout" href="#/about">关于我们</a>
       <a id="footContact" href="#/contact">联系我们</a>
       <a id="footCopyright" href="#/copyright">版权与使用</a>
+      <a id="footSitemap" href="#/sitemap">站点地图</a>
       <span>数据截至 2026 年 12 月</span>
-      <span>最后更新 2026-12-07</span>
+      <span>最后更新 2026-12-13</span>
     </div>
   </div>
 </footer>
@@ -316,6 +350,7 @@
 
 <script src="data.js"></script>
 <script src="content.js"></script>
+<script src="quotes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

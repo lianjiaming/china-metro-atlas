@@ -22,6 +22,7 @@ OVERLAY_SRC = os.path.join(DATA_DIR, '新增线路.csv')
 RENAME_SRC = os.path.join(DATA_DIR, '线路改名.csv')
 NET_SHARED_SRC = os.path.join(DATA_DIR, '线网补充.csv')
 LINE_SHARED_SRC = os.path.join(DATA_DIR, '线路共用配属.csv')
+CITY_PROVINCE_SRC = os.path.join(DATA_DIR, '城市省份.csv')
 OVERSEAS_CITIES = {'香港', '澳门', '台北', '新北', '桃园', '台中', '高雄'}
 UID_RE = re.compile(r'^\d{7}$')
 SLUG_RE = re.compile(r'^[a-z]{3}-\d{3}$')
@@ -299,6 +300,39 @@ def split(v):
     if not v: return []
     return [x.strip() for x in SPLIT.split(v) if x.strip()]
 
+def read_city_provinces(path):
+    """读取 data/城市省份.csv：城市 -> 省级，并校验源表所有城市都有归属。"""
+    if not os.path.exists(path):
+        raise SystemExit(f'缺少城市省份表：{path}')
+    m = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    need = {'城市', '省级', '地区', '排序'}
+    missing_cols = need - set(m.columns)
+    if missing_cols:
+        raise SystemExit(f'城市省份表缺列：{sorted(missing_cols)}')
+    city_province, order, errors = {}, [], []
+    for _, r in m.iterrows():
+        city, province = r['城市'].strip(), r['省级'].strip()
+        if not city or not province:
+            errors.append(f'城市省份表有空行：{city!r}/{province!r}')
+            continue
+        if city in city_province:
+            errors.append(f'城市省份表重复城市：{city}')
+            continue
+        city_province[city] = province
+        if province not in order:
+            order.append(province)
+    if errors:
+        raise SystemExit('城市省份表校验失败：\n' + '\n'.join(errors))
+    source_cities = set()
+    for raw in df['所在城市'].astype(str):
+        source_cities.update(split(raw))
+    missing = sorted(c for c in source_cities if c not in city_province)
+    if missing:
+        raise SystemExit('城市省份表缺少城市：' + '、'.join(missing))
+    return city_province, order
+
+CITY_PROVINCE, PROVINCE_ORDER = read_city_provinces(CITY_PROVINCE_SRC)
+
 RENAME_FIELDS = ['归属线网', '源表线路名称', '显示名称', '曾用名', '说明', '日期']
 
 def read_rename_map(path):
@@ -505,6 +539,11 @@ for _, r in df.iterrows():
         d['sourceName'] = name
         d['aliases'] = rename['aliases']
     d['cities'] = split(d['city'])
+    d['provinces'] = []
+    for c in d['cities']:
+        p = CITY_PROVINCE.get(c)
+        if p and p not in d['provinces']:
+            d['provinces'].append(p)
     d['region'] = '港澳台' if any(c in OVERSEAS_CITIES for c in d['cities']) else '内地'
     shared = LINE_SHARED.get((net, name))
     if shared:
@@ -665,6 +704,8 @@ meta = {
     'trains': sum(d['trains'] or 0 for d in lines) + sum(SHARED_BY_NET.values())
               + sum(d.get('trainsOwn') or 0 for d in lines),
     'netSharedTrains': SHARED_BY_NET,
+    'provinceOrder': PROVINCE_ORDER,
+    'cityProvince': CITY_PROVINCE,
     'goa4': sum(1 for d in lines if d['goa'] == 'GoA4'),
     'goa3': sum(1 for d in lines if d['goa'] == 'GoA3'),
     'goaNA': sum(1 for d in lines if d['goaNA']),
@@ -748,5 +789,20 @@ pd.DataFrame(rev, columns=REVIEW_COLS).to_csv(
 
 with open(os.path.join(DATA_DIR, '构建统计.json'), 'w', encoding='utf-8') as f:
     json.dump({'meta': meta, 'review': len(rev)}, f, ensure_ascii=False, indent=1)
+# ---------- sitemap.xml ----------
+SITE_URL = 'https://metro.jimmylianqwq.top/'
+SITEMAP_ROUTES = ['', '#/overview', '#/nets', '#/lines', '#/data', '#/about', '#/contact', '#/copyright', '#/sitemap']
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+today = datetime.date.today().isoformat()
+for route in SITEMAP_ROUTES:
+    sitemap.append('  <url>')
+    sitemap.append(f'    <loc>{SITE_URL}{route}</loc>')
+    sitemap.append(f'    <lastmod>{today}</lastmod>')
+    sitemap.append('  </url>')
+sitemap.append('</urlset>')
+with open(os.path.join(OUT_DIR, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('\n'.join(sitemap) + '\n')
+
 print('lines', len(lines), 'review', len(rev))
 print('ids', len(ID_MAP), 'slug')

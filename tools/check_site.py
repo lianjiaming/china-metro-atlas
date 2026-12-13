@@ -39,7 +39,7 @@ def main():
     html = index.read_text(encoding='utf-8') if index.exists() else ''
     app_js = (SITE / 'app.js').read_text(encoding='utf-8') if (SITE / 'app.js').exists() else ''
 
-    check('标题与描述', '<title>轨道数据' in html and 'name="description"' in html)
+    check('标题与描述', '<title>城市轨脉' in html and 'name="description"' in html)
     check('favicon 与 404', (SITE / 'favicon.svg').exists() and (SITE / '404.html').exists())
     check('核心挂载点', all(x in html for x in ('id="heroTitle"', 'id="lineTable"', 'id="chartCars"')))
     check('页面结构', all(x in html for x in ('id="aboutProse"', 'id="methodProse"',
@@ -47,13 +47,12 @@ def main():
     check('数据说明目录', 'id="dataToc"' in html and 'id="dataTocNav"' in html)
     check('单栏页面', 'page-solo' in html and 'data-view="data"' in html)
     check('页脚最后更新', '最后更新' in html)
-    check('页脚计数挂载点', all(x in html for x in ('id="footTotal"', 'id="footNets"', 'id="footCities"')))
+    check('页脚一言挂载点', all(x in html for x in ('id="footQuote"', 'id="footQuoteText"', 'id="footQuoteSrc"')))
     check('线网计数挂载点', 'id="netCountTitle"' in html and 'netCountTitle' in app_js)
     check('首页不含写死总数', '338' not in html and '43 个线网' not in html)
     check('页脚入口', all(x in html for x in ('id="footAbout"', 'id="footContact"', 'id="footCopyright"')))
     check('版权与使用页', 'id="copyrightProse"' in html and 'href="#/copyright"' in html)
     check('全量下载入口', all(x in html for x in ('id="dlCsv"', 'id="dlJson"')))
-    check('页脚非官方声明', '非官方数据' in html)
 
     missing = [u for u in local_links(html) if not (SITE / u).exists()]
     check('本地链接可解析', not missing, ', '.join(missing))
@@ -117,6 +116,13 @@ def main():
     remote_font = 'fonts.googleapis.com' in css + html or 'fonts.gstatic.com' in css + html
     check('无自带字体与外链字体', '@font-face' not in css and not font_files and not font_href and not remote_font,
           ', '.join(font_files + font_href) or ('@font-face' if '@font-face' in css else '远程字体'))
+
+    check('站点地图页存在', 'id="view-sitemap"' in html and 'href="#/sitemap"' in html)
+    sitemap = SITE / 'sitemap.xml'
+    sitemap_text = sitemap.read_text(encoding='utf-8') if sitemap.exists() else ''
+    check('sitemap.xml 存在且可解析', bool(sitemap_text)
+          and '<urlset' in sitemap_text and '#/sitemap' in sitemap_text)
+    check('读者版 CHANGELOG 存在', (ROOT / 'CHANGELOG.md').exists())
 
     print('---')
     print(f'{len(fail)} 项失败' if fail else '全部通过')

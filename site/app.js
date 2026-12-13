@@ -1,4 +1,4 @@
-/* 轨道数据 · 前端逻辑（无依赖） */
+/* 城市轨脉 · 前端逻辑（无依赖） */
 (function () {
   'use strict';
 
@@ -10,6 +10,9 @@
   const fullL = M.lines;
   const onlyMainland = new URLSearchParams(location.search).get('mainland') === '1';
   const L = onlyMainland ? fullL.filter(l => l.region !== '港澳台') : fullL;
+  const CITY_PROVINCE = M.meta.cityProvince || {};
+  const OVERSEAS_PROVINCES = new Set(['香港', '澳门', '台湾']);
+  const PROVINCE_ORDER = (M.meta.provinceOrder || []).filter(p => !onlyMainland || !OVERSEAS_PROVINCES.has(p));
   let meta = M.meta;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -210,11 +213,11 @@
 
   const state = {
     view: 'overview', q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '',
-    carGroups: [], tags: [], pids: [], regions: [], makers: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
+    carGroups: [], tags: [], pids: [], cities: [], makers: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
   };
   // 进入线路库时先清空旧筛选，再套用本次点击带来的条件
   function emptyFilters() {
-    return { q: '', nets: [], regions: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], makers: [], spacingMin: '', spacingMax: '' };
+    return { q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], cities: [], makers: [], spacingMin: '', spacingMax: '' };
   }
   function applyFilters(patch) {
     const p = Object.assign({}, patch);
@@ -258,7 +261,7 @@
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.nets.length) p.set('net', state.nets.join(','));
-    if (state.regions.length) p.set('region', state.regions.join(','));
+    if (state.cities.length) p.set('city', state.cities.join(','));
     if (state.kinds.length) p.set('kind', state.kinds.join(','));
     if (state.goas.length) p.set('goa', state.goas.join(','));
     if (state.cars) p.set('cars', state.cars);
@@ -289,7 +292,10 @@
     const list = key => Array.from(new Set((p.get(key) || '').split(',').map(s => s.trim()).filter(Boolean)));
     state.q = p.get('q') || '';
     state.nets = list('net');
-    state.regions = list('region');
+    state.cities = list('city');
+    if (onlyMainland) {
+      state.cities = state.cities.filter(c => !OVERSEAS_PROVINCES.has(CITY_PROVINCE[c]));
+    }
     state.kinds = list('kind');
     state.goas = list('goa');
     state.cars = p.get('cars') || '';
@@ -426,6 +432,79 @@
     }
   }
 
+  /* ---------- 页脚一言 ---------- */
+  const FOOT_QUOTE_TTL = 6 * 60 * 60 * 1000;
+  const FOOT_QUOTE_KEY = 'cityrailstory.hitokoto.v1';
+
+  function pickLocalQuote() {
+    const list = Array.isArray(window.FOOT_QUOTES) ? window.FOOT_QUOTES : [];
+    if (!list.length) return { text: '城市轨脉 · 中国城市轨道交通数据图谱', source: '' };
+    const q = list[Math.floor(Date.now() / 86400000) % list.length];
+    return { text: q.text, source: q.source || q.from || '' };
+  }
+
+  function quoteSource(from, who) {
+    const f = String(from || '').trim();
+    const w = String(who || '').trim();
+    if (!f) return w;
+    const title = /[《》]/.test(f) ? f : '《' + f + '》';
+    return w ? title + ' · ' + w : title;
+  }
+
+  function quoteBody(text) {
+    const t = String(text || '').trim();
+    if (!t) return '—';
+    if (/^[「『“"]/.test(t)) return t;
+    return '「' + t + '」';
+  }
+
+  function renderFootQuote(q) {
+    const textEl = $('#footQuoteText');
+    const srcEl = $('#footQuoteSrc');
+    if (!textEl || !srcEl) return;
+    textEl.textContent = quoteBody(q.text);
+    const source = q.source || quoteSource(q.from, q.fromWho);
+    const sourceText = source ? '—— ' + source : '本地句库';
+    srcEl.textContent = sourceText;
+    srcEl.removeAttribute('href');
+    if (q.uuid && /^[0-9a-f-]{36}$/i.test(q.uuid)) {
+      const a = document.createElement('a');
+      a.href = 'https://hitokoto.cn/?uuid=' + encodeURIComponent(q.uuid);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = sourceText;
+      srcEl.textContent = '';
+      srcEl.appendChild(a);
+    }
+  }
+
+  function initFootQuote() {
+    if (!$('#footQuoteText')) return;
+    renderFootQuote(pickLocalQuote());
+    if (/[?&]selftest=1/.test(location.search)) return;
+
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(FOOT_QUOTE_KEY) || 'null'); } catch (e) { cached = null; }
+    if (cached && cached.text && Date.now() - cached.ts < FOOT_QUOTE_TTL) {
+      renderFootQuote(cached);
+      return;
+    }
+
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+    const url = 'https://v1.hitokoto.cn/?encode=json&c=a&c=b&c=c&c=d&c=i&c=k&min_length=8&max_length=42';
+    fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('hitokoto ' + r.status); return r.json(); })
+      .then(d => {
+        if (!d || typeof d.hitokoto !== 'string' || !d.hitokoto.trim()) throw new Error('bad hitokoto');
+        const q = { text: d.hitokoto.trim(), source: quoteSource(d.from, d.from_who), from: d.from || '', fromWho: d.from_who || '', uuid: d.uuid || '', ts: Date.now() };
+        renderFootQuote(q);
+        try { localStorage.setItem(FOOT_QUOTE_KEY, JSON.stringify(q)); } catch (e) {}
+      })
+      .catch(() => {})
+      .finally(() => { if (timer) clearTimeout(timer); });
+  }
+
   function renderStats() {
     const items = [
       ['运营线路', fmt(meta.total), '条', meta.netCount + ' 个线网'],
@@ -446,11 +525,6 @@
     }
     if ($('#netCountTitle')) {
       $('#netCountTitle').textContent = meta.netCount + ' 个线网';
-    }
-    if ($('#footTotal')) {
-      $('#footTotal').textContent = meta.total;
-      $('#footNets').textContent = meta.netCount;
-      $('#footCities').textContent = meta.cityCount;
     }
   }
 
@@ -894,7 +968,6 @@
   const MS = {};
   const MS_DEFS = [
     { key: 'nets', el: '#fNet' },
-    { key: 'regions', el: '#fRegion' },
     { key: 'kinds', el: '#fKind' },
     { key: 'goas', el: '#fGoa' },
     { key: 'speeds', el: '#fSpeed' },
@@ -905,14 +978,11 @@
 
   function msOptions(key) {
     if (key === 'nets') {
-      return nets.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh'))
-        .map(n => ({ value: n.name, label: n.name, count: n.count }));
-    }
-    if (key === 'regions') {
-      return [
-        { value: 'mainland', label: '内地', count: L.filter(l => l.region !== '港澳台').length },
-        { value: 'overseas', label: '港澳台', count: L.filter(l => l.region === '港澳台').length }
-      ];
+      const rows = rowsWithout('nets');
+      const counts = {};
+      rows.forEach(l => { counts[l.net] = (counts[l.net] || 0) + 1; });
+      return nets.filter(n => counts[n.name]).sort((a, b) => a.name.localeCompare(b.name, 'zh'))
+        .map(n => ({ value: n.name, label: n.name, count: counts[n.name] || 0 }));
     }
     if (key === 'kinds') {
       return KIND_ORDER.map(k => ({
@@ -976,7 +1046,7 @@
     const btn = $(def.el);
     if (!btn) return;
     const field = btn.closest('.ms-field');
-    const options = msOptions(def.key);
+    let options = msOptions(def.key);
     let selected = (state[def.key] || []).slice();
 
     const pop = el(`<div class="ms-pop" hidden>
@@ -1014,8 +1084,14 @@
       syncButton();
       syncChecks();
     }
+    function refresh() {
+      options = msOptions(def.key);
+      renderList();
+      syncChecks();
+    }
     function open() {
       closeMs(def.key, false);
+      options = msOptions(def.key);
       search.value = '';
       renderList();
       pop.hidden = false;
@@ -1040,28 +1116,197 @@
       selected = input.checked ? selected.concat(v) : selected.filter(x => x !== v);
       setSelected(selected);
       renderLines();
+      if (def.key === 'nets') refreshGeo();
     });
     $('[data-ms-all]', pop).addEventListener('click', () => {
       setSelected(options.map(o => o.value));
       renderLines();
+      if (def.key === 'nets') refreshGeo();
     });
     $('[data-ms-none]', pop).addEventListener('click', () => {
       setSelected([]);
       renderLines();
+      if (def.key === 'nets') refreshGeo();
     });
-    MS[def.key] = { btn, pop, setSelected };
+    MS[def.key] = { btn, pop, setSelected, refresh };
     syncButton();
+  }
+
+  const CITIES_BY_PROVINCE = {};
+  Object.keys(CITY_PROVINCE).forEach(city => {
+    const p = CITY_PROVINCE[city];
+    (CITIES_BY_PROVINCE[p] || (CITIES_BY_PROVINCE[p] = [])).push(city);
+  });
+  Object.keys(CITIES_BY_PROVINCE).forEach(p => CITIES_BY_PROVINCE[p].sort((a, b) => a.localeCompare(b, 'zh')));
+  let geoRefresh = () => {};
+  let geoClose = () => {};
+
+  function geoCounts() {
+    const base = rowsWithout('cities');
+    const cityCount = {}, provCount = {};
+    base.forEach(l => {
+      (l.cities || []).forEach(c => { cityCount[c] = (cityCount[c] || 0) + 1; });
+      (l.provinces || []).forEach(p => { provCount[p] = (provCount[p] || 0) + 1; });
+    });
+    return { base, cityCount, provCount };
+  }
+
+  function geoSummary(cities) {
+    if (!cities.length) return '全部';
+    for (let i = 0; i < PROVINCE_ORDER.length; i++) {
+      const p = PROVINCE_ORDER[i], all = CITIES_BY_PROVINCE[p] || [];
+      if (all.length && all.every(c => cities.includes(c)) && cities.every(c => CITY_PROVINCE[c] === p)) {
+        return all.length === 1 ? p : p + '（全省）';
+      }
+    }
+    return cities.length <= 2 ? cities.join('、') : '已选 ' + cities.length + ' 市';
+  }
+
+  function mountGeoFilter() {
+    const btn = $('#fGeo');
+    const field = btn && btn.closest('.geo-field');
+    if (!btn || !field) return;
+    const pop = el(`<div class="ms-pop geo-pop" hidden>
+      <div class="geo-scope-note" hidden>仅大陆模式下不显示香港、澳门、台湾</div>
+      <div class="ms-search"><input type="search" placeholder="搜索城市 / 省份" autocomplete="off" aria-label="搜索城市或省份"></div>
+      <div class="geo-selected"></div>
+      <div class="ms-list geo-list" role="listbox" aria-multiselectable="true"></div>
+      <div class="geo-foot"><button type="button" data-geo-clear>清空</button><span class="geo-foot-hint">省头可全选该省</span><button type="button" class="geo-done" data-geo-done>完成</button></div>
+    </div>`);
+    field.appendChild(pop);
+    const search = $('.ms-search input', pop);
+    const list = $('.geo-list', pop);
+    const selectedBox = $('.geo-selected', pop);
+    const scopeNote = $('.geo-scope-note', pop);
+    if (onlyMainland) scopeNote.hidden = false;
+
+    function syncButton() {
+      if (!state.cities.length) {
+        btn.textContent = '全部';
+        btn.title = '全部省市，点此选择';
+      } else {
+        btn.textContent = geoSummary(state.cities);
+        btn.title = state.cities.join('、') + '（点此修改）';
+      }
+    }
+
+    function renderSelected() {
+      if (!state.cities.length) {
+        selectedBox.hidden = true;
+        selectedBox.innerHTML = '';
+        return;
+      }
+      selectedBox.hidden = false;
+      selectedBox.innerHTML = state.cities.map(c =>
+        `<button type="button" class="geo-chip" data-remove-city="${esc(c)}">${esc(c)}<span>×</span></button>`
+      ).join('');
+    }
+
+    function renderList() {
+      const q = search.value.trim().toLowerCase();
+      const counts = geoCounts();
+      const blocks = [];
+      PROVINCE_ORDER.forEach(p => {
+        const all = CITIES_BY_PROVINCE[p] || [];
+        const provHit = !q || p.toLowerCase().includes(q);
+        const cities = all.filter(c => !q || provHit || c.toLowerCase().includes(q));
+        if (!cities.length) return;
+        const sel = all.filter(c => state.cities.includes(c));
+        const isAll = all.length > 0 && sel.length === all.length;
+        const provZero = !counts.provCount[p] && !sel.length;
+        blocks.push(`<div class="geo-prov${provZero ? ' is-zero' : ''}"><label class="geo-prov-check"><input type="checkbox" data-prov="${esc(p)}"${isAll ? ' checked' : ''}${provZero ? ' disabled' : ''}><span>${esc(p)}</span></label><em>${counts.provCount[p] || 0}</em></div>`);
+        const singleSame = all.length === 1 && all[0] === p;
+        if (singleSame) return;
+        cities.forEach(c => {
+          const on = state.cities.includes(c);
+          const zero = !counts.cityCount[c] && !on;
+          blocks.push(`<label class="geo-city${on ? ' on' : ''}${zero ? ' is-zero' : ''}"><input type="checkbox" data-city="${esc(c)}"${on ? ' checked' : ''}${zero ? ' disabled' : ''}><span>${esc(c)}</span><em>${counts.cityCount[c] || 0}</em></label>`);
+        });
+      });
+      list.innerHTML = blocks.length ? blocks.join('') : '<div class="ms-empty">没有匹配项</div>';
+      $$('input[data-prov]', list).forEach(input => {
+        const p = input.dataset.prov, all = CITIES_BY_PROVINCE[p] || [];
+        const sel = all.filter(c => state.cities.includes(c));
+        input.indeterminate = sel.length > 0 && sel.length < all.length;
+      });
+    }
+
+    function refresh() {
+      syncButton();
+      renderSelected();
+      renderList();
+    }
+
+    function setCities(next) {
+      const allowed = new Set();
+      PROVINCE_ORDER.forEach(p => (CITIES_BY_PROVINCE[p] || []).forEach(c => allowed.add(c)));
+      state.cities = Array.from(new Set(next.filter(c => allowed.has(c))));
+      syncButton();
+      renderSelected();
+      renderLines();
+      MS.nets.refresh();
+      refresh();
+    }
+
+    function open() {
+      closeMs('geo', false);
+      refresh();
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      search.focus();
+    }
+    function close(restore) {
+      pop.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (restore && pop.contains(document.activeElement)) btn.focus();
+    }
+    geoClose = close;
+
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (pop.hidden) open(); else close(false);
+    });
+    pop.addEventListener('click', e => e.stopPropagation());
+    search.addEventListener('input', renderList);
+    list.addEventListener('change', e => {
+      const input = e.target.closest('input');
+      if (!input) return;
+      if (input.dataset.prov) {
+        const p = input.dataset.prov, all = CITIES_BY_PROVINCE[p] || [];
+        const next = input.checked
+          ? state.cities.concat(all.filter(c => !state.cities.includes(c)))
+          : state.cities.filter(c => !all.includes(c));
+        setCities(next);
+      } else if (input.dataset.city) {
+        const c = input.dataset.city;
+        setCities(input.checked ? state.cities.concat(c) : state.cities.filter(x => x !== c));
+      }
+    });
+    selectedBox.addEventListener('click', e => {
+      const btnRemove = e.target.closest('[data-remove-city]');
+      if (!btnRemove) return;
+      setCities(state.cities.filter(c => c !== btnRemove.dataset.removeCity));
+    });
+    $('[data-geo-clear]', pop).addEventListener('click', () => setCities([]));
+    $('[data-geo-done]', pop).addEventListener('click', () => close(true));
+    geoRefresh = refresh;
+    refresh();
   }
 
   function initFilters() {
     if (filterReady.done) return;
     filterReady.done = true;
     MS_DEFS.forEach(mountMultiSelect);
+    mountGeoFilter();
     document.addEventListener('click', e => {
       if (!e.target.closest('.ms-field')) closeMs(null, true);
+      if (!e.target.closest('.geo-field')) geoClose(false);
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeMs(null, true);
+      if (e.key === 'Escape') {
+        closeMs(null, true);
+        geoClose(true);
+      }
     });
   }
 
@@ -1079,6 +1324,7 @@
     setText('fSpacingMin', state.spacingMin);
     setText('fSpacingMax', state.spacingMax);
     setText('globalSearch', state.q);
+    geoRefresh();
   }
 
   function updateSpacingHint() {
@@ -1099,10 +1345,7 @@
     const spacing = spacingBounds();
     let rows = L.filter(l => {
       if (state.nets.length && !state.nets.includes(l.net)) return false;
-      if (state.regions.length) {
-        const hit = state.regions.some(r => r === 'overseas' ? l.region === '港澳台' : l.region !== '港澳台');
-        if (!hit) return false;
-      }
+      if (state.cities.length && !state.cities.some(c => (l.cities || []).includes(c))) return false;
       if (state.kinds.length && !state.kinds.some(k => (l.kinds || []).includes(k))) return false;
       if (state.goas.length) {
         const hit = state.goas.some(g => g === 'NA' ? l.goaNA : l.goa === g);
@@ -1153,6 +1396,14 @@
       if (typeof a === 'number' && typeof b === 'number') return (a - b) * dir;
       return String(a).localeCompare(String(b), 'zh') * dir;
     });
+    return rows;
+  }
+
+  function rowsWithout(key) {
+    const saved = state[key];
+    state[key] = [];
+    const rows = currentRows();
+    state[key] = saved;
     return rows;
   }
 
@@ -1253,7 +1504,28 @@
         <td class="feature-cell">${tagBadges(l.tagsList)}</td>
         <td>${statusBadge(l)}</td>
       </tr>`;
-    }).join('') : `<tr><td colspan="13"><div class="empty">没有符合条件的线路。试试放宽筛选，或点“重置”。</div></td></tr>`;
+    }).join('') : `<tr><td colspan="13"><div class="empty"><b>没有符合条件的线路</b><p>${state.nets.length && state.cities.length ? '当前线网与省市没有交集。' : '试试放宽筛选，或点“重置”。'}</p><div class="empty-actions"><button type="button" data-empty-clear="net"${state.nets.length ? '' : ' hidden'}>清除线网</button><button type="button" data-empty-clear="geo"${state.cities.length ? '' : ' hidden'}>清除省市</button><button type="button" data-empty-clear="all">重置筛选</button></div></div></td></tr>`;
+
+    if (!rows.length) {
+      $$('[data-empty-clear]').forEach(btn => btn.addEventListener('click', () => {
+        const what = btn.dataset.emptyClear;
+        if (what === 'net' || what === 'all') {
+          state.nets = [];
+          if (MS.nets) MS.nets.setSelected([]);
+        }
+        if (what === 'geo' || what === 'all') {
+          state.cities = [];
+          geoRefresh();
+        }
+        if (what === 'all') {
+          Object.assign(state, emptyFilters());
+          if (MS.nets) MS.nets.setSelected([]);
+          Object.keys(MS).forEach(k => MS[k].setSelected(state[k]));
+          geoRefresh();
+        }
+        renderLines();
+      }));
+    }
 
     syncSelection(rows);
     $$('#lineTable th.sortable').forEach(th => {
@@ -1627,6 +1899,7 @@
   /* ---------- 启动 ---------- */
   renderContent();
   renderStats();
+  initFootQuote();
   renderChartNets();
   renderChartCars();
   renderChartGoa();
@@ -1688,7 +1961,8 @@
       t.ok('流程图使用 assets 路径', !!methodImg && methodImg.getAttribute('src').indexOf('assets/') === 0);
       const crLink = $('#aboutProse a[href="#/copyright"]');
       t.ok('关于我们里的版权链接是站内链接', !!crLink && !crLink.getAttribute('target'));
-      t.eq('页脚线路数与 meta 一致', Number($('#footTotal').textContent), meta.total);
+      t.ok('页脚一言有内容', ($('#footQuoteText') || {}).textContent.trim().length > 0);
+      t.ok('页脚一言有出处', ($('#footQuoteSrc') || {}).textContent.trim().length > 0);
       t.eq('线网标题与 meta 一致', $('#netCountTitle').textContent, meta.netCount + ' 个线网');
       const hrefOf = id => { const a = document.getElementById(id); return a ? a.getAttribute('href') : null; };
       t.eq('页脚关于我们链接', hrefOf('footAbout'), '#/about');
@@ -1779,6 +2053,15 @@
         && multiRows.every(l => ['上海', '北京'].includes(l.net))
         && ['上海', '北京'].every(n => multiRows.some(l => l.net === n)));
       t.eq('多选写 URL 用逗号', new URLSearchParams(qs().slice(1)).get('net'), '上海,北京');
+      t.ok('每条线都有省级归属', L.every(l => (l.provinces || []).length > 0));
+      Object.assign(state, emptyFilters(), { sort: 'net', dir: 1, cities: ['南京', '合肥'] });
+      const geoRows = currentRows();
+      t.ok('省市多选跨省', geoRows.length > 0
+        && geoRows.every(l => (l.cities || []).includes('南京') || (l.cities || []).includes('合肥')));
+      t.eq('省市写 URL', new URLSearchParams(qs().slice(1)).get('city'), '南京,合肥');
+      Object.assign(state, emptyFilters(), { sort: 'net', dir: 1, nets: ['上海'], cities: ['南京'] });
+      t.eq('线网与省市无交集', currentRows().length, 0);
+      Object.assign(state, emptyFilters(), { sort: 'net', dir: 1, nets: ['上海', '北京'] });
       state.goas = ['GoA4'];
       const comboRows = currentRows();
       t.ok('不同维度取且', comboRows.length > 0
