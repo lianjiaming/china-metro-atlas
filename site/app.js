@@ -1923,15 +1923,19 @@
     document.body.appendChild(box);
   }
 
-  const scopeToggle = $('#onlyMainland');
-  if (scopeToggle) {
-    scopeToggle.checked = onlyMainland;
-    scopeToggle.addEventListener('change', () => {
-      const p = new URLSearchParams(location.search);
-      if (scopeToggle.checked) p.set('mainland', '1');
-      else p.delete('mainland');
-      const q = p.toString();
-      location.href = location.pathname + (q ? '?' + q : '') + '#/overview';
+  const scopeRadios = $$('input[name="scope"]');
+  if (scopeRadios.length) {
+    const currentScope = onlyMainland ? 'mainland' : 'all';
+    scopeRadios.forEach(radio => {
+      radio.checked = radio.value === currentScope;
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        const p = new URLSearchParams(location.search);
+        if (radio.value === 'mainland') p.set('mainland', '1');
+        else p.delete('mainland');
+        const q = p.toString();
+        location.href = location.pathname + (q ? '?' + q : '') + '#/overview';
+      });
     });
   }
   const statCaveat = $('#statCaveat');

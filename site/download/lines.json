@@ -1,31 +1,32 @@
 {
  "meta": {
-  "generated": "2026-12-08",
+  "generated": "2026-12-12",
   "source": "飞书多维表格《全国地铁数据整理》",
-  "total": 367,
+  "total": 368,
   "netCount": 48,
   "cityCount": 61,
   "length": 13023.1,
-  "stations": 8043,
+  "stations": 8045,
   "trains": 14687,
   "netSharedTrains": {
    "金华": 50,
    "台北都会区": 62,
    "高雄": 42,
    "港铁": 93,
-   "澳门": 55
+   "澳门": 55,
+   "杭州都市圈": 45
   },
   "goa4": 69,
   "goa3": 16,
   "goaNA": 1,
   "review1": 0,
   "review2": 12,
-  "confA": 347,
+  "confA": 348,
   "confB": 20,
   "confC": 0,
-  "verified": 54,
-  "verifiedFlags": 17,
-  "fixups": 29,
+  "verified": 55,
+  "verifiedFlags": 18,
+  "fixups": 32,
   "missing": {
    "miss_goa": 12,
    "miss_maker": 5
@@ -8282,21 +8283,26 @@
    "city": "杭州, 绍兴",
    "cars": "6B",
    "speed": 100,
-   "length": 54.4,
-   "stations": 32,
-   "trains": 45,
+   "length": 47.1,
+   "stations": 28,
+   "trains": null,
    "trainsText": null,
    "maker": "浦镇, 京车",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "1号线主线47.1 km/28站；支线已单列为绍兴1号线支线（4号线），近期拆分。",
    "gripe": "应该是全线网唯一一个非浦镇？",
    "cities": [
     "杭州",
     "绍兴"
    ],
    "region": "内地",
+   "trainsShared": 45,
+   "trainsSharedWith": "绍兴1号线支线",
+   "trainsSharedGroup": "绍兴-1号线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
    "kinds": [
     "市郊（域）线",
     "干线"
@@ -8324,15 +8330,37 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
-   "spacing": 1.75,
+   "spacing": 1.74,
    "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    },
     {
      "c": "uncertain",
      "l": "info",
      "t": "吐槽中提及不确定：应该…"
+    },
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "运营里程 54.4 → 47.1；车站数 32 → 28。支线单列为绍兴1号线支线（4号线）；1号线按主线口径。"
     }
    ],
-   "verified": [],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "运营里程 54.4 → 47.1；车站数 32 → 28。支线单列为绍兴1号线支线（4号线）；1号线按主线口径。",
+     "s": "浙江省交通运输厅：绍兴地铁4号线一期",
+     "u": "https://jtyst.zj.gov.cn/col/col1229304975/art/2026/art_17c24af01bbb4ad98918dc65b75a6e54.html",
+     "d": "2026-12-12",
+     "u2": "https://ditu.amap.com/ssr/subway/shaoxing-3306"
+    }
+   ],
    "missingN": 0,
    "conf": "B",
    "review": 3,
@@ -21093,6 +21121,78 @@
    "conf": "B",
    "review": 2,
    "tagsRaw": "支线",
+   "kindRaw": "区域线"
+  },
+  {
+   "net": "杭州都市圈",
+   "name": "绍兴1号线支线（4号线）",
+   "slug": "sxg-004",
+   "city": "绍兴",
+   "cars": "6B",
+   "speed": 100,
+   "length": 7.3,
+   "stations": 6,
+   "trains": null,
+   "trainsText": null,
+   "maker": "浦镇, 京车",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "现以1号线支线名义运营；近期拆分并延伸为4号线一期（约20.4 km/15站，4B/80km/h）；与1号线共用45列",
+   "gripe": null,
+   "sourceName": "绍兴1号线支线",
+   "aliases": [
+    "绍兴1号线支线",
+    "绍兴4号线"
+   ],
+   "cities": [
+    "绍兴"
+   ],
+   "region": "内地",
+   "trainsShared": 45,
+   "trainsSharedWith": "绍兴1号线",
+   "trainsSharedGroup": "绍兴-1号线",
+   "trainsOwn": 0,
+   "trainsOwnType": "",
+   "kinds": [
+    "区域线"
+   ],
+   "tagsList": [
+    "计划拆分"
+   ],
+   "makers": [
+    "浦镇",
+    "京车"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 6,
+   "carsType": "B",
+   "regional": false,
+   "carsGroup": "6B",
+   "carsCounts": [
+    6
+   ],
+   "carsKeys": [
+    "6B"
+   ],
+   "carsMixed": false,
+   "carsVariant": "B",
+   "kindMain": "区域线",
+   "spacing": 1.46,
+   "flags": [
+    {
+     "c": "trains_shared",
+     "l": "info",
+     "t": "配车与主线共用，未单独统计（不适用）"
+    }
+   ],
+   "verified": [],
+   "missingN": 0,
+   "conf": "A",
+   "review": 3,
+   "tagsRaw": "计划拆分",
    "kindRaw": "区域线"
   }
  ]

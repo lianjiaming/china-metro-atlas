@@ -35,9 +35,16 @@
     <button class="tab" data-view="data">数据说明</button>
   </nav>
   <div class="top-tools">
-    <label class="scope-toggle" title="只显示大陆线路">
-      <input id="onlyMainland" type="checkbox"> 仅大陆
-    </label>
+    <div class="scope-switch" role="radiogroup" aria-label="统计范围" title="统计范围：含港澳台 / 仅大陆">
+      <label class="scope-opt">
+        <input type="radio" name="scope" value="all" checked>
+        <span>含港澳台</span>
+      </label>
+      <label class="scope-opt">
+        <input type="radio" name="scope" value="mainland">
+        <span>仅大陆</span>
+      </label>
+    </div>
     <label class="search">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="globalSearch" type="search" placeholder="搜索线路、城市、特点，或提问" title="搜索线路、城市、线路特点，或输入一句提问" autocomplete="off" aria-label="搜索线路、城市、线路特点，或输入一句提问">
@@ -133,7 +140,7 @@
       <div>
         <p class="eyebrow">Database</p>
         <h2>线路库</h2>
-        <p class="section-note">点表头排序，点行看详情。筛选条件会同步到地址栏，可以直接分享给朋友。顶栏“仅大陆”改变统计范围；下方“地区”只筛线路库。港澳台数据可能不完整，欢迎<a href="#/contact">纠错或补数据</a>。</p>
+        <p class="section-note">点表头排序，点行看详情。筛选条件会同步到地址栏，可以直接分享给朋友。顶栏“统计范围（含港澳台 / 仅大陆）”改变统计范围；下方“地区”只筛线路库。港澳台数据可能不完整，欢迎<a href="#/contact">纠错或补数据</a>。</p>
       </div>
     </div>
 
@@ -298,7 +305,6 @@
       <a id="footAbout" href="#/about">关于我们</a>
       <a id="footContact" href="#/contact">联系我们</a>
       <a id="footCopyright" href="#/copyright">版权与使用</a>
-      <span>文字 CC BY-NC-SA 4.0</span>
       <span>数据截至 2026 年 12 月</span>
       <span>最后更新 2026-12-07</span>
     </div>
