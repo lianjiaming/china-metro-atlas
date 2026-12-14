@@ -6235,7 +6235,7 @@
   },
   {
    "net": "北京",
-   "name": "S1",
+   "name": "S1线",
    "slug": "bjs-051",
    "city": "北京",
    "cars": "6节",
@@ -6250,6 +6250,10 @@
    "pids": "LCD",
    "note": null,
    "gripe": null,
+   "sourceName": "S1",
+   "aliases": [
+    "S1"
+   ],
    "cities": [
     "北京"
    ],
@@ -12384,7 +12388,7 @@
   },
   {
    "net": "温州",
-   "name": "S1号线",
+   "name": "S1线",
    "slug": "wnz-051",
    "city": "温州",
    "cars": "市域4D",
@@ -12399,6 +12403,10 @@
    "pids": "LCD",
    "note": null,
    "gripe": null,
+   "sourceName": "S1号线",
+   "aliases": [
+    "S1号线"
+   ],
    "cities": [
     "温州"
    ],

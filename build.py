@@ -376,26 +376,33 @@ def read_rename_map(path):
     return recs
 
 def check_rename_keys(frame, id_map, rename_map):
-    """所有改名行必须命中源表；源名/显示名/别名不能跨线冲突。"""
+    """所有改名行必须命中源表；同一线网内显示名/曾用名/源表名不得重复。
+
+    判重作用域是 (归属线网, 名称.strip().lower())：同一线网内「显示名 / 曾用名 / 源表名」
+    三者互不重复；跨线网允许同名——多个「1 号线」、多个「S1 线」都正常。
+    参与判重的是该线网的全部源表线路：无改名行（或改名未生效）→ [源表名]；
+    改名生效 → [显示名] + aliases（aliases 已含源表名）。
+    """
     source_keys = {(txt(r['所属线网']), txt(r['线路名称'])) for _, r in frame.iterrows()}
     errors = []
     unmatched = sorted(set(rename_map) - source_keys)
     if unmatched:
         errors.append('改名表未命中源表：' + '；'.join(f'{a} / {b}' for a, b in unmatched))
 
-    # 源表名允许跨线网重名（如上海/青岛都有 1 号线）；只要求“显示名/别名”不跨线冲突。
     seen = {}
     for key in sorted(source_keys):
         rn = rename_map.get(key)
-        if not (rn and rn['active']):
-            continue
-        for name in [rn['display']] + rn['aliases']:
+        if rn and rn['active']:
+            names = [rn['display']] + rn['aliases']
+        else:
+            names = [key[1]]
+        for name in names:
             norm = name.strip().lower()
-            other = seen.get(norm)
+            other = seen.get((key[0], norm))
             if other is not None and other != key:
-                errors.append(f'线路显示名/别名冲突：{name}（{other[0]} / {other[1]} 与 {key[0]} / {key[1]}）')
+                errors.append(f'同一线网内显示名/别名重复：{name}（{key[0]} / {other[1]} 与 {key[0]} / {key[1]}）')
             else:
-                seen[norm] = key
+                seen[(key[0], norm)] = key
     if errors:
         raise SystemExit('线路改名表与源表不一致：\n' + '\n'.join(errors))
 

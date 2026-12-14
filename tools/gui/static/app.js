@@ -1125,7 +1125,7 @@
       '<dl class="ro-grid">' + roItems + '</dl>' +
       '<p class="hint multi-hint">' + esc(MULTI_HINT) + '</p>' +
       '<section class="fgroup rename-group"><h4>显示名称 / 曾用名</h4>' +
-      '<p class="hint">只改显示名和搜索别名；uid、slug、详情 URL 不变。源表线路名仍是映射键。</p>' +
+      '<p class="hint">只改显示名和搜索别名；uid、slug、详情 URL 不变。源表线路名仍是映射键。显示名/曾用名只需在本线网内不重复；跨线网可同名（如多个 S1 线）。</p>' +
       '<div class="form-grid two">' +
       '<label class="field"><span class="k">显示名称</span><input class="inp" id="renameDisplay" type="text" value="' + esc(displayName) + '" autocomplete="off"></label>' +
       '<label class="field"><span class="k">曾用名</span><input class="inp" id="renameAliases" type="text" value="' + esc(aliasText) + '" placeholder="多个用；分隔" autocomplete="off"></label>' +

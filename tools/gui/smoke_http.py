@@ -141,10 +141,11 @@ def main(argv=None):
 
         state = _json_body(_request(base, "/api/state"))
         meta = state.get("meta") or {}
-        add("state 200 / 338 条", meta.get("total") == 338, f"total={meta.get('total')}")
+        # 快照 2026-12-14：365（源表 338 + 本地新增 27）/ 线网 48
+        add("state 200 / 365 条", meta.get("total") == 365, f"total={meta.get('total')}")
         add("state health green", (meta.get("health") or {}).get("level") == "green",
             str((meta.get("health") or {}).get("level")))
-        add("state networks 43", len(state.get("networks") or []) == 43,
+        add("state networks 48", len(state.get("networks") or []) == 48,
             str(len(state.get("networks") or [])))
 
         site = _request(base, "/site/index.html")
@@ -238,7 +239,7 @@ def main(argv=None):
         net_payload = {
             "action": "add-network",
             "payload": {
-                "net": "港铁", "city": "香港", "cityCode": "8100", "citySlug": "hkg",
+                "net": "测试线网", "city": "测试城", "cityCode": "8910", "citySlug": "tst",
                 "note": "smoke network", "sourceTitle": "本地测试",
                 "sourceUrl": "https://example.invalid/smoke-network",
             },
@@ -251,9 +252,9 @@ def main(argv=None):
         }, token))
         add("network apply", na.get("ok") is True, str(na.get("error") or ""))
         state5 = _json_body(_request(base, "/api/state"))
-        net5 = next((x for x in (state5.get("networks") or []) if x.get("name") == "港铁"), {})
+        net5 = next((x for x in (state5.get("networks") or []) if x.get("name") == "测试线网"), {})
         add("network state", net5.get("lineCount") == 0
-            and (net5.get("segments") or [{}])[0].get("citySlug") == "hkg",
+            and (net5.get("segments") or [{}])[0].get("citySlug") == "tst",
             json.dumps(net5, ensure_ascii=False))
     except Exception as e:
         detail = str(e)

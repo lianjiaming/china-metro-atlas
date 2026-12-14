@@ -52,6 +52,9 @@ INTEGER_FIELDS = {"最高运营时速", "车站数", "配属列车数"}
 NUMERIC_FIELDS = INTEGER_FIELDS | {"运营里程"}
 # 允许在一格里写多个值的字段；保存时统一用全角逗号连接。
 MULTI_FIELDS = {"所在城市", "线路性质", "线路特点", "主要车辆制造商"}
+# 车辆制造商名里本身就可能带 /（如「马特拉/庞巴迪（VAL256）」），它属于数据，
+# 不是分列号；这些字段不按 / 切分，也不触发「/ 会被转成逗号」的健康提示。
+SLASH_AS_DATA_FIELDS = {"主要车辆制造商"}
 SLASH_NOTE = "检测到 /：已转换为全角逗号；CSV 中不保存 /"
 
 FIXUP_FIELDS = ["所属线网", "线路名称", "字段", "值", "说明"]
@@ -68,6 +71,9 @@ OPLOG_FIELDS = ["操作ID", "时间", "动作", "对象", "摘要", "说明", "�
 GENERATED_PATHS = [
     "site/data.js", "data/线路数据_清洗版.csv", "data/待核实清单.csv",
     "data/构建统计.json", "site/download/lines.csv", "site/download/lines.json",
+    # R043 起 build.py 也生成 sitemap；漏掉它会让 GUI 每次构建后留下未提交的
+    # site/sitemap.xml（测试断言 git status 干净时暴露），sitemap 的 lastmod 也会停在旧日期。
+    "site/sitemap.xml",
 ]
 STRUCTURAL_PATHS = {OVERLAY_REL, FIXUPS_REL, VERIFY_REL, OPLOG_REL, RENAME_REL,
                     MAPPING_REL, AUDIT_REL, LEDGER_REL, BASELINE_REL}
@@ -83,6 +89,7 @@ NUMBER_UNIT_RE = re.compile(
     r"^([0-9]+(?:\.[0-9]+)?)\s*(km/h|公里/小时|km|公里|千米|站|座|列)?$", re.I)
 CITY_SPLIT_RE = re.compile(r"[,，、;；/]+")
 MULTI_SPLIT_RE = re.compile(r"[,，、;；/]+")
+MULTI_SPLIT_RE_NO_SLASH = re.compile(r"[,，、;；]+")
 
 
 class GuiError(Exception):
@@ -366,9 +373,10 @@ class Workspace:
                 return str(int(round(num))), note
             return (("%g" % num)), note
         if field in MULTI_FIELDS:
-            parts = [x.strip() for x in MULTI_SPLIT_RE.split(raw) if x.strip()]
+            splitter = MULTI_SPLIT_RE_NO_SLASH if field in SLASH_AS_DATA_FIELDS else MULTI_SPLIT_RE
+            parts = [x.strip() for x in splitter.split(raw) if x.strip()]
             clean = "，".join(parts)
-            note = SLASH_NOTE if "/" in raw else None
+            note = SLASH_NOTE if ("/" in raw and field not in SLASH_AS_DATA_FIELDS) else None
             return clean, note
         return raw, None
 
@@ -732,7 +740,8 @@ class Workspace:
             messages.append(f"git 状态读取失败：{e}")
         slash_lines = []
         for row, _origin in data["merged"]:
-            hits = sorted(f for f in MULTI_FIELDS if "/" in _trim(row.get(f)))
+            hits = sorted(f for f in MULTI_FIELDS
+                          if f not in SLASH_AS_DATA_FIELDS and "/" in _trim(row.get(f)))
             if hits:
                 slash_lines.append(f"{_trim(row.get('所属线网'))} / {_trim(row.get('线路名称'))}（{'、'.join(hits)}）")
         if slash_lines:
@@ -1018,41 +1027,37 @@ class Workspace:
         }
 
     # ---------- 改名 ----------
-    def _rename_names(self, data, target=None, target_display=None, target_aliases=None):
-        """返回 [(key, [searchable names])]，用于改名冲突校验。"""
-        renames = self._rename_index(data)
-        out = []
-        for row, _origin in data["merged"]:
-            key = _line_key(row)
-            rn = renames.get(key) or {}
-            if key == target:
-                display = target_display if target_display is not None else (_trim(rn.get("显示名称")) or key[1])
-                extras = list(target_aliases or [])
-            else:
-                if not rn:
-                    continue
-                display = _trim(rn.get("显示名称")) or key[1]
-                extras = self._rename_aliases(rn)
-            names = []
-            for n in [display] + extras:
-                n = _trim(n)
-                if n and n not in names:
-                    names.append(n)
-            if names:
-                out.append((key, names))
-        return out
-
     def _rename_conflicts(self, data, target, display, aliases):
+        """同一线网内「显示名 / 曾用名 / 源表名」不得重复；跨线网允许同名。
+
+        判重作用域是 (线网, 名称.strip().lower())，与 build.py 的 check_rename_keys 一致：
+        只拿目标线路所在线网的全部源表线路来比。未改名的线路取源表名；已改名的线路取
+        当前显示名 + 曾用名 + 源表名（build 的 aliases 也含源表名，两边范围保持对齐）。
+        目标线路取「新显示名 + 新曾用名 + 源表名」。
+        """
+        net = target[0]
+        renames = self._rename_index(data)
+        keys = sorted({_line_key(row) for row, _origin in data["merged"] if _line_key(row)[0] == net})
         seen = {}
         errors = []
-        for key, names in self._rename_names(data, target, display, aliases):
-            for name in names:
-                norm = name.strip().lower()
-                other = seen.get(norm)
-                if other is not None and other != key:
-                    errors.append(f"{name}（{other[0]} / {other[1]} 与 {key[0]} / {key[1]}）")
+        for key in keys:
+            if key == target:
+                names = [display] + list(aliases) + [key[1]]
+            else:
+                rn = renames.get(key) or {}
+                if _trim(rn.get("显示名称")):
+                    names = [_trim(rn.get("显示名称"))] + self._rename_aliases(rn) + [key[1]]
                 else:
-                    seen[norm] = key
+                    names = [key[1]]
+            for name in names:
+                name = _trim(name)
+                if not name:
+                    continue
+                other = seen.get((net, name.strip().lower()))
+                if other is not None and other != key:
+                    errors.append(f"{name}（{net} / {other[1]} 与 {net} / {key[1]}）")
+                else:
+                    seen[(net, name.strip().lower())] = key
         return sorted(set(errors))
 
     def preview_rename(self, payload):
@@ -1077,7 +1082,7 @@ class Workspace:
             raise GuiError("没有实际变化")
         conflicts = self._rename_conflicts(data, key, display, aliases)
         if conflicts:
-            raise GuiError("显示名/曾用名冲突", details=conflicts, code="conflict")
+            raise GuiError("同一线网内显示名/曾用名重复", details=conflicts, code="conflict")
         changes = []
         if display != current_display:
             changes.append({"field": "显示名称", "old": current_display, "new": display})

@@ -62,6 +62,8 @@ def make_repo():
     shutil.copy2(ROOT / "build.py", tmp / "build.py")
     shutil.copy2(ROOT / ".gitignore", tmp / ".gitignore")
     shutil.copy2(ROOT / SOURCE_REL, tmp / SOURCE_REL)
+    # check_site.py（smoke_http 会复制进来）要求根目录 CHANGELOG.md 存在。
+    shutil.copy2(ROOT / "CHANGELOG.md", tmp / "CHANGELOG.md")
     shutil.copytree(ROOT / "data", tmp / "data")
     (tmp / "tools").mkdir()
     shutil.copy2(ROOT / "tools" / "validate_ids.py", tmp / "tools" / "validate_ids.py")
@@ -84,8 +86,10 @@ def payload_add(net="上海", name="21号线", city="上海", fields=None, advan
     }
 
 
-def payload_add_network(net="港铁", city="香港", city_code="8100", city_slug="hkg",
+def payload_add_network(net="测试线网", city="测试城", city_code="8910", city_slug="tst",
                         note="测试建网"):
+    # 合成线网/城市/码段：不得与 data/ 现有数据（含港铁、澳门）重名或重码。
+    # 快照 2026-12-14：8910 / tst / 测试城 / 测试线网 均未被占用。
     return {
         "net": net, "city": city, "cityCode": city_code, "citySlug": city_slug,
         "note": note, "sourceTitle": "本地测试", "sourceUrl": "https://example.invalid/network",
@@ -106,6 +110,23 @@ def payload_rename(net="上海", name="1号线", display="1号线（新）", ali
     }
 
 
+def rename_row(net, source, display, aliases=""):
+    """一行 data/线路改名.csv（G006：同线网判重用例直接写表）。"""
+    return {
+        "归属线网": net, "源表线路名称": source, "显示名称": display,
+        "曾用名": aliases, "说明": "", "日期": "",
+    }
+
+
+def run_build(tmp):
+    """在临时仓库里直接跑 build.py（构建级用例共用）。"""
+    return subprocess.run(
+        [sys.executable, "-X", "utf8", "build.py"], cwd=tmp,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, encoding="utf-8", errors="replace",
+    )
+
+
 class GuiCoreTest(unittest.TestCase):
     def setUp(self):
         self.tmp = make_repo()
@@ -123,18 +144,31 @@ class GuiCoreTest(unittest.TestCase):
         prev = self.ws.preview_add_network(payload)
         return self.ws.apply_add_network(payload, prev["planHash"]), prev
 
+    def seed_city_province(self, city="测试城", province="安徽", region="内地", order="999"):
+        """合成城市必须有 城市省份.csv 归属，build.py 才肯收新线（该参考表不由 GUI 写）。"""
+        path = self.tmp / "data" / "城市省份.csv"
+        rows = read_rows(path)
+        self.assertFalse(any(r["城市"] == city for r in rows))
+        rows.append({"城市": city, "省级": province, "地区": region,
+                     "排序": order, "备注": "测试合成城市"})
+        write_rows(path, list(rows[0].keys()), rows)
+        git(self.tmp, "add", "data/城市省份.csv")
+        git(self.tmp, "commit", "-q", "-m", f"test: seed {city} province")
+
     def test_state_and_health(self):
         state = self.ws.state()
-        self.assertEqual(state["meta"]["total"], 338)
+        # 快照 2026-12-14：365（源表 338 + 本地新增 27）/ 线网 48
+        self.assertEqual(state["meta"]["total"], 365)
         self.assertEqual(state["meta"]["sourceTotal"], 338)
-        self.assertEqual(state["meta"]["overlayTotal"], 0)
-        self.assertEqual(len(state["networks"]), 43)
-        self.assertEqual(sum(n["lineCount"] for n in state["networks"]), 338)
+        self.assertEqual(state["meta"]["overlayTotal"], 27)
+        self.assertEqual(len(state["networks"]), 48)
+        self.assertEqual(sum(n["lineCount"] for n in state["networks"]), 365)
         self.assertEqual(state["siteUrl"], "/site/index.html")
         self.assertIsNone(state["meta"]["pendingRebuild"])
         self.assertEqual(self.ws.health_check()["level"], "green")
 
     def test_add_regular_line(self):
+        before_total = self.ws.state()["meta"]["total"]
         res, prev = self.apply_add(payload_add())
         self.assertEqual(prev["id"]["uid"], "3100021")
         self.assertEqual(prev["id"]["slug"], "sha-021")
@@ -146,8 +180,8 @@ class GuiCoreTest(unittest.TestCase):
         self.assertIn("3100021", [r["内部ID"] for r in mapping])
         audit = read_rows(self.tmp / AUDIT_REL)
         self.assertEqual(len(audit), len(mapping))
-        # B5：新增后数据基线必须跟着从 338 变为 339
-        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], 339)
+        # B5：新增后数据基线必须跟着 +1（快照 2026-12-14：365 → 366）
+        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], before_total + 1)
         changed = git(self.tmp, "-c", "core.quotepath=false", "log", "-1", "--name-only",
                       "--format=").stdout
         self.assertIn(BASELINE_REL, changed.splitlines())
@@ -171,17 +205,17 @@ class GuiCoreTest(unittest.TestCase):
 
     def test_add_network_creates_city_and_segment(self):
         res, prev = self.apply_add_network(payload_add_network())
-        self.assertEqual(prev["summary"], "8100 / hkg")
+        self.assertEqual(prev["summary"], "8910 / tst")
         self.assertTrue(res["commit"])
         state = self.ws.state()
-        net = next(n for n in state["networks"] if n["name"] == "港铁")
+        net = next(n for n in state["networks"] if n["name"] == "测试线网")
         self.assertEqual(net["lineCount"], 0)
-        self.assertEqual(net["segments"][0]["citySlug"], "hkg")
+        self.assertEqual(net["segments"][0]["citySlug"], "tst")
         cities = read_rows(self.tmp / CITY_REL)
-        self.assertTrue(any(r["城市"] == "香港" and r["城市码"] == "8100" and r["三字码"] == "hkg"
+        self.assertTrue(any(r["城市"] == "测试城" and r["城市码"] == "8910" and r["三字码"] == "tst"
                             for r in cities))
         segs = read_rows(self.tmp / NETSEG_REL)
-        self.assertTrue(any(r["线网"] == "港铁" and r["城市码"] == "8100"
+        self.assertTrue(any(r["线网"] == "测试线网" and r["城市码"] == "8910"
                             and r["角色"] == "primary" for r in segs))
         self.assertEqual(self.ws.health_check()["level"], "green")
         rc, out = self.ws.run_validate()
@@ -192,30 +226,33 @@ class GuiCoreTest(unittest.TestCase):
         self.apply_add_network(payload_add_network())
         with self.assertRaises(GuiError):
             self.ws.preview_add_network(payload_add_network(
-                net="澳门轻轨", city="澳门", city_code="8100", city_slug="mfm"))
+                net="测试线网二", city="测试城二", city_code="8910", city_slug="tsu"))
 
     def test_add_network_duplicate_city_slug(self):
         self.apply_add_network(payload_add_network())
         with self.assertRaises(GuiError):
             self.ws.preview_add_network(payload_add_network(
-                net="澳门轻轨", city="澳门", city_code="8200", city_slug="hkg"))
+                net="测试线网三", city="测试城三", city_code="8911", city_slug="tst"))
 
     def test_add_network_city_code_mismatch(self):
         self.apply_add_network(payload_add_network())
         with self.assertRaises(GuiError):
             self.ws.preview_add_network(payload_add_network(
-                net="港铁二", city="香港", city_code="8101", city_slug="hkg"))
+                net="测试线网二", city="测试城", city_code="8911", city_slug="tst"))
 
     def test_add_line_under_new_network(self):
+        self.seed_city_province()
+        before_net_count = self.ws.state()["meta"]["netCount"]
         self.apply_add_network(payload_add_network())
         res, prev = self.apply_add(payload_add(
-            "港铁", "荃湾线", "香港", advanced={"slot": "001"}))
-        self.assertEqual(prev["id"]["uid"], "8100001")
-        self.assertEqual(prev["id"]["slug"], "hkg-001")
+            "测试线网", "荃湾线", "测试城", advanced={"slot": "001"}))
+        self.assertEqual(prev["id"]["uid"], "8910001")
+        self.assertEqual(prev["id"]["slug"], "tst-001")
         state = self.ws.state()
-        net = next(n for n in state["networks"] if n["name"] == "港铁")
+        net = next(n for n in state["networks"] if n["name"] == "测试线网")
         self.assertEqual(net["lineCount"], 1)
-        self.assertEqual(state["meta"]["netCount"], 44)
+        # 快照 2026-12-14：新增线网前 48 个线网，加线后 49
+        self.assertEqual(state["meta"]["netCount"], before_net_count + 1)
         rc, out = self.ws.run_validate()
         self.assertEqual(rc, 0, out)
 
@@ -224,10 +261,10 @@ class GuiCoreTest(unittest.TestCase):
         self.ws.undo(res["operationId"])
         cities = read_rows(self.tmp / CITY_REL)
         segs = read_rows(self.tmp / NETSEG_REL)
-        self.assertFalse(any(r["城市"] == "香港" for r in cities))
-        self.assertFalse(any(r["线网"] == "港铁" for r in segs))
+        self.assertFalse(any(r["城市"] == "测试城" for r in cities))
+        self.assertFalse(any(r["线网"] == "测试线网" for r in segs))
         state = self.ws.state()
-        self.assertFalse(any(n["name"] == "港铁" for n in state["networks"]))
+        self.assertFalse(any(n["name"] == "测试线网" for n in state["networks"]))
         rc, out = self.ws.run_validate()
         self.assertEqual(rc, 0, out)
 
@@ -342,15 +379,16 @@ class GuiCoreTest(unittest.TestCase):
         self.assertEqual(data_js.read_text(encoding="utf-8"), original)
 
     def test_remove_local_line(self):
+        before_total = self.ws.state()["meta"]["total"]
         self.apply_add(payload_add())
         self.ws.remove_local_line("上海", "21号线")
         self.assertFalse(any(_line_key(r) == ("上海", "21号线")
                              for r in read_rows(self.tmp / OVERLAY_REL)))
         self.assertFalse(any(r["内部ID"] == "3100021"
                              for r in read_rows(self.tmp / MAPPING_REL)))
-        self.assertEqual(self.ws.state()["meta"]["total"], 338)
-        # B5：移除后基线回到 338
-        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], 338)
+        self.assertEqual(self.ws.state()["meta"]["total"], before_total)
+        # B5：移除后基线回到操作前的总数（快照 2026-12-14：366 → 365）
+        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], before_total)
         self.assertEqual(self.ws.health_check()["level"], "green")
 
     def test_edit_without_source(self):
@@ -413,28 +451,32 @@ class GuiCoreTest(unittest.TestCase):
         self.assertEqual(git(self.tmp, "status", "--porcelain").stdout.strip(), "")
 
     def test_skip_build_add_only(self):
+        before_total = self.ws.state()["meta"]["total"]
         prev = self.ws.preview_add(payload_add())
         res = self.ws.apply_add(payload_add(), prev["planHash"], skip_build=True)
         self.assertTrue(res["buildSkipped"])
         self.assertIn(("上海", "21号线"), [_line_key(r) for r in read_rows(self.tmp / OVERLAY_REL)])
         self.assertFalse((self.tmp / "site" / "data.js").exists())
-        self.assertEqual(self.ws.state()["meta"]["total"], 339)
-        # 没跑构建，基线仍是旧的 338，等待重建
-        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], 338)
+        # 快照 2026-12-14：365 → 366
+        self.assertEqual(self.ws.state()["meta"]["total"], before_total + 1)
+        # 没跑构建，基线仍是旧的（操作前总数），等待重建
+        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], before_total)
         self.assertIsNotNone(self.ws.pending_rebuild())
         self.assertEqual(self.ws.health_check()["level"], "yellow")
 
     def test_skip_add_then_full_edit_accepts_baseline(self):
+        before_total = self.ws.state()["meta"]["total"]
         prev_add = self.ws.preview_add(payload_add())
         self.ws.apply_add(payload_add(), prev_add["planHash"], skip_build=True)
         self.assertIsNotNone(self.ws.pending_rebuild())
-        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], 338)  # 仅保存还没重建
+        # 仅保存还没重建：基线仍停留在操作前总数（快照 2026-12-14：365）
+        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], before_total)
         prev = self.ws.preview_edit(payload_edit())
         res = self.ws.apply_edit(payload_edit(), prev["planHash"])  # 保存并重建
         self.assertFalse(res["buildSkipped"])
         self.assertIsNone(self.ws.pending_rebuild())
-        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], 339)
-        self.assertEqual(self.ws.state()["meta"]["total"], 339)
+        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], before_total + 1)
+        self.assertEqual(self.ws.state()["meta"]["total"], before_total + 1)
         self.assertEqual(self.ws.health_check()["level"], "green")
         self.assertEqual(git(self.tmp, "status", "--porcelain").stdout.strip(), "")
 
@@ -467,6 +509,7 @@ class GuiCoreTest(unittest.TestCase):
         self.assertFalse((self.tmp / "publish_called.txt").exists())
 
     def test_skip_build_undo_restores_and_clears_pending(self):
+        before_total = self.ws.state()["meta"]["total"]
         prev = self.ws.preview_edit(payload_edit())
         res = self.ws.apply_edit(payload_edit(), prev["planHash"], skip_build=True)
         self.assertIsNotNone(self.ws.pending_rebuild())
@@ -475,7 +518,7 @@ class GuiCoreTest(unittest.TestCase):
         cleaned = read_rows(self.tmp / "data" / "线路数据_清洗版.csv")
         row = next(r for r in cleaned if r["所属线网"] == "上海" and r["线路名称"] == "1号线")
         self.assertEqual(row["车站数"], "28")
-        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], 338)
+        self.assertEqual(read_json(self.tmp / BASELINE_REL)["total"], before_total)
         self.assertEqual(self.ws.health_check()["level"], "green")
         self.assertEqual(git(self.tmp, "status", "--porcelain").stdout.strip(), "")
 
@@ -658,6 +701,109 @@ class GuiCoreTest(unittest.TestCase):
                            text=True, encoding="utf-8", errors="replace")
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("未命中源表", p.stdout)
+
+    # ---------- G006：改名判重按线网 ----------
+    def drop_rename_row(self, net, name):
+        """清掉临时仓库里某条改名行并提交，让用例不依赖生产数据当前是否已改名。"""
+        rows = read_rows(self.tmp / RENAME_REL)
+        kept = [r for r in rows if (r["归属线网"], r["源表线路名称"]) != (net, name)]
+        if len(kept) == len(rows):
+            return
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, kept)
+        git(self.tmp, "add", RENAME_REL)
+        git(self.tmp, "commit", "-q", "-m", f"test: 清掉改名行 {net} / {name}")
+
+    def test_rename_same_display_across_networks_allowed(self):
+        # 北京 / S1 → S1线 已占用显示名；温州 / S1号线 → S1线 跨线网同名允许。
+        self.drop_rename_row("温州", "S1号线")
+        slug = self.ws.line_detail("温州", "S1号线")["line"]["computed"]["slug"]
+        self.assertTrue(slug)
+        payload = payload_rename("温州", "S1号线", "S1线", "")
+        prev = self.ws.preview_rename(payload)
+        self.assertTrue(prev["ok"])
+        self.assertEqual(prev["displayName"], "S1线")
+        res = self.ws.apply_rename(payload, prev["planHash"])
+        self.assertTrue(res["commit"])
+
+        text = (self.tmp / "site" / "data.js").read_text(encoding="utf-8")
+        data = json.loads(text.split("window.METRO = ", 1)[1].strip().rstrip(";"))
+        named = [line for line in data["lines"] if line["name"] == "S1线"]
+        self.assertGreaterEqual(len(named), 2, [line["net"] for line in named])
+        nets = {line["net"] for line in named}
+        self.assertIn("北京", nets)
+        self.assertIn("温州", nets)
+        wenzhou = next(line for line in named if line["net"] == "温州")
+        self.assertEqual(wenzhou["slug"], slug)  # 改名保 ID（slug 不变）
+        self.assertEqual(self.data_line("温州", "S1线")["name"], "S1线")
+        self.assertEqual(self.data_line("温州", "S1线")["slug"], slug)
+
+    def test_rename_same_network_conflict_rejected(self):
+        # 同线网源表名：温州 / S1号线 未改名，也参与比较。
+        self.drop_rename_row("温州", "S1号线")
+        with self.assertRaises(GuiError) as ctx:
+            self.ws.preview_rename(payload_rename("温州", "S2号线", "S1号线", ""))
+        self.assertEqual(ctx.exception.code, "conflict")
+        self.assertIn("同一线网内显示名/曾用名重复", str(ctx.exception))
+        self.assertIn("同一线网内显示名/曾用名重复", ctx.exception.message)
+
+        # 同线网源表名：上海 / 2号线 未改名，写进曾用名也算重复。
+        with self.assertRaises(GuiError) as ctx:
+            self.ws.preview_rename(payload_rename("上海", "1号线", "1号线（新）", "2号线"))
+        self.assertEqual(ctx.exception.code, "conflict")
+        self.assertIn("同一线网内显示名/曾用名重复", str(ctx.exception))
+
+        # 反向确认：跨线网同名（北京已有 S1线）不拦。
+        prev = self.ws.preview_rename(payload_rename("温州", "S1号线", "S1线", ""))
+        self.assertTrue(prev["ok"])
+        self.assertEqual(prev["displayName"], "S1线")
+
+    def test_build_rejects_same_network_duplicate_display(self):
+        # 同线网重名：构建必须拒绝。
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, [
+            rename_row("温州", "S1号线", "S1线"),
+            rename_row("温州", "S2号线", "S1线"),
+        ])
+        p = run_build(self.tmp)
+        self.assertNotEqual(p.returncode, 0, p.stdout)
+        self.assertIn("同一线网内显示名/别名重复", p.stdout)
+
+        # 跨线网同名：北京 / S1 与 温州 / S1号线 都叫 S1线，构建通过。
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, [
+            rename_row("北京", "S1", "S1线"),
+            rename_row("温州", "S1号线", "S1线"),
+        ])
+        p = run_build(self.tmp)
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertIn("lines 365", p.stdout)
+
+    def test_rename_rule_parity_between_preview_and_build(self):
+        # parity：core 预检与 build 对同一张表的结论必须一致；只预检、不 apply。
+        # 跨线网同名 → 预检 ok；把同一行写进表后 build 退出 0。
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, [rename_row("北京", "S1", "S1线")])
+        cross = payload_rename("温州", "S1号线", "S1线", "")
+        prev = Workspace(self.tmp).preview_rename(cross)
+        self.assertTrue(prev["ok"])
+        self.assertEqual(prev["displayName"], "S1线")
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, [
+            rename_row("北京", "S1", "S1线"),
+            rename_row("温州", "S1号线", "S1线"),
+        ])
+        p = run_build(self.tmp)
+        self.assertEqual(p.returncode, 0, p.stdout)
+
+        # 同线网重名 → 预检 conflict；把同一行写进表后 build 非 0 且提示同线网重复。
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, [rename_row("温州", "S1号线", "S1线")])
+        same = payload_rename("温州", "S2号线", "S1线", "")
+        with self.assertRaises(GuiError) as ctx:
+            Workspace(self.tmp).preview_rename(same)
+        self.assertEqual(ctx.exception.code, "conflict")
+        write_rows(self.tmp / RENAME_REL, RENAME_FIELDS, [
+            rename_row("温州", "S1号线", "S1线"),
+            rename_row("温州", "S2号线", "S1线"),
+        ])
+        p = run_build(self.tmp)
+        self.assertNotEqual(p.returncode, 0, p.stdout)
+        self.assertIn("同一线网内", p.stdout)
 
     def test_no_git_refuses_apply(self):
         tmp2 = TEST_BASE / f"nogit-{uuid.uuid4().hex[:6]}"

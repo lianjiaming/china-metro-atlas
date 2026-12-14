@@ -42,6 +42,8 @@
 
 可以，但这是一个**带数据管线的静态站**，不是 clone 下来双击就能改完的纯 HTML。
 
+fork 与本地部署按文末「许可」一节执行（代码为 PolyForm Noncommercial 1.0.0，非商业）；公开部署前请替换 `data/` 或取得作者许可。
+
 ### 最小步骤
 
 1. 安装 Python 3.10+，运行 `pip install -r requirements.txt`（pandas；Pillow 只给 `tools/render_og.py` 用）；
@@ -69,7 +71,7 @@
 - `tools/publish.py` 是作者自己的部署工具，目标是作者的发布仓库；fork 请用自己的 GitHub Pages 流程，不要直接运行它；
 - `docs/` 和 `MAINTAINERS.md` 是内部维护资料，**不会**出现在公开仓库；
 - `data/` 里包含作者整理的源数据，复用前先读 [版权与使用](版权与使用.md)；**代码 fork ≠ 数据授权**，公开部署时自带这些数据可能构成二次分发，请先替换 `data/` 或取得作者许可；
-- 本仓库代码目前**没有单独的 LICENSE 文件**；要复用代码，请先联系作者确认，不要默认当成 MIT。
+- 代码采用 **PolyForm Noncommercial 1.0.0**（非商业，不是 OSI 开源）：允许非商业 fork、本地搭建与非商业部署，须保留许可与署名；商业使用需授权。数据与文字另见 [版权与使用](版权与使用.md)，许可文本见 [LICENSE](LICENSE)。
 
 ### 目录（公开部分）
 
@@ -95,6 +97,7 @@ CHANGELOG.md          # 读者版本历史
 
 ## 许可
 
+- 代码：PolyForm Noncommercial 1.0.0（非商业，不是 OSI 开源；全文见 [LICENSE](LICENSE)）；
 - 文字：CC BY-NC-SA 4.0；
 - 事实性数据：可免费使用；原创/较难获取数据（PIDS、线路性质、特点等）有额外限制；
 - 第三方内容按原作者许可。

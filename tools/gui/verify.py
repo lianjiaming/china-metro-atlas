@@ -51,6 +51,8 @@ FAST_TESTS = [
     "test_multi_value_separators",
     "test_rename_source_line_keeps_slug_and_aliases",
     "test_rename_conflict_and_noop",
+    "test_rename_same_display_across_networks_allowed",
+    "test_rename_same_network_conflict_rejected",
 ]
 REQUIRED_IDS = {
     "lineBody", "opsBody", "pendingBanner", "pendingPanel",
@@ -244,7 +246,12 @@ def _app_check():
 
 
 def _git_diff_check():
-    return _cmd_check("git diff --check", ["git", "diff", "--check"], timeout=30)
+    # 仓库里的中文文档（如《网站修订记录》）是 CRLF；不告诉 git 的话，
+    # 凡改动这些文件都会把行尾 CR 当 trailing whitespace，--check 永远红。
+    # cr-at-eol 只忽略行尾 CR，真正多打的空格仍会被抓出来。
+    return _cmd_check("git diff --check",
+                      ["git", "-c", "core.whitespace=cr-at-eol", "diff", "--check"],
+                      timeout=30)
 
 
 def _full_test_core():
