@@ -32,7 +32,7 @@ tools/gui/
 │  ├─ index.html       # 单页结构（四页签 + 待重建横幅 + 撤销对话框）
 │  ├─ style.css        # 独立样式，不引用 site/
 │  └─ app.js           # 前端逻辑：预检、确认、错误卡片、站点入口、仅保存
-├─ CHANGELOG.md        # G001 起（当前 G003）
+├─ CHANGELOG.md        # G001 起（当前 G005）
 └─ README.md
 ```
 

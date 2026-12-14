@@ -4,7 +4,8 @@
 重点：
 - push 退出码 1、但 HEAD 已等于 origin/main 时，不能误报失败；
 - 断网后 --push-only 只补推，不重新同步/提交；
-- 真正的失败要提示 --push-only 并保留本地提交。
+- 真正的失败要提示 --push-only 并保留本地提交；
+- --dry-run 不能留下 staged 残留（复原发布库并断言干净）。
 """
 import contextlib
 import importlib.util
@@ -51,7 +52,15 @@ class FakeRepo:
                 self.remote = self.head
                 self.ahead = False
             return rc, out
+        if cmd[:3] == ["git", "rev-parse", "--verify"]:
+            return 0, self.head + "\n"
         if cmd[:2] == ["git", "add"]:
+            return 0, ""
+        if cmd[:3] == ["git", "reset", "-q"]:
+            # 复原发布库：索引/工作区回到 HEAD
+            self.porcelain = ""
+            return 0, ""
+        if cmd[:3] == ["git", "clean", "-qfd"]:
             return 0, ""
         if cmd[:2] == ["git", "commit"]:
             self.porcelain = ""
@@ -164,6 +173,32 @@ class PublishTest(unittest.TestCase):
         self.assertIn("dry-run", out)
         self.assertFalse(any(c[:2] == ["git", "commit"] for c in repo.calls))
         self.assertEqual(repo.pushes(), [])
+
+    def test_dry_run_restores_publish_index(self):
+        repo = FakeRepo(head="b" * 40, remote="a" * 40, ahead=True,
+                        porcelain=" M site/data.js")
+        rc, out = self._run(repo, ["-m", "dry", "--dry-run"])
+        self.assertEqual(rc, 0, out)
+        self.assertTrue(any(c[:3] == ["git", "reset", "-q"] for c in repo.calls), repo.calls)
+        self.assertTrue(any(c[:3] == ["git", "clean", "-qfd"] for c in repo.calls), repo.calls)
+        self.assertEqual(repo.porcelain, "")
+        self.assertIn('已复原', out)
+
+    def test_dry_run_without_changes_keeps_repo_clean(self):
+        repo = FakeRepo()
+        rc, out = self._run(repo, ["-m", "dry", "--dry-run"])
+        self.assertEqual(rc, 0)
+        self.assertIn("没有需要提交的改动", out)
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in repo.calls))
+        self.assertEqual(repo.pushes(), [])
+
+    def test_publish_reports_preexisting_dirty_repo(self):
+        repo = FakeRepo(head="b" * 40, remote="a" * 40, ahead=True,
+                        porcelain=" M old.txt",
+                        push_results=[(0, "old..new  main -> main")])
+        rc, out = self._run(repo, ["-m", "change"])
+        self.assertEqual(rc, 0)
+        self.assertIn("未提交文件", out)
 
 
 if __name__ == "__main__":

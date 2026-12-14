@@ -2,7 +2,8 @@
 """把 author 文字稿生成 site/content.js。
 
 目前生成五部分：首页 hero 文案、关于我们（about）、数据说明（method）、
-联系我们（contact）、版权与使用页（copyright）。
+联系我们（contact）、版权与使用页（copyright）。文字源全部在公开的 content/ 与根目录，
+不再依赖 docs/（docs/ 发布时会跳过）。
 只支持本站实际用到的受限 Markdown：标题、段落、无序/有序列表、管道表格、
 引用块、图片、分隔线、粗体/斜体/行内代码/链接。没有第三方依赖，也不会执行 HTML。
 
@@ -265,7 +266,7 @@ def build_payload():
     hero = parse_hero(CONTENT_DIR / 'hero.md')
     about_ids = set()  # 数据说明页里 method 自己的标题 id
     about = render_file(ROOT / '关于我们.md', about_ids)
-    method = render_file(ROOT / 'docs' / 'guides' / '数据说明.md', about_ids)
+    method = render_file(CONTENT_DIR / '数据说明.md', about_ids)
     contact = render_file(ROOT / '联系我们.md', set())
     copyright = render_file(ROOT / '版权与使用.md', set())
     return {'hero': hero, 'about': about, 'method': method, 'contact': contact,
@@ -273,7 +274,7 @@ def build_payload():
 
 
 def render_js(payload):
-    return ('/* 由 build_content.py 生成，请勿手改；文字源在 content/、关于我们.md、docs/guides/数据说明.md、联系我们.md、版权与使用.md */\n'
+    return ('/* 由 build_content.py 生成，请勿手改；文字源在 content/、关于我们.md、联系我们.md、版权与使用.md */\n'
             'window.CONTENT = ' +
             json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

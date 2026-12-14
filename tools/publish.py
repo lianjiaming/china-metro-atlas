@@ -7,6 +7,9 @@
   3. git push 到 GitHub，触发 Actions 部署；
   4. push 后检查 ref，避免“退出码 1 但已经推上去”的假失败。
 
+--dry-run 只同步并打印差异，结束时复原发布库（reset --hard + clean），
+不会留下 staged 改动。
+
 用法：
   python tools/publish.py -m "data: 新增 XX 线"
   python tools/publish.py -m "site: 修个样式" --dry-run
@@ -22,7 +25,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, '.scratch', 'publish')
 SKIP = (
-    'docs/', 'preview/',
+    'docs/', 'preview/', 'archive/', 'MAINTAINERS.md', 'site/CNAME',
     # 标识色 A1 实验未定稿，暂不进入公开仓库；定稿后删除以下条目
     'data/线路标识色',
     'archive/color-',
@@ -108,6 +111,27 @@ def _git(args, cwd=PUB):
 def _short_head():
     rc, out = _git(['rev-parse', '--short', 'HEAD'])
     return out.strip() if rc == 0 and out.strip() else '未知'
+
+
+def _porcelain():
+    """发布库索引/工作区的未提交改动（每行一个文件）。"""
+    rc, out = _git(['status', '--porcelain'])
+    return out.strip() if rc == 0 else ''
+
+
+def _restore_publish():
+    """把发布库恢复到 HEAD。
+
+    dry-run 只该观察；但 sync + git add 会留下 staged/工作区改动，下次
+    容易误判成“上次发布中断”。复原是安全的：发布库内容可由主仓库重建。
+    返回复原后状态是否干净。
+    """
+    rc, _ = _git(['rev-parse', '--verify', 'HEAD'])
+    if rc != 0:
+        return True
+    _git(['reset', '-q', '--hard'])
+    _git(['clean', '-qfd'])
+    return not _porcelain()
 
 
 def _ref_state():
@@ -216,6 +240,10 @@ def main():
     if not args.message:
         ap.error('正常发布需要 -m/--message')
 
+    dirty = _porcelain()
+    if dirty:
+        print(f'发布库有 {len(dirty.splitlines())} 个未提交文件，将随本次发布一并提交。')
+
     n = sync()
     print(f'同步 {n} 个文件到 .scratch/publish')
 
@@ -224,7 +252,10 @@ def main():
     if status:
         if args.dry_run:
             print(status)
-            print('dry-run：没有提交、没有推送。')
+            if _restore_publish():
+                print('dry-run：发布库已复原，没有提交、没有推送。')
+            else:
+                print('dry-run：没有提交、没有推送；复原后发布库仍不干净，请手动检查 git status。')
             return 0
         run(['git', 'commit', '-q', '-m', args.message], cwd=PUB)
         print('已提交：' + args.message)
