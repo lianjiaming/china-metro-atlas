@@ -12448,7 +12448,7 @@
   },
   {
    "net": "温州",
-   "name": "S2号线",
+   "name": "S2线",
    "slug": "wnz-052",
    "city": "温州",
    "cars": "市域4D",
@@ -12463,6 +12463,10 @@
    "pids": "LCD",
    "note": null,
    "gripe": null,
+   "sourceName": "S2号线",
+   "aliases": [
+    "S2号线"
+   ],
    "cities": [
     "温州"
    ],

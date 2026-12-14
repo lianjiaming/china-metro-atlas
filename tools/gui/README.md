@@ -69,6 +69,8 @@ python -X utf8 tools/gui/test_core.py
 
 **耗时参考**：`test_core` 约 60s（47 项，每项复制临时仓库 + build/validate）；`verify --fast` 约 20s；`verify --full` 约 87s（含 `smoke_http`）。日常用 `--fast`/`--changed`，T1 全量在收尾跑一次。
 
+**数据变了也要跑**：测试复制真实 `data/` 并断言 365/48 快照、用合成线网验证“线网不存在”的路径。新增/合并线网、改总数、改 `build.py` 生成物之后，旧断言会红——这是提醒同步常量/夹具，不是可以放着的红；`MAINTAINERS.md` 验证矩阵与发布前置条件已把 `verify.py --fast` 列进去。
+
 日常自检（对真实仓库，只读）：
 
 ```powershell
