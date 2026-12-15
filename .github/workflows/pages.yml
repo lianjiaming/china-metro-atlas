@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
@@ -26,5 +27,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # R057：upload-pages-artifact 返回后 artifact 列表接口可能短暂查不到，
+      # deploy-pages 不会重试，会报「No artifacts named github-pages」。先轮询确认再部署。
+      - name: Wait for Pages artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 20); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.artifacts | length')
+            if [ "$n" -ge 1 ]; then
+              echo "github-pages artifact is listed"
+              exit 0
+            fi
+            echo "waiting for artifact metadata ($i)..."
+            sleep 2
+          done
+          echo "::error::github-pages artifact was uploaded but never listed"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
