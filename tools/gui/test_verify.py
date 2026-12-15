@@ -60,6 +60,17 @@ class VerifyStaticTest(unittest.TestCase):
         html = VALID_HTML.replace(SITE_LINK, "", 1)
         self.assertTrue(any("site-link" in e for e in verify.inspect_static(html, VALID_JS)))
 
+    def test_ui_version_follows_changelog(self):
+        html = VALID_HTML.replace("<body>", "<body>v0.6（G006）v0.6（G006）")
+        self.assertEqual(verify.inspect_static(html, VALID_JS, "v0.6（G006）"), [])
+        errs = verify.inspect_static(html, VALID_JS, "v0.7（G007）")
+        self.assertTrue(any("界面版本号" in e for e in errs), errs)
+
+    def test_latest_version_token_shape(self):
+        token = verify.latest_version_token()
+        self.assertIsNotNone(token)
+        self.assertRegex(token, r"^v\d+\.\d+（G\d+）$")
+
 
 class VerifyClassifyTest(unittest.TestCase):
     def test_docs(self):

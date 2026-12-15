@@ -20,6 +20,8 @@ VERIFY_SRC = os.path.join(DATA_DIR, '核对记录.csv')
 FIXUP_SRC = os.path.join(DATA_DIR, '手工修订.csv')
 OVERLAY_SRC = os.path.join(DATA_DIR, '新增线路.csv')
 RENAME_SRC = os.path.join(DATA_DIR, '线路改名.csv')
+COLORS_SRC = os.path.join(DATA_DIR, '线路标识色.csv')
+SUBURB_KIND = '市郊（域）线'   # 主标签口径：同时有市郊与市区分类时，主标签取市区那一段
 NET_SHARED_SRC = os.path.join(DATA_DIR, '线网补充.csv')
 LINE_SHARED_SRC = os.path.join(DATA_DIR, '线路共用配属.csv')
 CITY_PROVINCE_SRC = os.path.join(DATA_DIR, '城市省份.csv')
@@ -375,6 +377,82 @@ def read_rename_map(path):
         raise SystemExit('线路改名表校验失败：\n' + '\n'.join(errors))
     return recs
 
+HEX_RE = re.compile(r'^#[0-9A-Fa-f]{6}$')
+# ---------- 线路标识色 / banner 底色（R051） ----------
+INK = (22, 21, 19)        # 页面墨色 #161513
+ACCENT = (178, 58, 47)    # 朱砂 #B23A2F
+
+
+def _lum(c):
+    """WCAG 相对亮度（sRGB，0.03928 分段）。"""
+    def f(v):
+        v = v / 255.0
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = c
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _contrast(a, b):
+    la, lb = _lum(a), _lum(b)
+    if la < lb:
+        la, lb = lb, la
+    return (la + 0.05) / (lb + 0.05)
+
+
+def banner_bg(hexv):
+    """线色混白成 banner 底色：取相对亮度最接近 0.82 的混白比例，再夹到 12%..55%。
+
+    返回 (bg_rgb_tuple, mix_percent_int)。深色线靠下限 12% 保住颜色，浅色线靠
+    目标亮度 0.82 自然收小，避免「深色糊、浅色糊」。
+    """
+    r, g, b = int(hexv[1:3], 16), int(hexv[3:5], 16), int(hexv[5:7], 16)
+    best_pct, best_diff = None, None
+    for pct in range(1, 101):
+        p = pct / 100.0
+        mixed = (p * r + (1 - p) * 255, p * g + (1 - p) * 255, p * b + (1 - p) * 255)
+        diff = abs(_lum(mixed) - 0.82)
+        if best_diff is None or diff < best_diff:
+            best_diff, best_pct = diff, pct
+    pct = max(12, min(55, best_pct))
+    p = pct / 100.0
+    bg = (round(p * r + (1 - p) * 255), round(p * g + (1 - p) * 255),
+          round(p * b + (1 - p) * 255))
+    return bg, pct
+
+
+def read_line_colors(path):
+    """读取 data/线路标识色.csv，返回 {(所属线网, 线路名称): {hex, alt, pantone, cmyk, conf, region, src, note}}。
+
+    线网+名称重复键直接 SystemExit；HEX 合法性在取色时校验，非法/空当缺失处理（只 warn）。
+    """
+    if not os.path.exists(path):
+        return {}
+    m = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    need = {'所属线网', '线路名称', 'HEX', '副色HEX', 'PANTONE', 'CMYK', '置信度', '地区', '来源', '备注'}
+    missing = need - set(m.columns)
+    if missing:
+        raise SystemExit(f'线路标识色缺列：{sorted(missing)}')
+    recs = {}
+    for _, r in m.iterrows():
+        net, name = r['所属线网'].strip(), r['线路名称'].strip()
+        if not net or not name:
+            continue
+        key = (net, name)
+        if key in recs:
+            raise SystemExit(f'线路标识色重复键：{net} / {name}')
+        recs[key] = {
+            'hex': r['HEX'].strip(),
+            'alt': r['副色HEX'].strip(),
+            'pantone': r['PANTONE'].strip(),
+            'cmyk': r['CMYK'].strip(),
+            'conf': r['置信度'].strip(),
+            'region': r['地区'].strip(),
+            'src': r['来源'].strip(),
+            'note': r['备注'].strip(),
+        }
+    return recs
+
+
 def check_rename_keys(frame, id_map, rename_map):
     """所有改名行必须命中源表；同一线网内显示名/曾用名/源表名不得重复。
 
@@ -410,6 +488,7 @@ ID_MAP = read_id_map(ID_MAP_SRC, len(df))
 check_source_keys(df, ID_MAP)
 RENAME_MAP = read_rename_map(RENAME_SRC)
 check_rename_keys(df, ID_MAP, RENAME_MAP)
+COLORS = read_line_colors(COLORS_SRC)
 
 def parse_cars(raw):
     """返回 (节数, 车型族, 是否市域/城际)"""
@@ -567,7 +646,11 @@ for _, r in df.iterrows():
     d['pidsList'] = split(d['pids'])
     d['carsCount'], d['carsType'], d['regional'] = parse_cars(d['cars'])
     d.update(parse_cars_detail(d['cars']))
-    d['kindMain'] = d['kinds'][0] if d['kinds'] else None
+    # 主标签口径（作者 2026-12-15 定）：一条线可同时承担两种角色（如武汉 7 号线
+    # 北段前川线 + 南段市区准快线），保留全部标签，但**主标签取市区线部分的分类**；
+    # 只有全是「市郊（域）线」时才用它当主标签。不要退回「取第一个标签」。
+    urban_kinds = [k for k in d['kinds'] if k != SUBURB_KIND]
+    d['kindMain'] = (urban_kinds or d['kinds'] or [None])[0]
     d['spacing'] = round(d['length'] / (d['stations'] - 1), 2) if d['length'] and d['stations'] and d['stations'] > 1 else None
     d['flags'] = []
     lines.append(d)
@@ -741,6 +824,54 @@ with open(os.path.join(OUT_DIR, 'data.js'), 'w', encoding='utf-8') as f:
     f.write('/* 由 build.py 生成，请勿手改；数据源为飞书导出的 CSV */\n')
     f.write('window.METRO = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
+# ---------- 线路标识色（R051）：site/colors.js ----------
+# 匹配键 (所属线网, 显示名)；显示名对不上时用 RENAME_MAP 回退到源表名（改名线）。
+COLOR_SOURCE_BY_DISPLAY = {(net, rn['display']): source
+                           for (net, source), rn in RENAME_MAP.items() if rn['active']}
+line_colors = {}
+color_rows = []
+missing_colors = []
+alt_n = 0
+min_ink = min_accent = None
+for d in lines:
+    key = (d['net'], d['name'])
+    c = COLORS.get(key)
+    if c is None:
+        source = COLOR_SOURCE_BY_DISPLAY.get(key)
+        if source is not None:
+            c = COLORS.get((d['net'], source))
+    hexv = (c or {}).get('hex', '')
+    if not (c and HEX_RE.match(hexv)):
+        missing_colors.append(f"{d['net']} / {d['name']}")
+        continue
+    hexv = hexv.upper()
+    bg, mix = banner_bg(hexv)
+    c_ink, c_accent = _contrast(INK, bg), _contrast(ACCENT, bg)
+    if c_ink < 13 or c_accent < 4.5:
+        raise SystemExit(f'线路标识色 banner 底色对比度不达标：{d["net"]} / {d["name"]}'
+                         f'（INK {c_ink:.2f} / ACCENT {c_accent:.2f}）')
+    min_ink = c_ink if min_ink is None else min(min_ink, c_ink)
+    min_accent = c_accent if min_accent is None else min(min_accent, c_accent)
+    alt = c['alt'].upper() if HEX_RE.match(c['alt']) else ''
+    entry = {'hex': hexv, 'bg': f'rgb({bg[0]}, {bg[1]}, {bg[2]})', 'mix': mix}
+    if alt:
+        entry['alt'] = alt
+        alt_n += 1
+    line_colors[f"{d['net']}|{d['name']}"] = entry
+    color_rows.append({
+        'net': d['net'], 'name': d['name'], 'hex': hexv, 'alt': alt,
+        'pantone': c['pantone'], 'cmyk': c['cmyk'], 'conf': c['conf'],
+        'src': c['src'], 'note': c['note'], 'region': c['region'], 'slug': d['slug'],
+    })
+if missing_colors:
+    print(f'[warn] 缺线路标识色 {len(missing_colors)} 条：' + '；'.join(missing_colors))
+with open(os.path.join(OUT_DIR, 'colors.js'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('/* 由 build.py 生成，请勿手改；数据源 data/线路标识色.csv */\n')
+    f.write('window.LINE_COLORS = ' + json.dumps(line_colors, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    f.write('window.COLOR_ROWS = ' + json.dumps(color_rows, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print('colors', len(line_colors), 'alt', alt_n, 'missing', len(missing_colors),
+      'minINK', round(min_ink or 0, 2), 'minACCENT', round(min_accent or 0, 2))
+
 # ---------- 清洗版 CSV ----------
 rows = []
 for d in lines:
@@ -798,7 +929,7 @@ with open(os.path.join(DATA_DIR, '构建统计.json'), 'w', encoding='utf-8') as
     json.dump({'meta': meta, 'review': len(rev)}, f, ensure_ascii=False, indent=1)
 # ---------- sitemap.xml ----------
 SITE_URL = 'https://metro.jimmylianqwq.top/'
-SITEMAP_ROUTES = ['', '#/overview', '#/nets', '#/lines', '#/data', '#/about', '#/contact', '#/copyright', '#/sitemap']
+SITEMAP_ROUTES = ['', '#/overview', '#/nets', '#/lines', '#/colors', '#/data', '#/about', '#/contact', '#/copyright', '#/sitemap']
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 today = datetime.date.today().isoformat()

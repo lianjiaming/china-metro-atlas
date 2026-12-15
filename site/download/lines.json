@@ -5,9 +5,9 @@
   "total": 365,
   "netCount": 48,
   "cityCount": 61,
-  "length": 12984.0,
-  "stations": 7984,
-  "trains": 14629,
+  "length": 12992.3,
+  "stations": 7990,
+  "trains": 14638,
   "netSharedTrains": {
    "金华": 50,
    "台北都会区": 62,
@@ -119,9 +119,9 @@
   "confA": 348,
   "confB": 17,
   "confC": 0,
-  "verified": 54,
-  "verifiedFlags": 20,
-  "fixups": 34,
+  "verified": 56,
+  "verifiedFlags": 22,
+  "fixups": 43,
   "missing": {
    "miss_goa": 9,
    "miss_maker": 2
@@ -999,7 +999,7 @@
    ],
    "carsMixed": false,
    "carsVariant": "B",
-   "kindMain": "市郊（域）线",
+   "kindMain": "区域线",
    "spacing": 2.63,
    "flags": [],
    "verified": [],
@@ -7200,7 +7200,7 @@
    "name": "S3号线",
    "slug": "ctu-053",
    "city": "成都, 资阳",
-   "cars": "4A",
+   "cars": "市域4A",
    "speed": 160,
    "length": 38.7,
    "stations": 6,
@@ -7232,20 +7232,38 @@
    ],
    "carsCount": 4,
    "carsType": "A",
-   "regional": false,
-   "carsGroup": "4A",
+   "regional": true,
+   "carsGroup": "市域4A",
    "carsCounts": [
     4
    ],
    "carsKeys": [
-    "4A"
+    "市域4A"
    ],
    "carsMixed": false,
    "carsVariant": "A",
    "kindMain": "市郊（域）线",
    "spacing": 7.74,
-   "flags": [],
-   "verified": [],
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "编组 4A → 市域4A。成都S3线（资阳线）采用4辆编组市域A型车，原记为4A"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "编组 4A → 市域4A。成都S3线（资阳线）采用4辆编组市域A型车，原记为4A",
+     "s": "成都商报：轨道交通资阳线采用市域4节编组A型车，配车11列",
+     "u": "https://e.cdsb.com/html/2024-09/27/content_783269.htm",
+     "d": "2026-12-15",
+     "u2": ""
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -8913,7 +8931,7 @@
    ],
    "carsMixed": false,
    "carsVariant": "B",
-   "kindMain": "市郊（域）线",
+   "kindMain": "干线",
    "spacing": 1.74,
    "flags": [
     {
@@ -11809,15 +11827,15 @@
    "city": "无锡",
    "cars": "6B",
    "speed": 80,
-   "length": 25.4,
-   "stations": 18,
-   "trains": 25,
+   "length": 33.7,
+   "stations": 24,
+   "trains": 34,
    "trainsText": null,
    "maker": "株洲",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "一期 25.4 km/18 站 + 二期 8.3 km/6 站（瑞景道、华庄、交响音乐厅、新安、无锡新区、锡士路，2026-12-14 开通）= 33.7 km/24 站；二期配车 9 列，全线 34 列",
    "gripe": null,
    "cities": [
     "无锡"
@@ -11849,9 +11867,27 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "干线",
-   "spacing": 1.49,
-   "flags": [],
-   "verified": [],
+   "spacing": 1.47,
+   "flags": [
+    {
+     "c": "manual",
+     "l": "info",
+     "t": "人工补录",
+     "v": "已补录",
+     "h": "运营里程 25.4 → 33.7；车站数 18 → 24；配属列车数 25 → 34；备考 空 → 一期 25.4 km/18 站 + 二期 8.3 km/6 站（瑞景道、华庄、交响音乐厅、新安、无锡新区、锡士路，2026-12-14 开通）= 33.7 km/24 站；二期配车 9 列，全线 34 列。无锡地铁4号线二期2026-12-14开通：8.3 km/6站，与一期贯通运营；二期配车 9 列"
+    }
+   ],
+   "verified": [
+    {
+     "c": "manual",
+     "r": "已补录",
+     "t": "运营里程 25.4 → 33.7；车站数 18 → 24；配属列车数 25 → 34；备考 空 → 一期 25.4 km/18 站 + 二期 8.3 km/6 站（瑞景道、华庄、交响音乐厅、新安、无锡新区、锡士路，2026-12-14 开通）= 33.7 km/24 站；二期配车 9 列，全线 34 列。无锡地铁4号线二期2026-12-14开通：8.3 km/6站，与一期贯通运营；二期配车 9 列",
+     "s": "无锡日报：无锡地铁4号线二期工程开通运营（8.3 km、6 座地下站）",
+     "u": "https://finance.sina.com.cn/wm/2026-12-14/doc-inkeaxai2981488.shtml",
+     "d": "2026-12-14",
+     "u2": "https://wxrb.com/doc/2026/03/28/444688.shtml"
+    }
+   ],
    "missingN": 0,
    "conf": "A",
    "review": 0,
@@ -15250,7 +15286,7 @@
    ],
    "carsMixed": false,
    "carsVariant": "B",
-   "kindMain": "市郊（域）线",
+   "kindMain": "快线",
    "spacing": 3.57,
    "flags": [],
    "verified": [
@@ -20163,7 +20199,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": null,
+   "note": "港铁市区线 M/Q 共用 93 列；观塘线另有 C-Train 22 列常态专用（可车务调动）；总车队 128 列按共用组+自有各计一次",
    "gripe": null,
    "cities": [
     "香港"
@@ -20243,7 +20279,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "过海。",
+   "note": "过海；港铁市区线 M/Q 共用 93 列，本线不单列配车",
    "gripe": null,
    "cities": [
     "香港"
@@ -20324,7 +20360,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": null,
+   "note": "港铁市区线 M/Q 共用 93 列，本线不单列配车",
    "gripe": null,
    "cities": [
     "香港"
@@ -20611,7 +20647,7 @@
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD，灯图",
-   "note": "含康城支线。",
+   "note": "含康城支线；港铁市区线 M/Q 共用 93 列；另有 K-Train 13 列常态专用（可车务调动）",
    "gripe": null,
    "cities": [
     "香港"

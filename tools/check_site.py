@@ -43,16 +43,45 @@ def main():
     check('favicon 与 404', (SITE / 'favicon.svg').exists() and (SITE / '404.html').exists())
     check('核心挂载点', all(x in html for x in ('id="heroTitle"', 'id="lineTable"', 'id="chartCars"')))
     check('页面结构', all(x in html for x in ('id="aboutProse"', 'id="methodProse"',
-                                              'id="contactProse"', 'id="copyrightProse"')))
+                                              'id="contactProse"', 'id="copyrightProse"',
+                                              'id="thanksProse"')))
     check('数据说明目录', 'id="dataToc"' in html and 'id="dataTocNav"' in html)
+    # R055：版权与使用页也走 data-layout，右侧目录由 h2/h3 生成
+    check('版权页目录', 'id="copyrightToc"' in html and 'id="copyrightTocNav"' in html)
     check('单栏页面', 'page-solo' in html and 'data-view="data"' in html)
     check('页脚最后更新', '最后更新' in html)
+    # R052-fix：页脚日期必须跟上最新 CHANGELOG 与最新一条修订记录，否则发布时容易忘改。
+    # 规则：页脚日期 >= max(CHANGELOG 最新版本日期, 修订记录最新 R 条日期)。
+    footer_date = re.search(r'最后更新\s*(\d{4}-\d{2}-\d{2})', html)
+    changelog_path = ROOT / 'CHANGELOG.md'
+    rev_path = ROOT / 'docs' / 'reference' / '网站修订记录.md'
+    changelog_date = None
+    if changelog_path.exists():
+        m = re.search(r'(?m)^##\s+v[\d.]+\s*（(\d{4}-\d{2}-\d{2})）', changelog_path.read_text(encoding='utf-8'))
+        changelog_date = m.group(1) if m else None
+    rev_date = None
+    if rev_path.exists():
+        dates = re.findall(r'(?m)^- 日期：(\d{4}-\d{2}-\d{2})', rev_path.read_text(encoding='utf-8'))
+        rev_date = max(dates) if dates else None
+    newest = max([d for d in (changelog_date, rev_date) if d], default=None)
+    stale = bool(footer_date and newest) and footer_date.group(1) < newest
+    check('页脚日期不落后于更新记录', bool(footer_date) and newest is not None and not stale,
+          f'页脚 {footer_date.group(1) if footer_date else "缺"} / CHANGELOG {changelog_date} / 最新 R {rev_date}')
     check('页脚一言挂载点', all(x in html for x in ('id="footQuote"', 'id="footQuoteText"', 'id="footQuoteSrc"')))
     check('线网计数挂载点', 'id="netCountTitle"' in html and 'netCountTitle' in app_js)
     check('首页不含写死总数', '338' not in html and '43 个线网' not in html)
+    # R051-fix：条数一律由 meta / JS 决定，页面文案不写死（曾把「365 条」写进站点地图入口）
+    check('页面不写死线路条数', '365 条' not in html and '365 条线路' not in html)
     check('页脚入口', all(x in html for x in ('id="footAbout"', 'id="footContact"', 'id="footCopyright"')))
     check('版权与使用页', 'id="copyrightProse"' in html and 'href="#/copyright"' in html)
     check('全量下载入口', all(x in html for x in ('id="dlCsv"', 'id="dlJson"')))
+    # R051：色卡页入口（顶栏 tab、视图、页脚、站点地图、sitemap.xml）
+    check('色卡页结构与入口', all(x in html for x in (
+        'data-view="colors"', 'id="view-colors"', 'id="colorGroups"', 'id="footColors"',
+        'href="#/colors"')), '缺 tab / 视图 / 页脚 / 站点地图入口')
+    check('colors.js 在 data.js 之后加载', 'colors.js' in html
+          and html.find('data.js') < html.find('colors.js'))
+    check('线路表未加颜色列', 'data-sort="color"' not in html and 'color-cell' not in app_js)
 
     missing = [u for u in local_links(html) if not (SITE / u).exists()]
     check('本地链接可解析', not missing, ', '.join(missing))
@@ -95,6 +124,27 @@ def main():
             check('data.js 含数据基线', isinstance(metro.get('baseline'), dict)
                   and metro['baseline'].get('total') == meta_total)
 
+    # R051：线路标识色由 build.py 生成到 site/colors.js（banner 底色也在构建期算好）
+    colors_js = SITE / 'colors.js'
+    check('colors.js 存在', colors_js.exists())
+    if colors_js.exists():
+        line_colors, color_rows = None, None
+        for line in colors_js.read_text(encoding='utf-8').splitlines():
+            if line.startswith('window.LINE_COLORS = '):
+                line_colors = json.loads(line[len('window.LINE_COLORS = '):].rstrip().rstrip(';'))
+            elif line.startswith('window.COLOR_ROWS = '):
+                color_rows = json.loads(line[len('window.COLOR_ROWS = '):].rstrip().rstrip(';'))
+        check('colors.js 可解析', isinstance(line_colors, dict) and isinstance(color_rows, list))
+        if isinstance(line_colors, dict) and isinstance(color_rows, list) and meta_total is not None:
+            check('colors.js 覆盖全部线路', len(line_colors) == meta_total and len(color_rows) == meta_total,
+                  f'{len(line_colors)} 色 / {len(color_rows)} 行 / 统计 {meta_total}')
+            check('colors.js 色值合法', all(
+                re.fullmatch(r'#[0-9A-F]{6}', v.get('hex', ''))
+                and re.fullmatch(r'rgb\(\d{1,3}, \d{1,3}, \d{1,3}\)', v.get('bg', ''))
+                for v in line_colors.values()))
+            check('colors.js 行含 slug', all(re.fullmatch(r'[a-z]{3}-\d{3}', r.get('slug', ''))
+                                          for r in color_rows))
+
     content_js = SITE / 'content.js'
     check('content.js 存在', content_js.exists())
     ctext = content_js.read_text(encoding='utf-8') if content_js.exists() else ''
@@ -102,9 +152,22 @@ def main():
         check('content.js 含关于/数据说明/联系', '关于我们' in ctext and '数据说明' in ctext
               and '联系我们' in ctext and '#/copyright' in ctext)
         check('标题锚点已生成', 'id=\\"数据等级判定\\"' in ctext)
+    # R053：致谢页与「页面标题下灰体说明」都由 content.js 提供，作者只改 content/*.md
+    if ctext:
+        metro = re.search(r'window\.CONTENT = (\{.*\});', ctext, re.S)
+        payload = json.loads(metro.group(1)) if metro else {}
+        check('致谢页已生成', bool(payload.get('thanks')) and '致谢' in (payload.get('thanks') or ''))
+        check('页面说明已生成', isinstance(payload.get('notes'), dict) and len(payload['notes']) >= 6,
+              str(sorted((payload.get('notes') or {}).keys())))
+        # R055-fix：页面说明是受限 Markdown，原始 HTML 会被转义成读者可见的 &lt;a …&gt;
+        check('页面说明无转义 HTML 残留',
+              not any('&lt;a ' in v for v in (payload.get('notes') or {}).values()))
     check('数据说明页图片', (SITE / 'assets' / 'line-kind-flow.png').exists())
     check('site 不含 docs', not any(p.is_dir() and p.name == 'docs' for p in SITE.iterdir()))
     check('联系页含邮箱入口', 'mailto:' in ctext)
+    check('致谢页结构与入口', all(x in html for x in (
+        'id="view-thanks"', 'id="thanksProse"', 'id="footThanks"', 'href="#/thanks"')))
+    check('灰体说明用 data-note 占位', len(re.findall(r'data-note="', html)) >= 6)
     check('分享卡片与 canonical', 'og:image' in html and 'og-image.png' in html
           and 'rel="canonical"' in html and (SITE / 'og-image.png').exists())
 
@@ -116,6 +179,13 @@ def main():
     remote_font = 'fonts.googleapis.com' in css + html or 'fonts.gstatic.com' in css + html
     check('无自带字体与外链字体', '@font-face' not in css and not font_files and not font_href and not remote_font,
           ', '.join(font_files + font_href) or ('@font-face' if '@font-face' in css else '远程字体'))
+    # R051：色块样式与「数据色不进 app.js」的既有约定
+    check('色块样式已定义', '.swatch' in css and '--c-bg' in css)
+    check('app.js 不含色值字面量', not re.search(r'#[0-9A-Fa-f]{3,8}\b', app_js))
+    # R055：详情弹窗的颜色行（色块 + 色号 + PANTONE/CMYK）与「不向读者展示来源」
+    check('详情颜色行已接入', 'COLOR_BY_SLUG' in app_js and '颜色</dt>' in app_js)
+    check('对外不出现 PDF 海报', 'PDF 海报' not in html and 'PDF 海报' not in app_js
+          and 'PDF 海报' not in (colors_js.read_text(encoding='utf-8') if colors_js.exists() else ''))
 
     check('站点地图页存在', 'id="view-sitemap"' in html and 'href="#/sitemap"' in html)
     sitemap = SITE / 'sitemap.xml'

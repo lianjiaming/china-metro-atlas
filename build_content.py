@@ -128,6 +128,34 @@ def parse_hero(path):
     return hero
 
 
+NOTES_KEYS = ('overview-caveat', 'overview-charts', 'nets-intro', 'nets-kinds', 'lines-intro', 'colors-intro')
+
+
+def parse_notes(path):
+    """读取 content/页面说明.md：`## key` 小节 -> 页面上的灰体说明文字。
+
+    键名即 HTML 里的 data-note，集中放在一个文件里方便作者改文案。
+    """
+    text = path.read_text(encoding='utf-8')
+    sections, current = {}, None
+    for line in text.splitlines():
+        if line.startswith('## '):
+            current = line[3:].strip()
+            sections[current] = []
+        elif current is not None:
+            sections[current].append(line)
+    missing = [k for k in NOTES_KEYS if k not in sections]
+    if missing:
+        die(f'{path} 缺少小节：{", ".join(missing)}')
+    notes = {}
+    for key in NOTES_KEYS:
+        value = '\n'.join(sections[key]).strip()
+        if not value:
+            die(f'{path} 的 {key} 是空的')
+        notes[key] = inline(value, False)
+    return notes
+
+
 def table_block(lines, base_dir=None):
     rows = []
     for line in lines:
@@ -269,8 +297,10 @@ def build_payload():
     method = render_file(CONTENT_DIR / '数据说明.md', about_ids)
     contact = render_file(ROOT / '联系我们.md', set())
     copyright = render_file(ROOT / '版权与使用.md', set())
+    thanks = render_file(CONTENT_DIR / '致谢.md', set())
+    notes = parse_notes(CONTENT_DIR / '页面说明.md')
     return {'hero': hero, 'about': about, 'method': method, 'contact': contact,
-            'copyright': copyright}
+            'copyright': copyright, 'thanks': thanks, 'notes': notes}
 
 
 def render_js(payload):
@@ -297,7 +327,7 @@ def main():
         ASSET_DIR.mkdir(parents=True, exist_ok=True)
     for name, src in ASSETS.items():
         shutil.copyfile(src, ASSET_DIR / name)
-    print(f"content: hero/about/method/contact/copyright 已生成；{OUT.relative_to(ROOT)}"
+    print(f"content: hero/about/method/contact/copyright/thanks/notes 已生成；{OUT.relative_to(ROOT)}"
           + (f"；assets {len(ASSETS)} 个" if ASSETS else ''))
 
 

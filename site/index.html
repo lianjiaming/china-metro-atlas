@@ -32,6 +32,7 @@
     <button class="tab active" data-view="overview">概览</button>
     <button class="tab" data-view="nets">线网</button>
     <button class="tab" data-view="lines">线路库</button>
+    <button class="tab" data-view="colors">色卡</button>
     <button class="tab" data-view="data">数据说明</button>
   </nav>
   <div class="top-tools">
@@ -72,13 +73,13 @@
     </div>
 
     <div class="stats" id="statGrid"></div>
-    <p class="caveat" id="statCaveat">统计含港澳台；里程与车站为逐条线路的简单相加：共线、贯通区段与换乘站会重复计入，因此不等于任何官方口径的“运营总里程”。</p>
+    <p class="caveat" id="statCaveat" data-note="overview-caveat"></p>
 
     <div class="section-head">
       <div>
         <p class="eyebrow">Gallery</p>
         <h2>总览</h2>
-        <p class="section-note">编组、时速、自动化、性质四个维度，基本能描述一条线在中国地铁里的位置。</p>
+        <p class="section-note" data-note="overview-charts"></p>
       </div>
     </div>
 
@@ -126,8 +127,8 @@
       <div>
         <p class="eyebrow">Networks</p>
         <h2 id="netCountTitle">线网</h2>
-        <p class="section-note">跨市线路归入同一个“线网”（如南京都市圈含宁马、宁滁、宁句）。点击任意线网筛选线路库。</p>
-        <p class="section-note">彩色条是线路性质构成：按每条线路的主性质统计，一条线只计一次；悬停可看条数和合计里程，点某一段进入线路库筛选。</p>
+        <p class="section-note" data-note="nets-intro"></p>
+        <p class="section-note" data-note="nets-kinds"></p>
       </div>
     </div>
     <div class="net-grid" id="netGrid"></div>
@@ -139,7 +140,7 @@
       <div>
         <p class="eyebrow">Database</p>
         <h2>线路库</h2>
-        <p class="section-note">点表头排序，点行看详情。筛选条件会同步到地址栏，可以直接分享给朋友。顶栏“统计范围（含港澳台 / 仅大陆）”改变统计范围；下方“省市”只筛线路库，可只选省、直接选市，或两者同时选。港澳台数据可能不完整，欢迎<a href="#/contact">纠错或补数据</a>。</p>
+        <p class="section-note" data-note="lines-intro"></p>
       </div>
     </div>
 
@@ -194,6 +195,7 @@
           <span class="count" id="lineCount"></span>
           <span class="sel-hint" id="selHint" hidden></span>
           <button class="filter-chip" id="carGroupHint" type="button" hidden></button>
+          <button class="filter-chip" id="kindMainHint" type="button" hidden></button>
           <button class="btn ghost" id="btnExport" title="导出当前筛选结果">导出 CSV</button>
           <button class="btn ghost" id="btnReset">重置</button>
         </div>
@@ -226,6 +228,18 @@
     </div>
   </section>
 
+  <!-- ================= 线路标识色 ================= -->
+  <section class="view" id="view-colors">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Colors</p>
+        <h2>线路标识色</h2>
+        <p class="section-note" data-note="colors-intro"></p>
+      </div>
+    </div>
+    <div class="color-index" id="colorIndex" aria-label="线网索引"></div>
+    <div id="colorGroups"></div>
+  </section>
 
   <!-- ================= 站点地图 ================= -->
   <section class="view" id="view-sitemap">
@@ -241,12 +255,14 @@
           <li><a href="#/overview">概览</a>：规模、结构、图表与统计口径。</li>
           <li><a href="#/nets">线网</a>：按线网浏览线路与性质构成。</li>
           <li><a href="#/lines">线路库</a>：全量表格、筛选、排序与导出。</li>
+          <li><a href="#/colors">线路色卡</a>：全部线路的标识色、色值与 PANTONE/CMYK。</li>
           <li><a href="#/data">数据说明</a>：字段、口径、来源、数据质量与待核实清单。</li>
         </ul>
         <h3>说明与使用</h3>
         <ul class="sitemap-list">
           <li><a href="#/about">关于我们</a>：项目缘起、方法与致谢。</li>
           <li><a href="#/contact">联系我们</a>：纠错、补数据与联系方式。</li>
+          <li><a href="#/thanks">致谢</a>：数据来源、同行与技术支持。</li>
           <li><a href="#/copyright">版权与使用</a>：文字、事实性数据与原创数据的授权边界。</li>
           <li><a href="https://github.com/lianjiaming/china-metro-atlas/blob/main/CHANGELOG.md" target="_blank" rel="noopener">版本历史</a>：读者版版本说明。</li>
         </ul>
@@ -266,6 +282,16 @@
         <p class="eyebrow">About Me</p>
       </div>
       <div class="prose" id="aboutProse"></div>
+    </div>
+  </section>
+
+  <!-- ================= 致谢 ================= -->
+  <section class="view" id="view-thanks">
+    <div class="page-solo">
+      <div class="page-head">
+        <p class="eyebrow">Thanks</p>
+      </div>
+      <div class="prose" id="thanksProse"></div>
     </div>
   </section>
 
@@ -314,11 +340,17 @@
 
   <!-- ================= 版权与使用 ================= -->
   <section class="view" id="view-copyright">
-    <div class="page-solo">
-      <div class="page-head">
-        <p class="eyebrow">Copyright</p>
+    <div class="data-layout">
+      <aside class="data-toc" id="copyrightToc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <nav id="copyrightTocNav"></nav>
+      </aside>
+      <div class="data-main">
+        <div class="page-head">
+          <p class="eyebrow">Copyright</p>
+        </div>
+        <div class="prose" id="copyrightProse"></div>
       </div>
-      <div class="prose" id="copyrightProse"></div>
     </div>
   </section>
 
@@ -339,8 +371,10 @@
       <a id="footContact" href="#/contact">联系我们</a>
       <a id="footCopyright" href="#/copyright">版权与使用</a>
       <a id="footSitemap" href="#/sitemap">站点地图</a>
+      <a id="footColors" href="#/colors">线路色卡</a>
+      <a id="footThanks" href="#/thanks">致谢</a>
       <span>数据截至 2026 年 12 月</span>
-      <span>最后更新 2026-12-13</span>
+      <span>最后更新 2026-12-15</span>
     </div>
   </div>
 </footer>
@@ -349,6 +383,7 @@
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="线路详情" aria-hidden="true"></aside>
 
 <script src="data.js"></script>
+<script src="colors.js"></script>
 <script src="content.js"></script>
 <script src="quotes.js"></script>
 <script src="app.js"></script>

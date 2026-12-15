@@ -26,12 +26,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, '.scratch', 'publish')
 SKIP = (
     'docs/', 'preview/', 'archive/', 'MAINTAINERS.md', 'site/CNAME',
-    # 标识色 A1 实验未定稿，暂不进入公开仓库；定稿后删除以下条目
+    # 线路标识色：源表与提取/审阅工具仍留在本地，公开子集只带生成物 site/colors.js（R051）
     'data/线路标识色',
     'archive/color-',
     'tools/extract_line_colors.py',
     'tools/build_color_workbook.py',
     'tools/render_color_chart.py',
+    'tools/test_render_color_chart.py',
     'tools/requirements-colors.txt',
 )
 

@@ -10,6 +10,13 @@
   const fullL = M.lines;
   const onlyMainland = new URLSearchParams(location.search).get('mainland') === '1';
   const L = onlyMainland ? fullL.filter(l => l.region !== '港澳台') : fullL;
+  const LINE_COLORS = window.LINE_COLORS || {};
+  const COLOR_ROWS = window.COLOR_ROWS || [];
+  function lineColorOf(l) { return LINE_COLORS[l.net + '|' + l.name] || null; }
+  // 色卡行按 slug 建一次索引：详情弹窗的「颜色」行从这里取 PANTONE/CMYK/副色。
+  // COLOR_ROWS 在上面对缺失的 colors.js 已做兜底，这里再建一层按 slug 的映射。
+  const COLOR_BY_SLUG = {};
+  COLOR_ROWS.forEach(r => { COLOR_BY_SLUG[r.slug] = r; });
   const CITY_PROVINCE = M.meta.cityProvince || {};
   const OVERSEAS_PROVINCES = new Set(['香港', '澳门', '台湾']);
   const PROVINCE_ORDER = (M.meta.provinceOrder || []).filter(p => !onlyMainland || !OVERSEAS_PROVINCES.has(p));
@@ -213,16 +220,19 @@
 
   const state = {
     view: 'overview', q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '',
-    carGroups: [], tags: [], pids: [], cities: [], makers: [], spacingMin: '', spacingMax: '', sort: 'net', dir: 1, dq: false, sec: ''
+    carGroups: [], tags: [], pids: [], cities: [], makers: [], spacingMin: '', spacingMax: '', kMain: '', sort: 'net', dir: 1, dq: false, sec: ''
   };
   // 进入线路库时先清空旧筛选，再套用本次点击带来的条件
   function emptyFilters() {
-    return { q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], cities: [], makers: [], spacingMin: '', spacingMax: '' };
+    return { q: '', nets: [], kinds: [], goas: [], speeds: [], cars: '', carGroups: [], tags: [], pids: [], cities: [], makers: [], spacingMin: '', spacingMax: '', kMain: '' };
   }
   function applyFilters(patch) {
     const p = Object.assign({}, patch);
     if ('net' in p) { p.nets = p.net ? [p.net] : []; delete p.net; }
     if ('kind' in p) { p.kinds = p.kind ? [p.kind] : []; delete p.kind; }
+    // 主标签（市区线部分）是单独维度：柱状图/线网卡按主标签统计，点击也按主标签筛；
+    // 「性质」多选仍是“含该标签”，两者不要混。
+    if ('kindMain' in p) { p.kMain = p.kindMain || ''; delete p.kindMain; }
     if ('goa' in p) { p.goas = p.goa ? [p.goa] : []; delete p.goa; }
     if ('speed' in p) { p.speeds = p.speed ? [p.speed] : []; delete p.speed; }
     if ('tag' in p) { p.tags = p.tag ? [p.tag] : []; delete p.tag; }
@@ -263,6 +273,7 @@
     if (state.nets.length) p.set('net', state.nets.join(','));
     if (state.cities.length) p.set('city', state.cities.join(','));
     if (state.kinds.length) p.set('kind', state.kinds.join(','));
+    if (state.kMain) p.set('kmain', state.kMain);
     if (state.goas.length) p.set('goa', state.goas.join(','));
     if (state.cars) p.set('cars', state.cars);
     if (state.carGroups.length) p.set('cargroup', state.carGroups.join(','));
@@ -273,7 +284,8 @@
     if (state.spacingMin !== '') p.set('smin', state.spacingMin);
     if (state.spacingMax !== '') p.set('smax', state.spacingMax);
     if (state.view === 'data' && state.dq) p.set('dq', '1');
-    if (state.view === 'data' && state.sec) p.set('sec', state.sec);
+    // 数据说明页与版权页共用 sec 深链：目录项与标题锚点各写各的路由前缀
+    if ((state.view === 'data' || state.view === 'copyright') && state.sec) p.set('sec', state.sec);
     if (state.sort !== 'net' || state.dir !== 1) { p.set('sort', state.sort); p.set('dir', state.dir); }
     const s = p.toString();
     return s ? '?' + s : '';
@@ -297,6 +309,7 @@
       state.cities = state.cities.filter(c => !OVERSEAS_PROVINCES.has(CITY_PROVINCE[c]));
     }
     state.kinds = list('kind');
+    state.kMain = p.get('kmain') || '';
     state.goas = list('goa');
     state.cars = p.get('cars') || '';
     state.carGroups = list('cargroup');
@@ -322,21 +335,27 @@
   /* ---------- 视图 ---------- */
   function setView(v, push) {
     state.view = v;
-    if (v !== 'data') {
+    if (v !== 'data' && v !== 'copyright') {
       state.dq = false;
       state.sec = '';
     }
+    if (v !== 'data') state.dq = false;
     $$('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
     $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
     window.scrollTo(0, 0);
     if (push) setHistory('pushState', null, '#/' + v + qs());
     if (v === 'lines') renderLines();
+    else if (v === 'colors') renderColors();
     if (v === 'nets') renderNets();
     if (v === 'data') {
       renderReview();
       buildDataToc();
       if (state.sec) focusSection(state.sec);
       else focusDataQuality();
+      if (!push) writeHash();
+    } else if (v === 'copyright') {
+      buildToc('#copyrightProse', '#copyrightTocNav', '#/copyright');
+      if (state.sec) focusSection(state.sec);
       if (!push) writeHash();
     }
   }
@@ -373,6 +392,13 @@
       `数据源：飞书多维表格《全国地铁数据整理》 · 数据截至 2026 年 12 月 · 本站不构成任何官方统计。`;
     const copyrightProse = $('#copyrightProse');
     if (copyrightProse) copyrightProse.innerHTML = C.copyright || '';
+    const thanksProse = $('#thanksProse');
+    if (thanksProse) thanksProse.innerHTML = C.thanks || '';
+    // 页面标题下的灰体说明：文案集中在 content/页面说明.md，这里按 data-note 填入
+    $$('[data-note]').forEach(el => {
+      const note = (C.notes || {})[el.dataset.note];
+      if (note != null) el.innerHTML = fill(note);
+    });
   }
 
   function focusDataQuality() {
@@ -391,43 +417,55 @@
     }
   }
 
-  // 数据说明页目录：只建一次；标题 id 由 build_content.py 生成。
-  let tocBuilt = false;
-  function buildDataToc() {
-    if (tocBuilt) return;
-    const nav = $('#dataTocNav');
+  // 右侧目录：数据说明页与版权页共用同一套机制，各自只建一次；标题 id 由 build_content.py 生成。
+  const tocBuilt = {};
+  function buildToc(proseSel, navSel, routePrefix, extraHtml) {
+    if (tocBuilt[navSel]) return;
+    const nav = $(navSel);
     if (!nav) return;
-    const heads = $$('#methodProse h2, #methodProse h3');
+    const heads = $$(proseSel + ' h2, ' + proseSel + ' h3');
     if (!heads.length) return;
     const links = heads.map(h => {
       const tag = h.tagName.toLowerCase();
-      return '<a class="toc-link toc-' + tag + '" href="#/data?sec=' +
+      return '<a class="toc-link toc-' + tag + '" href="' + routePrefix + '?sec=' +
         encodeURIComponent(h.id) + '">' + esc(h.textContent) + '</a>';
     });
-    links.push('<a class="toc-link toc-dq" href="#/data?dq=1" data-dq="1">数据质量与待核实</a>');
+    if (extraHtml) links.push(extraHtml);
     nav.innerHTML = links.join('');
     heads.forEach(h => {
       const a = document.createElement('a');
       a.className = 'h-anchor';
-      a.href = '#/data?sec=' + encodeURIComponent(h.id);
+      a.href = routePrefix + '?sec=' + encodeURIComponent(h.id);
       a.setAttribute('aria-label', '链接到本节：' + h.textContent);
       a.textContent = '#';
       h.appendChild(a);
     });
-    tocBuilt = true;
+    tocBuilt[navSel] = true;
   }
 
+  function buildDataToc() {
+    buildToc('#methodProse', '#dataTocNav', '#/data',
+      '<a class="toc-link toc-dq" href="#/data?dq=1" data-dq="1">数据质量与待核实</a>');
+  }
+
+  const isTocView = v => v === 'data' || v === 'copyright';
+
   function scrollToSection(sec) {
-    const el = document.getElementById(sec);
+    if (!sec) return;
+    // 两页的标题 id 各自独立：按当前视图限定查找范围，避免同名 id 串页
+    const root = state.view === 'copyright' ? $('#copyrightProse') : null;
+    const el = root
+      ? ($$('[id]', root).filter(n => n.id === sec)[0] || null)
+      : document.getElementById(sec);
     if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   function focusSection(sec) {
-    if (state.view !== 'data' || state.sec !== sec) return;
+    if (!isTocView(state.view) || state.sec !== sec) return;
     scrollToSection(sec);
     if (document.readyState !== 'complete') {
       window.addEventListener('load', () => {
-        if (state.view === 'data' && state.sec === sec) scrollToSection(sec);
+        if (isTocView(state.view) && state.sec === sec) scrollToSection(sec);
       }, { once: true });
     }
   }
@@ -656,7 +694,7 @@
     })).filter(i => i.value > 0);
     $('#chartKinds').innerHTML = hbar(items, { click: 'kind', labelWidth: 100, max: Math.max.apply(null, items.map(i => i.value)) });
     $$('#chartKinds [data-kind]').forEach(row => row.addEventListener('click', () => {
-      applyFilters({ kind: row.dataset.kind });
+      applyFilters({ kindMain: row.dataset.kind });
     }));
   }
 
@@ -947,8 +985,8 @@
             <div><b>${approxTrains(n.trains)}</b>配属（列）</div>
           </div>
         </button>
-        <div class="mix-head"><span>性质构成</span><span>${stats.length} 类</span></div>
-        <div class="mini-mix" role="group" aria-label="${esc(n.name)} 线路性质构成">${segs}</div>
+        <div class="mix-head"><span>主标签构成</span><span>${stats.length} 类</span></div>
+        <div class="mini-mix" role="group" aria-label="${esc(n.name)} 线路性质主标签构成">${segs}</div>
         <div class="net-cities">${esc(n.cities.join(' / '))}</div>
       </div>`;
     }).join('');
@@ -959,7 +997,7 @@
     $$('#netGrid .mix-seg').forEach(seg => seg.addEventListener('click', e => {
       e.stopPropagation();
       const card = seg.closest('.net-card');
-      applyFilters({ net: card.dataset.net, kind: seg.dataset.kind });
+      applyFilters({ net: card.dataset.net, kindMain: seg.dataset.kind });
     }));
   }
 
@@ -1347,6 +1385,7 @@
       if (state.nets.length && !state.nets.includes(l.net)) return false;
       if (state.cities.length && !state.cities.some(c => (l.cities || []).includes(c))) return false;
       if (state.kinds.length && !state.kinds.some(k => (l.kinds || []).includes(k))) return false;
+      if (state.kMain && l.kindMain !== state.kMain) return false;
       if (state.goas.length) {
         const hit = state.goas.some(g => g === 'NA' ? l.goaNA : l.goa === g);
         if (!hit) return false;
@@ -1367,7 +1406,7 @@
       }
       if (terms.length) {
         const hay = [l.net, l.name, l.city, l.cars, l.maker, l.kindMain, l.goa, l.pids,
-          l.note || '', l.gripe || ''].concat(l.tagsList, l.cities, l.makers).join(' ').toLowerCase();
+          l.note || '', l.gripe || ''].concat(l.tagsList, l.kinds, l.cities, l.makers).join(' ').toLowerCase();
         const compactHay = hay.replace(/\s+/g, '');
         for (let i = 0; i < terms.length; i++) {
           const t = terms[i];
@@ -1468,6 +1507,21 @@
     el.title = '当前精确编组组：' + groups.join(' / ') + '；点此清除';
   }
 
+  // 主标签筛选（来自性质分布图 / 线网卡构成段）：与「性质」多选的“含该标签”区分开
+  function syncKindMainHint() {
+    const el = $('#kindMainHint');
+    if (!el) return;
+    if (!state.kMain) {
+      el.hidden = true;
+      el.textContent = '';
+      el.title = '';
+      return;
+    }
+    el.hidden = false;
+    el.textContent = `主标签：${state.kMain} ×`;
+    el.title = '当前按主标签筛选（同时承担两种角色的线路，只算市区线部分那个标签）；点此清除';
+  }
+
   function renderLines() {
     initFilters();
     syncControls();
@@ -1485,6 +1539,7 @@
     }
     updateSpacingHint();
     syncCarGroupHint();
+    syncKindMainHint();
 
     $('#lineTableBody').innerHTML = rows.length ? rows.map(l => {
       const extra = l.kinds.length > 1 ? `<span class="badge tag">+${l.kinds.length - 1}</span>` : '';
@@ -1500,7 +1555,7 @@
         <td class="num">${l.spacing == null ? '—' : f2(l.spacing)}</td>
         <td class="num">${l.trainsShared ? '共用' + l.trainsShared + (l.trainsOwn ? '+自有' + l.trainsOwn : '') : (l.trainsText ? esc(l.trainsText) : (l.trains == null ? '—' : l.trains))}</td>
         <td><span class="badge goa${l.goa === 'GoA4' ? ' g4' : ''}">${esc(goaLabel(l))}</span></td>
-        <td><span class="badge kind" style="--c:${kindColor(l.kindMain)}">${esc(l.kindMain || '—')}</span>${extra}</td>
+        <td><span class="badge kind" style="--c:${kindColor(l.kindMain)}" title="主标签：${esc(l.kindMain || '—')}${l.kinds.length > 1 ? '；全部标签：' + esc(l.kinds.join(' / ')) : ''}">${esc(l.kindMain || '—')}</span>${extra}</td>
         <td class="feature-cell">${tagBadges(l.tagsList)}</td>
         <td>${statusBadge(l)}</td>
       </tr>`;
@@ -1535,6 +1590,47 @@
       if (arrow) arrow.textContent = active ? (state.dir > 0 ? '▲' : '▼') : '▼';
     });
     writeHash();
+  }
+
+  /* ---------- 线路色卡 ---------- */
+  function renderColors() {
+    const indexEl = $('#colorIndex');
+    const groupsEl = $('#colorGroups');
+    if (!indexEl || !groupsEl) return;
+    const visible = new Set(L.map(l => l.slug));
+    const rows = COLOR_ROWS.filter(r => visible.has(r.slug));
+    if (!rows.length) {
+      indexEl.innerHTML = '';
+      groupsEl.innerHTML = '<p class="color-empty">颜色数据尚未生成（运行 python build.py）。</p>';
+      return;
+    }
+    const groups = [];
+    const seen = {};
+    rows.forEach(r => {
+      if (!seen[r.net]) {
+        seen[r.net] = { net: r.net, rows: [] };
+        groups.push(seen[r.net]);
+      }
+      seen[r.net].rows.push(r);
+    });
+    indexEl.innerHTML = groups.map(g =>
+      `<button class="color-index-item" type="button" data-net="${esc(g.net)}">${esc(g.net)}<em>${g.rows.length}</em></button>`
+    ).join('');
+    groupsEl.innerHTML = groups.map((g, i) => `<section class="color-group" id="color-net-${i + 1}">
+      <h3>${esc(g.net)} <em>${g.rows.length} 条</em></h3>
+      <div class="color-grid">${g.rows.map(r => {
+        const alt = r.alt ? `<i class="swatch" style="--c:${esc(r.alt)}"></i>` : '';
+        const flag = r.conf === '中' ? '<span class="color-flag">*</span>' : '';
+        const pantone = (r.pantone || '').replace(/^PANTONE\s+/i, '');
+        // 来源字段对外已统一为「——」：为「—」/空时整段省略，不在提示里留「来源 ——」
+        const src = String(r.src || '').trim();
+        const showSrc = !!src && src.replace(/[—\-]/g, '') !== '';
+        const title = ['标识色 ' + r.hex, 'PANTONE ' + (pantone || '—'), 'CMYK ' + (r.cmyk || '—')]
+          .concat(showSrc ? ['来源 ' + src] : [])
+          .concat(['置信度 ' + (r.conf || '—')]).join('；');
+        return `<button class="color-item" type="button" data-slug="${esc(r.slug)}" title="${esc(title)}"><i class="swatch" style="--c:${esc(r.hex)}"></i>${alt}<b>${esc(r.name)}</b>${flag}<em>${esc(r.hex)}</em></button>`;
+      }).join('')}</div>
+    </section>`).join('');
   }
 
   /* ---------- 待核实 ---------- */
@@ -1577,6 +1673,18 @@
   }
 
   /* ---------- 详情抽屉 ---------- */
+  // 详情弹窗的「颜色」行：色块 + 色号 + PANTONE/CMYK；有副色时再接一个副色块。
+  // 取不到色卡数据（colors.js 未加载 / 该线路缺行）时显示「待补」，不做任何猜测。
+  function colorRowHtml(l) {
+    const r = COLOR_BY_SLUG[l.slug];
+    if (!r || !r.hex) return '待补';
+    const pantone = String(r.pantone || '').replace(/^PANTONE\s+/i, '').trim();
+    let html = `<i class="swatch" style="--c:${esc(r.hex)}"></i> ${esc(r.hex)}`
+      + ` · PANTONE ${esc(pantone || '—')} · CMYK ${esc(r.cmyk || '—')}`;
+    if (r.alt) html += ` · 副色 <i class="swatch" style="--c:${esc(r.alt)}"></i> ${esc(r.alt)}`;
+    return html;
+  }
+
   function drawerFocusables() {
     return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', $('#drawer'))
       .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
@@ -1625,10 +1733,18 @@
         : (ownTrains ? '自有 ' + fmt(ownTrains) + ' ' : fmt(l.trains)));
 
     const tagBadges = l.tagsList.map(t => `<span class="badge tag">${esc(t)}</span>`).join('');
-    const kindBadges = l.kinds.map(k => `<span class="badge kind" style="--c:${kindColor(k)}">${esc(k)}</span>`).join('');
+    // 主标签（市区线部分）排在第一个，其余角色跟在后面，避免「第一个标签就是主标签」的误读
+    const kindOrdered = [l.kindMain].concat((l.kinds || []).filter(k => k !== l.kindMain));
+    const kindBadges = kindOrdered.filter(Boolean)
+      .map(k => `<span class="badge kind" style="--c:${kindColor(k)}">${esc(k)}</span>`).join('');
+
+    const lc = lineColorOf(l);
+    const headStyle = lc && lc.hex
+      ? `--c:${lc.hex}` + (lc.bg ? ';--c-bg:' + lc.bg : '')
+      : `--c:${kindColor(l.kindMain)}`;
 
     $('#drawer').innerHTML = `
-      <div class="drawer-head" style="--c:${kindColor(l.kindMain)}">
+      <div class="drawer-head" style="${headStyle}">
         <button class="drawer-close" id="drawerClose" aria-label="关闭">×</button>
         <div class="drawer-net">${esc(l.net)}</div>
         <div class="drawer-title">${esc(l.name)}</div>
@@ -1655,8 +1771,9 @@
           ${sharedTrains ? `<dt>配属口径</dt><dd>${ownTrains ? `参与市区线共用 ${sharedTrains} 列，单线不重复计；另有 ${ownTrains} 列${l.trainsOwnType ? ' ' + esc(l.trainsOwnType) + ' 常态专用（可车务调动）' : ' 常态专用（可车务调动）'}` : `与${esc(sharedWith)}共用 ${sharedTrains} 列，单线不重复计`}</dd>` : ''}
           <dt>制造商</dt><dd>${esc(l.maker || '—')}</dd>
           <dt>PIDS</dt><dd>${esc(l.pids || '—')}</dd>
-          <dt>性质</dt><dd>${esc(l.kindRaw || '—')}</dd>
+          <dt>性质</dt><dd>${esc(l.kindRaw || '—')}${l.kinds.length > 1 ? `<span class="kind-main-hint">主标签：${esc(l.kindMain)}</span>` : ''}</dd>
           <dt>特点</dt><dd>${esc(l.tagsRaw || '—')}</dd>
+          <dt>颜色</dt><dd>${colorRowHtml(l)}</dd>
         </dl>
 
         ${l.note ? `<div class="drawer-section"><h4>备考</h4><div class="quote">${esc(l.note)}</div></div>` : ''}
@@ -1730,32 +1847,60 @@
 
   /* ---------- 事件 ---------- */
   function bind() {
-    $$('.tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));
+    // 页签/跳转按钮是页面级导航：先清掉上一页的 sec/dq，避免把 #/data?sec= 带进版权页
+    $$('.tab').forEach(b => b.addEventListener('click', () => {
+      state.sec = '';
+      state.dq = false;
+      setView(b.dataset.view, true);
+    }));
     $$('[data-goto]').forEach(b => b.addEventListener('click', e => {
       e.preventDefault();
+      state.sec = '';
+      state.dq = false;
       setView(b.dataset.goto, true);
     }));
 
-    // 数据说明页目录 / 标题锚点：站内跳转，不整页刷新
-    $('#view-data').addEventListener('click', e => {
-      const a = e.target.closest ? e.target.closest('a.toc-link, a.h-anchor') : null;
-      if (!a) return;
-      if (a.dataset.dq) {
+    // 线路色卡：线网索引滚动到分组，点线路打开详情
+    const colorIndexEl = $('#colorIndex');
+    if (colorIndexEl) colorIndexEl.addEventListener('click', e => {
+      const btn = e.target.closest ? e.target.closest('.color-index-item') : null;
+      if (!btn) return;
+      const idx = $$('.color-index-item', colorIndexEl).indexOf(btn);
+      const group = $$('#colorGroups .color-group')[idx];
+      if (group) group.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    const colorGroupsEl = $('#colorGroups');
+    if (colorGroupsEl) colorGroupsEl.addEventListener('click', e => {
+      const item = e.target.closest ? e.target.closest('.color-item') : null;
+      if (item) showLine(item.dataset.slug);
+    });
+
+    // 数据说明页 / 版权页目录与标题锚点：站内跳转，不整页刷新（两页各一套路由前缀）
+    [['#view-data', '#/data'], ['#view-copyright', '#/copyright']].forEach(pair => {
+      const viewEl = $(pair[0]);
+      if (!viewEl) return;
+      const prefix = pair[1];
+      viewEl.addEventListener('click', e => {
+        const a = e.target.closest ? e.target.closest('a.toc-link, a.h-anchor') : null;
+        if (!a) return;
+        if (a.dataset.dq) {
+          e.preventDefault();
+          state.sec = '';
+          state.dq = true;
+          setHistory('pushState', null, '#/data' + qs());
+          focusDataQuality();
+          return;
+        }
+        const href = a.getAttribute('href') || '';
+        if (href.indexOf(prefix + '?sec=') !== 0) return;
         e.preventDefault();
-        state.sec = '';
-        state.dq = true;
-        setHistory('pushState', null, '#/data' + qs());
-        focusDataQuality();
-        return;
-      }
-      const href = a.getAttribute('href') || '';
-      if (href.indexOf('#/data?sec=') !== 0) return;
-      e.preventDefault();
-      const sec = decodeURIComponent(href.replace('#/data?sec=', ''));
-      state.sec = sec;
-      state.dq = false;
-      setHistory('pushState', null, '#/data' + qs());
-      scrollToSection(sec);
+        const sec = decodeURIComponent(href.slice((prefix + '?sec=').length));
+        state.sec = sec;
+        if (prefix === '#/data') state.dq = false;
+        setHistory('pushState', null, prefix + qs());
+        if (isTocView(state.view) && state.view !== 'data') focusSection(sec);
+        else scrollToSection(sec);
+      });
     });
 
     let t;
@@ -1803,6 +1948,12 @@
 
     $('#carGroupHint').addEventListener('click', () => {
       state.carGroups = [];
+      renderLines();
+      setHistory('replaceState', null, '#/lines' + qs());
+    });
+
+    $('#kindMainHint').addEventListener('click', () => {
+      state.kMain = '';
       renderLines();
       setHistory('replaceState', null, '#/lines' + qs());
     });
@@ -1891,7 +2042,12 @@
           if (state.sec) focusSection(state.sec);
           else focusDataQuality();
         }
+        else if (state.view === 'copyright') {
+          buildToc('#copyrightProse', '#copyrightTocNav', '#/copyright');
+          if (state.sec) focusSection(state.sec);
+        }
         else if (state.view === 'nets') renderNets();
+        else if (state.view === 'colors') renderColors();
       }
     });
   }
@@ -1951,8 +2107,8 @@
       t.eq('线路数与 meta.total 一致', L.length, meta.total);
       t.ok('slug 格式统一', L.every(l => /^[a-z]{3}-\d{3}$/.test(l.slug)));
       t.eq('slug 唯一', new Set(L.map(l => l.slug)).size, L.length);
-      t.ok('content.js 五块齐全', !!window.CONTENT && !!window.CONTENT.hero
-        && ['about', 'method', 'contact', 'copyright'].every(k => (window.CONTENT[k] || '').length > 0));
+      t.ok('content.js 各块齐全', !!window.CONTENT && !!window.CONTENT.hero
+        && ['about', 'method', 'contact', 'copyright', 'thanks'].every(k => (window.CONTENT[k] || '').length > 0));
       t.ok('关于我们已渲染', !!$('#aboutProse h2') && $('#aboutProse').textContent.includes('关于我们'));
       t.ok('联系页已渲染', !!$('#contactProse h2') && $('#contactProse').textContent.includes('联系我们'));
       t.ok('数据说明已渲染', $$('#methodProse h3').length >= 6
@@ -2023,7 +2179,29 @@
       const segNet = firstCard.dataset.net;
       const segKind = firstSeg.dataset.kind;
       firstSeg.click();
-      t.ok('点构成段筛线网+性质', state.nets.includes(segNet) && state.kinds.includes(segKind));
+      t.ok('点构成段按主标签筛', state.nets.includes(segNet) && state.kMain === segKind);
+      t.eq('主标签筛选条数=构成段计数', currentRows().length,
+        L.filter(l => l.net === segNet && l.kindMain === segKind).length);
+      t.ok('主标签筛后每行都命中主标签', $$('#lineTableBody tr[data-slug]').length > 0
+        && currentRows().every(l => l.kindMain === segKind));
+      t.ok('主标签 chip 可见且可清除', !!$('#kindMainHint') && !$('#kindMainHint').hidden
+        && $('#kindMainHint').textContent.includes(segKind));
+      $('#kindMainHint').click();
+      t.ok('清除主标签后只剩线网筛选', state.kMain === ''
+        && currentRows().length === L.filter(l => l.net === segNet).length);
+      // 多标签线路：主标签只有一个，但「性质」多选按“含该标签”仍能命中
+      state.nets = [];
+      state.kinds = [];
+      state.kMain = '';
+      const multiKind = L.find(l => (l.kinds || []).length > 1 && l.kindMain !== l.kinds[0]);
+      if (multiKind) {
+        state.kinds = [multiKind.kinds[0]];
+        t.ok('性质多选按含标签命中', currentRows().some(l => l.slug === multiKind.slug));
+        state.kinds = [];
+        state.kMain = multiKind.kinds[0];
+        t.ok('主标签筛选排除非主标签线路', !currentRows().some(l => l.slug === multiKind.slug));
+        state.kMain = '';
+      }
 
       /* 线路库：表格、筛选、规则 */
       t.group('线路库');
@@ -2140,6 +2318,52 @@
       hideLine(false);
       t.ok('关闭后焦点不在弹窗内', !$('#drawer').contains(document.activeElement));
 
+      /* 线路色卡 */
+      t.group('色卡');
+      setView('colors', false);
+      t.eq('色卡条目数等于线路数', $$('#colorGroups .color-item').length, L.length);
+      t.ok('色卡索引按钮不竖排', $('#colorIndex .color-index-item')
+        && getComputedStyle($('#colorIndex .color-index-item')).whiteSpace === 'nowrap'
+        && $('#colorIndex .color-index-item').getBoundingClientRect().height < 60);
+      t.ok('色卡每条线路都有色块', $$('#colorGroups .color-item').every(it => {
+        const sw = it.querySelector('.swatch');
+        return !!sw && sw.style.getPropertyValue('--c').trim().length > 0;
+      }));
+      const firstColor = $('#colorGroups .color-item');
+      if (firstColor) {
+        const colorLine = L.find(x => x.slug === firstColor.dataset.slug);
+        const colorDef = colorLine && lineColorOf(colorLine);
+        firstColor.click();
+        t.eq('色卡点条目打开详情', ($('#drawer .drawer-title') || {}).textContent, colorLine && colorLine.name);
+        const headEl = $('#drawer .drawer-head');
+        const probe = document.createElement('i');
+        probe.style.color = (colorDef && colorDef.hex) || '';
+        document.body.appendChild(probe);
+        const hexRgb = getComputedStyle(probe).color;
+        probe.remove();
+        t.ok('详情抬头用线路标识色', !!colorDef && !!headEl
+          && getComputedStyle(headEl).borderTopColor === hexRgb);
+        // R055：详情单独列「颜色」行（色块 + 色号 + PANTONE/CMYK），不写「待补」以外的猜测
+        const cDt = $$('#drawer .dl dt').filter(dt => dt.textContent.trim() === '颜色')[0] || null;
+        const cDd = cDt ? cDt.nextElementSibling : null;
+        t.ok('详情有颜色行', !!cDt && !!cDd);
+        const cSw = cDd ? cDd.querySelector('.swatch') : null;
+        t.ok('颜色行有色块与色值', !!cSw && cSw.style.getPropertyValue('--c').trim().length > 0
+          && !!cDd && /#[0-9A-Fa-f]{6}/.test(cDd.textContent)
+          && cDd.textContent.includes('PANTONE') && cDd.textContent.includes('CMYK'),
+          cDd ? cDd.textContent.trim() : '没有 dd');
+        const cSwR = cSw ? cSw.getBoundingClientRect() : { width: 0, height: 0 };
+        t.ok('颜色行色块有实际尺寸', cSwR.width >= 30 && cSwR.height >= 10,
+          Math.round(cSwR.width) + '×' + Math.round(cSwR.height));
+        hideLine(false);
+      } else {
+        t.ok('色卡点条目打开详情', false, '没有色卡条目');
+        t.ok('详情抬头用线路标识色', false, '没有色卡条目');
+      }
+      t.ok('线路表没有颜色列', $$('#lineTable thead th').length === 13 && !$('#lineTableBody .swatch'));
+      t.ok('站点地图有色卡入口', $$('#view-sitemap a').some(a => a.getAttribute('href') === '#/colors'));
+      setView('lines', false);
+
       /* 数据说明页：数据质量、目录、锚点 */
       t.group('数据说明页');
       state.dq = true;
@@ -2170,6 +2394,12 @@
       t.group('关于我们页');
       setView('about', true);
       t.ok('关于我们页渲染', !!$('#aboutProse h2') && $('#aboutProse').textContent.includes('关于我们'));
+      t.ok('致谢页渲染', !!$('#thanksProse h3') && $$('#thanksProse h3').length >= 4
+        && $('#thanksProse').textContent.includes('致谢'));
+      t.ok('页面说明文案已填入', $$('[data-note]').length >= 6
+        && $$('[data-note]').every(el => el.textContent.trim().length > 0));
+      t.ok('页面说明里的链接可点', !!$('[data-note="lines-intro"] a[href="#/contact"]')
+        && !$('[data-note="lines-intro"]').textContent.includes('<a '));
       t.ok('关于我们页没有目录', !$('#view-about #dataToc'));
       const solo = $('#view-about .page-solo');
       t.ok('关于我们页为单栏', !!solo && getComputedStyle(solo).maxWidth !== 'none');
@@ -2178,6 +2408,28 @@
       t.group('版权页');
       t.ok('版权页渲染', !!$('#copyrightProse h2')
         && $('#copyrightProse').textContent.includes('CC BY-NC-SA 4.0'));
+      // R055：版权页照数据说明页的机制加右侧目录（条目全部由 h2/h3 生成）
+      setView('copyright', true);
+      t.ok('版权页有右侧目录', !!$('#view-copyright #copyrightToc'));
+      const crHeads = $$('#copyrightProse h2, #copyrightProse h3');
+      const crLinks = $$('#copyrightTocNav a');
+      t.ok('版权页目录项与标题一一对应',
+        crLinks.length === crHeads.length && crHeads.length >= 6,
+        crLinks.length + ' 链接 / ' + crHeads.length + ' 标题');
+      t.ok('版权页标题都有 id', crHeads.every(h => !!h.id));
+      if (crLinks.length) {
+        const crTarget = decodeURIComponent(
+          crLinks[0].getAttribute('href').replace('#/copyright?sec=', ''));
+        crLinks[0].click();
+        t.ok('版权页点目录写入 sec', location.hash.indexOf('#/copyright?sec=') === 0
+          && state.sec === crTarget, '地址 ' + location.hash + ' / sec ' + state.sec);
+        const crRect = document.getElementById(crTarget).getBoundingClientRect();
+        t.ok('版权页目标标题进入视口', crRect.top >= -10 && crRect.top < innerHeight / 2,
+          'top ' + Math.round(crRect.top));
+      } else {
+        t.ok('版权页点目录写入 sec', false, '没有目录项');
+        t.ok('版权页目标标题进入视口', false, '没有目录项');
+      }
 
       /* 数据版本：只报告，不判失败 */
       const base = M.baseline;
@@ -2200,7 +2452,7 @@
     }
     const box = document.createElement('div');
     box.id = 'selftest';
-    box.style.cssText = 'position:fixed;left:8px;top:8px;z-index:9999;background:#000;color:#0f0;font:12px monospace;padding:8px;white-space:pre;border:1px solid #0f0;max-width:92vw;max-height:80vh;overflow:auto';
+    box.style.cssText = 'position:fixed;left:8px;top:8px;z-index:9999;background:black;color:lime;font:12px monospace;padding:8px;white-space:pre;border:1px solid lime;max-width:92vw;max-height:80vh;overflow:auto';
     box.textContent = log.join('\n') + '\n\n' + pass + ' 项通过 · ' + fail + ' 项失败 · '
       + groups + ' 组 · ' + Math.round(performance.now() - tStart) + 'ms';
     document.body.appendChild(box);

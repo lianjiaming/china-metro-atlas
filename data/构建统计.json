@@ -5,9 +5,9 @@
   "total": 365,
   "netCount": 48,
   "cityCount": 61,
-  "length": 12984.0,
-  "stations": 7984,
-  "trains": 14629,
+  "length": 12992.3,
+  "stations": 7990,
+  "trains": 14638,
   "netSharedTrains": {
    "金华": 50,
    "台北都会区": 62,
@@ -119,9 +119,9 @@
   "confA": 348,
   "confB": 17,
   "confC": 0,
-  "verified": 54,
-  "verifiedFlags": 20,
-  "fixups": 34,
+  "verified": 56,
+  "verifiedFlags": 22,
+  "fixups": 43,
   "missing": {
    "miss_goa": 9,
    "miss_maker": 2

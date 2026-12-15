@@ -160,7 +160,7 @@ def mode_for(paths):
     return "other"
 
 
-def inspect_static(html, js):
+def inspect_static(html, js, expected_version=None):
     """Pure-ish static checks over index.html/app.js; returns error strings."""
     errors = []
     ids = re.findall(r'\bid="([^"]+)"', html)
@@ -187,7 +187,24 @@ def inspect_static(html, js):
         errors.append("app.js 缺少 applySiteLinks")
     if 'name="gui-token"' not in html:
         errors.append("缺少 meta gui-token")
+    if expected_version and html.count(expected_version) < 2:
+        errors.append(
+            f"界面版本号没跟上 CHANGELOG：期望「{expected_version}」在 <title> 与页头各出现一次"
+            "（G006 起 v0.5/G005 就是这样漂移的）")
     return errors
+
+
+def latest_version_token():
+    """从 CHANGELOG 第一条 `## G006 / 日期 / v0.6` 取「v0.6（G006）」。"""
+    path = ROOT / "tools" / "gui" / "CHANGELOG.md"
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"##\s+(G\d+)\s*/.*?/\s*(v[\d.]+)", line)
+            if m:
+                return f"{m.group(2)}（{m.group(1)}）"
+    except OSError:
+        return None
+    return None
 
 
 def find_node():
@@ -209,7 +226,7 @@ def _static_checks():
         js = app.read_text(encoding="utf-8")
     except OSError as e:
         return [_check("静态检查", False, str(e))]
-    errors = inspect_static(html, js)
+    errors = inspect_static(html, js, latest_version_token())
     checks.append(_check("静态检查", not errors, "\n".join(errors), 0))
 
     node, env = find_node()

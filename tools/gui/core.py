@@ -74,6 +74,9 @@ GENERATED_PATHS = [
     # R043 起 build.py 也生成 sitemap；漏掉它会让 GUI 每次构建后留下未提交的
     # site/sitemap.xml（测试断言 git status 干净时暴露），sitemap 的 lastmod 也会停在旧日期。
     "site/sitemap.xml",
+    # R051 起 build.py 也生成 site/colors.js（线路标识色）；同 R043 sitemap 的坑：
+    # 不加会让 GUI 每次构建后留下未提交的 site/colors.js 改动。
+    "site/colors.js",
 ]
 STRUCTURAL_PATHS = {OVERLAY_REL, FIXUPS_REL, VERIFY_REL, OPLOG_REL, RENAME_REL,
                     MAPPING_REL, AUDIT_REL, LEDGER_REL, BASELINE_REL}
