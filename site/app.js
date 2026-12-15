@@ -2400,6 +2400,11 @@
         && $$('[data-note]').every(el => el.textContent.trim().length > 0));
       t.ok('页面说明里的链接可点', !!$('[data-note="lines-intro"] a[href="#/contact"]')
         && !$('[data-note="lines-intro"]').textContent.includes('<a '));
+      // R058：灰体说明与首页导语不使用窄 max-width 硬截断（曾在 660/560 处折出孤行）
+      t.ok('页面说明不被硬限宽', $$('.section-note[data-note]').length >= 5
+        && $$('.section-note[data-note]').every(el => getComputedStyle(el).maxWidth === 'none'));
+      t.ok('首页导语不被硬限宽', !!$('.hero .lede')
+        && getComputedStyle($('.hero .lede')).maxWidth === 'none');
       t.ok('关于我们页没有目录', !$('#view-about #dataToc'));
       const solo = $('#view-about .page-solo');
       t.ok('关于我们页为单栏', !!solo && getComputedStyle(solo).maxWidth !== 'none');

@@ -186,6 +186,10 @@ def main():
     check('详情颜色行已接入', 'COLOR_BY_SLUG' in app_js and '颜色</dt>' in app_js)
     check('对外不出现 PDF 海报', 'PDF 海报' not in html and 'PDF 海报' not in app_js
           and 'PDF 海报' not in (colors_js.read_text(encoding='utf-8') if colors_js.exists() else ''))
+    # R058：灰体说明 / 首页导语不得用窄 max-width 硬截断（R029 的 660/560 曾在长句中间折出孤行）
+    check('说明与导语不限宽',
+          not re.search(r'\.section-note\s*\{[^}]*max-width', css)
+          and not re.search(r'\.hero \.lede\s*\{[^}]*max-width', css))
 
     check('站点地图页存在', 'id="view-sitemap"' in html and 'href="#/sitemap"' in html)
     sitemap = SITE / 'sitemap.xml'
