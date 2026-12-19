@@ -1,14 +1,14 @@
 {
- "saved": "2026-12-14",
+ "saved": "2026-12-19",
  "total": 365,
  "netCount": 48,
  "cityCount": 61,
- "length": 12992.3,
- "stations": 7990,
- "trains": 14638,
- "goa4": 69,
+ "length": 12979.1,
+ "stations": 8031,
+ "trains": 14552,
+ "goa4": 72,
  "review1": 0,
  "review2": 9,
- "confA": 348,
- "confB": 17
+ "confA": 347,
+ "confB": 18
 }

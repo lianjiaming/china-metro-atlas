@@ -2400,6 +2400,7 @@
         && $$('[data-note]').every(el => el.textContent.trim().length > 0));
       t.ok('页面说明里的链接可点', !!$('[data-note="lines-intro"] a[href="#/contact"]')
         && !$('[data-note="lines-intro"]').textContent.includes('<a '));
+      t.ok('页面说明含数据说明链接', !!$('[data-note="nets-kinds"] a[href^="#/data"]'));
       // R058：灰体说明与首页导语不使用窄 max-width 硬截断（曾在 660/560 处折出孤行）
       t.ok('页面说明不被硬限宽', $$('.section-note[data-note]').length >= 5
         && $$('.section-note[data-note]').every(el => getComputedStyle(el).maxWidth === 'none'));

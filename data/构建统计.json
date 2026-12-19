@@ -5,16 +5,19 @@
   "total": 365,
   "netCount": 48,
   "cityCount": 61,
-  "length": 12992.3,
-  "stations": 7990,
-  "trains": 14638,
+  "length": 12979.1,
+  "stations": 8031,
+  "trains": 14552,
   "netSharedTrains": {
    "金华": 50,
    "台北都会区": 62,
    "高雄": 42,
    "港铁": 93,
    "澳门": 55,
-   "杭州都市圈": 45
+   "杭州都市圈": 45,
+   "昆明": 46,
+   "大连": 20,
+   "乌鲁木齐": 27
   },
   "provinceOrder": [
    "北京",
@@ -111,17 +114,17 @@
    "台中": "台湾",
    "高雄": "台湾"
   },
-  "goa4": 69,
+  "goa4": 72,
   "goa3": 17,
   "goaNA": 1,
   "review1": 0,
   "review2": 9,
-  "confA": 348,
-  "confB": 17,
+  "confA": 347,
+  "confB": 18,
   "confC": 0,
   "verified": 56,
   "verifiedFlags": 22,
-  "fixups": 43,
+  "fixups": 107,
   "missing": {
    "miss_goa": 9,
    "miss_maker": 2
