@@ -34,10 +34,15 @@ SKIP = (
     'tools/render_color_chart.py',
     'tools/test_render_color_chart.py',
     'tools/requirements-colors.txt',
-    # 内部校对体系（2026-12-19 作者确认）：v1.3.2 暂不公开，等 v1.4.0 再定
+    # 内部校对/旧 QA：公开来源页走生成物 site/sources.js，原始表不公开
     'data/数据校对.csv',
     'data/校对来源.csv',
+    'data/待核实清单.csv',
+    'data/核对记录.csv',
+    'data/校对队列.csv',
+    'data/archive/',
     'tools/verify_pilot.py',
+    'tools/migrate_verify_v2.py',
 )
 
 # push 输出里的错误分类。顺序重要：认证/拒绝优先，避免被当成网络抖动重试。

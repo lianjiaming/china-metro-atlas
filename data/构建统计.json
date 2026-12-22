@@ -114,21 +114,9 @@
    "台中": "台湾",
    "高雄": "台湾"
   },
-  "goa4": 72,
+  "goa4": 73,
   "goa3": 17,
   "goaNA": 1,
-  "review1": 0,
-  "review2": 9,
-  "confA": 347,
-  "confB": 18,
-  "confC": 0,
-  "verified": 56,
-  "verifiedFlags": 22,
-  "fixups": 107,
-  "missing": {
-   "miss_goa": 9,
-   "miss_maker": 2
-  }
- },
- "review": 9
+  "fixups": 109
+ }
 }

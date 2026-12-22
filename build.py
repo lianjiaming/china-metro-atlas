@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""清洗飞书导出的 CSV，生成站点数据、清洗版 CSV 与待核实清单。
+"""清洗飞书导出的 CSV，生成站点数据、清洗版 CSV 与校对队列。
 
 用法：
   python build.py                     正常构建
@@ -8,15 +8,19 @@
 import pandas as pd, re, json, os, datetime, sys
 from collections import Counter
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+from citation import DATE_RE, gbt_citation, load_config, normalize_doc_type  # noqa: E402
+
 SRC = '全国地铁数据整理_数据表_表格.csv'
 OUT_DIR = 'site'
 DL_DIR = os.path.join(OUT_DIR, 'download')
 DATA_DIR = 'data'
 BASELINE_SRC = os.path.join(DATA_DIR, '数据基线.json')
-BASELINE_KEYS = ('total', 'netCount', 'cityCount', 'length', 'stations', 'trains',
-                 'goa4', 'review1', 'review2', 'confA', 'confB')
+BASELINE_KEYS = ('total', 'netCount', 'cityCount', 'length', 'stations', 'trains', 'goa4')
 ID_MAP_SRC = os.path.join(DATA_DIR, '线路映射_DRAFT.csv')
-VERIFY_SRC = os.path.join(DATA_DIR, '核对记录.csv')
+VERIFY2_SRC = os.path.join(DATA_DIR, '数据校对.csv')
+SOURCES_SRC = os.path.join(DATA_DIR, '校对来源.csv')
+DOC_TYPE_CFG_SRC = os.path.join(DATA_DIR, '文献类型映射.json')
 FIXUP_SRC = os.path.join(DATA_DIR, '手工修订.csv')
 OVERLAY_SRC = os.path.join(DATA_DIR, '新增线路.csv')
 RENAME_SRC = os.path.join(DATA_DIR, '线路改名.csv')
@@ -54,35 +58,6 @@ def write_baseline(meta):
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write('\n')
     return data
-
-
-def read_verify(path):
-    """人工核对记录：规则命中但已用外部来源核实过的条目。
-
-    列：所属线网, 线路, 规则代码, 结论, 说明, 来源标题, 来源URL, 核对日期
-    匹配到 (线网, 线路) + 规则代码后，该条命中不再计入“待核实”，
-    但数据本身不改（缺失仍是缺失），完整度等级也不动。
-    """
-    if not os.path.exists(path):
-        return {}
-    vdf = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
-    recs = {}
-    for _, r in vdf.iterrows():
-        net, name = r['所属线网'].strip(), r['线路'].strip()
-        if not net or not name:
-            continue
-        recs.setdefault((net, name), []).append({
-            'c': r['规则代码'].strip(), 'r': r['结论'].strip(),
-            't': r['说明'].strip(), 's': r['来源标题'].strip(),
-            'u': r['来源URL'].strip(), 'd': r['核对日期'].strip(),
-            'u2': r.get('佐证URL', '').strip(),
-        })
-    return recs
-
-
-VERIFY = read_verify(VERIFY_SRC)
-# 这些结论表示“数值已核实无误”，命中可以从待核实清单里撤下
-SUPPRESS = {'已核实', '口径说明'}
 
 
 def read_net_shared(path):
@@ -490,6 +465,180 @@ RENAME_MAP = read_rename_map(RENAME_SRC)
 check_rename_keys(df, ID_MAP, RENAME_MAP)
 COLORS = read_line_colors(COLORS_SRC)
 
+# ---------- 校对来源 / 字段级来源（R063） ----------
+SOURCE_GRADES = ('A', 'B', 'C', 'D')
+SOURCE_GRADE_RANK = {g: i for i, g in enumerate(SOURCE_GRADES)}
+VERIFY_FIELD_ORDER = ('运营里程', '车站数', '编组', '最高运营时速', 'GoA', '配属列车数')
+VERIFY_VERDICTS = {'通过', '待确认', '无法判定', '长度超1km', '车站不一致', '时速疑似错误',
+                   '时速偏高错误', 'GoA4少写', '编组不一致', '说明', '不适用'}
+VERIFY_MANUAL = {'', '✓', '✗', '?'}
+VERIFY_GRADE_OVERRIDE = {'', 'A', 'B', 'C', 'D', '—'}
+VERIFY_ID_SPLIT = re.compile(r'[,，]')
+
+
+def read_sources(path):
+    """读取 data/校对来源.csv（v2）：线路信源等级与公开来源页的唯一来源表。
+
+    R076 起含责任者/发布者/文献类型/发布日期；引用文本由 gbt_citation 生成，不落表。
+    """
+    if not os.path.exists(path):
+        raise SystemExit(f'缺少校对来源表：{path}')
+    sdf = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    need = {'来源ID', '城市', '责任者', '发布者', '标题', '文献类型', '发布日期',
+            '访问日期', 'URL', '来源类别', '信源等级', '摘要', '备注'}
+    missing_cols = need - set(sdf.columns)
+    if missing_cols:
+        raise SystemExit(f'校对来源表缺列：{sorted(missing_cols)}')
+    cfg = load_config(DOC_TYPE_CFG_SRC)
+    rows, by_id, errors = [], {}, []
+    for lineno, (_, r) in enumerate(sdf.iterrows(), start=2):
+        sid = r['来源ID'].strip()
+        if not sid:
+            errors.append('校对来源表有空的来源ID')
+            continue
+        if sid in by_id:
+            errors.append(f'校对来源表来源ID重复：{sid}')
+            continue
+        try:
+            doc_type = normalize_doc_type(r['文献类型'].strip(), cfg)
+        except ValueError as e:
+            errors.append(f'校对来源表第 {lineno} 行（{sid}）{e}')
+            continue
+        publish_date = r['发布日期'].strip()
+        if publish_date and not DATE_RE.fullmatch(publish_date):
+            errors.append(f'校对来源表第 {lineno} 行（{sid}）发布日期格式不合法：{publish_date}')
+        rec = {
+            'id': sid,
+            'title': r['标题'].strip(),
+            'url': r['URL'].strip(),
+            'grade': r['信源等级'].strip(),
+            'category': r['来源类别'].strip(),
+            'cities': split(r['城市']),
+            'accessDate': r['访问日期'].strip(),
+            'author': r['责任者'].strip(),
+            'publisher': r['发布者'].strip(),
+            'docType': doc_type,
+            'publishDate': publish_date,
+            'used': False,
+        }
+        rec['citation'] = gbt_citation(rec, cfg)
+        rows.append(rec)
+        by_id[sid] = rec
+    if errors:
+        raise SystemExit('校对来源表校验失败：\n' + '\n'.join(errors))
+    return rows, by_id
+
+
+def split_id_list(raw):
+    """来源ID/参考来源ID：中英文逗号拆分、去空白、去重（保留顺序）。"""
+    out = []
+    for part in VERIFY_ID_SPLIT.split(str(raw or '')):
+        sid = part.strip()
+        if sid and sid not in out:
+            out.append(sid)
+    return out
+
+
+def attach_sources(frame, path, sources_by_id):
+    """把 data/数据校对.csv 挂到线路上，生成 sourceGrade / sources / sourceFields。
+
+    匹配键为 (所属线网, 线路名称)；对改名的线路回退到 sourceName / 曾用名。
+    每条线路的来源按字段顺序（运营里程→车站数→编组→最高运营时速→GoA→配属列车数）、
+    同字段内主来源优先、全局去重。
+    """
+    if not os.path.exists(path):
+        raise SystemExit(f'缺少数据校对表：{path}')
+    vdf = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+    need = {'所属线网', '线路', '字段', '校对时值', '来源值', '改后值', '差值', '判定',
+            '人工校对', '数据等级', '来源ID', '参考来源ID', '口径说明', '核对日期', '备注', '迁移自'}
+    missing_cols = need - set(vdf.columns)
+    if missing_cols:
+        raise SystemExit(f'数据校对表缺列：{sorted(missing_cols)}')
+
+    index, ambiguous = {}, set()
+    for d in frame:
+        names = [d['name'], d.get('sourceName')] + list(d.get('aliases') or [])
+        for nm in names:
+            if not nm:
+                continue
+            key = (d['net'], nm)
+            if key in index and index[key] is not d:
+                ambiguous.add(key)
+            else:
+                index[key] = d
+
+    attached = {id(d): {} for d in frame}
+    field_seen = {id(d): [] for d in frame}
+    used_ids, matched, errors = set(), set(), []
+    for lineno, (_, r) in enumerate(vdf.iterrows(), start=2):
+        net, name = r['所属线网'].strip(), r['线路'].strip()
+        key = (net, name)
+        d = index.get(key)
+        if d is None:
+            if key in ambiguous:
+                errors.append(f'数据校对第 {lineno} 行线路名有歧义：{net} / {name}')
+            else:
+                errors.append(f'数据校对第 {lineno} 行无法匹配线路：{net} / {name}')
+            continue
+        matched.add(id(d))
+        field = r['字段'].strip()
+        if not field:
+            errors.append(f'数据校对第 {lineno} 行字段为空：{net} / {name}')
+            continue
+        if r['判定'].strip() not in VERIFY_VERDICTS:
+            errors.append(f'数据校对第 {lineno} 行判定不合法：{r["判定"].strip()}')
+        if r['人工校对'].strip() not in VERIFY_MANUAL:
+            errors.append(f'数据校对第 {lineno} 行人工校对不合法：{r["人工校对"].strip()}')
+        if r['数据等级'].strip() not in VERIFY_GRADE_OVERRIDE:
+            errors.append(f'数据校对第 {lineno} 行数据等级不合法：{r["数据等级"].strip()}')
+        primary = split_id_list(r['来源ID'])
+        reference = split_id_list(r['参考来源ID'])
+        used_ids.update(primary + reference)
+        for sid in primary + reference:
+            if sid not in sources_by_id:
+                errors.append(f'来源 ID 不存在于来源表：线路 {net} / {name}，字段 {field}，来源ID {sid}')
+        fields = attached[id(d)]
+        if field not in fields:
+            fields[field] = {'primary': [], 'reference': []}
+            field_seen[id(d)].append(field)
+        for bucket, ids in (('primary', primary), ('reference', reference)):
+            cur = fields[field][bucket]
+            for sid in ids:
+                if sid in sources_by_id and sid not in cur:
+                    cur.append(sid)
+    if errors:
+        raise SystemExit('数据校对表校验失败：\n' + '\n'.join(errors))
+
+    for sid in used_ids:
+        if sid in sources_by_id:
+            sources_by_id[sid]['used'] = True
+
+    for d in frame:
+        fields = attached[id(d)]
+        order = [f for f in VERIFY_FIELD_ORDER if f in fields] + \
+                [f for f in field_seen[id(d)] if f not in VERIFY_FIELD_ORDER]
+        d['sourceFields'] = {f: {'primary': fields[f]['primary'],
+                                 'reference': fields[f]['reference']} for f in order}
+        sources = []
+        for f in order:
+            for sid in fields[f]['primary'] + fields[f]['reference']:
+                if sid not in sources:
+                    sources.append(sid)
+        best = None
+        for f in order:
+            for sid in fields[f]['primary']:
+                src = sources_by_id[sid]
+                grade = src['grade']
+                # 只有主来源参与等级；平台参考与空白不参与。
+                if src['category'] == '平台参考' or grade not in SOURCE_GRADE_RANK:
+                    continue
+                if best is None or SOURCE_GRADE_RANK[grade] < SOURCE_GRADE_RANK[best]:
+                    best = grade
+        d['sourceGrade'] = best or '—'
+        d['sources'] = sources
+    return used_ids, len(matched)
+
+
 def parse_cars(raw):
     """返回 (节数, 车型族, 是否市域/城际)"""
     if not raw: return None, None, False
@@ -652,8 +801,13 @@ for _, r in df.iterrows():
     urban_kinds = [k for k in d['kinds'] if k != SUBURB_KIND]
     d['kindMain'] = (urban_kinds or d['kinds'] or [None])[0]
     d['spacing'] = round(d['length'] / (d['stations'] - 1), 2) if d['length'] and d['stations'] and d['stations'] > 1 else None
-    d['flags'] = []
     lines.append(d)
+
+# ---------- 校对来源挂载（R063）：每条线路新增信源等级/来源列表/字段级来源 ----------
+SOURCES_ROWS, SOURCE_BY_ID = read_sources(SOURCES_SRC)
+USED_SOURCE_IDS, VERIFY_LINES = attach_sources(lines, VERIFY2_SRC, SOURCE_BY_ID)
+if VERIFY_LINES != len(lines):
+    print(f'[warn] 数据校对覆盖线路 {VERIFY_LINES}/{len(lines)}')
 
 # ---------- 编组键自检：C 与市域C 不能混 ----------
 C_LINES = RC_LINES = C_KEYS = RC_KEYS = 0
@@ -677,84 +831,8 @@ for d in lines:
     RC_LINES += int(rc_line)
 print(f"cars_c: C-only {C_LINES} 条 / 市域C {RC_LINES} 条（keys {C_KEYS}/{RC_KEYS}）")
 
-def flag(d, code, level, text):
-    d['flags'].append({'c': code, 'l': level, 't': text})
-
-# ---------- 第二遍：校验标记 ----------
-MISS_FIELDS = [('length','里程','warn'), ('stations','车站数','warn'), ('trains','配属列车数','check'),
-               ('cars','编组','check'), ('speed','最高运营时速','check'), ('maker','主要车辆制造商','check'),
-               ('kind','线路性质','check'), ('pids','PIDS','check'), ('goa','自动化运行程度','check')]
-SHARED_FLEET = re.compile(r'共用|贯通运营|无单独|不单独')
-
+# 对外输出时只保留展示需要的字段
 for d in lines:
-    # 共用列车、支线贯通：配车数没有独立值，属于“不适用”，不是“缺失”
-    shared_trains = bool(d.get('trainsShared')) or (
-        d['trains'] is None and bool(d['note'] and SHARED_FLEET.search(d['note'])))
-    for field, label, level in MISS_FIELDS:
-        if field == 'trains' and shared_trains:
-            flag(d, 'trains_shared', 'info', '配车与主线共用，未单独统计（不适用）')
-            continue
-        if d[field] is None:
-            flag(d, 'miss_' + field, level, f'{label}缺失')
-
-    if d['note'] and UNCERTAIN.search(d['note']):
-        flag(d, 'uncertain', 'check', '备注自称不确定：' + UNCERTAIN.search(d['note']).group(0) + '…')
-    elif d['gripe'] and UNCERTAIN.search(d['gripe']):
-        flag(d, 'uncertain', 'info', '吐槽中提及不确定：' + UNCERTAIN.search(d['gripe']).group(0) + '…')
-
-    if d['note'] and WEAK_SRC.search(d['note']):
-        flag(d, 'weak_source', 'info', '数据来源为招标/新闻等二手信源')
-
-    # 性质与速度自相矛盾
-    if d['speed'] and d['kinds']:
-        if any('快线' in k for k in d['kinds']) and d['speed'] < 100:
-            flag(d, 'kind_speed', 'warn', f'标为快线但最高时速仅 {d["speed"]}')
-        if d['kindMain'] == '干线' and d['speed'] >= 140:
-            flag(d, 'kind_speed', 'warn', f'标为干线但时速 {d["speed"]}')
-
-    # 站间距不再自动提示；里程/站点数据由作者审核。
-
-    # 人工核对记录：只有“数值已核实无误”的命中才从待核实清单里移除。
-    # 结论为“已查到·待补录”的，仍留在清单里，但会把建议值与来源带上（更接近一份待办）。
-    vs = VERIFY.get((d['net'], d['name']), [])
-    d['verified'] = vs
-    # 有 manual 核对记录的线路，在行卡/详情页显示“人工补录”；
-    # 带 v 是为了不被待核实等级当成“还没核实过”的提示。
-    if any(v['c'] == 'manual' for v in vs):
-        d['flags'].append({'c': 'manual', 'l': 'info', 't': '人工补录', 'v': '已补录'})
-    for f in d['flags']:
-        for v in vs:
-            if v['c'] == f['c']:
-                if v['r'] in SUPPRESS:
-                    f['v'] = v['r']
-                elif v['t']:
-                    f['h'] = v['t']
-                break
-
-    # 完整度等级：只衡量字段齐不齐，不代表数值对不对；“已注明不适用”不算缺
-    missing_n = sum(1 for f in d['flags'] if f['c'].startswith('miss_'))
-    uncertain = any(f['c'] == 'uncertain' for f in d['flags'])
-    d['missingN'] = missing_n
-    if missing_n == 0 and not uncertain:
-        d['conf'] = 'A'
-    elif missing_n <= 2:
-        d['conf'] = 'B'
-    else:
-        d['conf'] = 'C'
-
-    # 待核实等级只看“还没核实过”的提示；已核实的命中不再计入。
-    # 字段缺失仍会体现在完整度（conf）上，所以“已核对但数据确实没有”不会消失。
-    levels = {f['l'] for f in d['flags'] if not f.get('v')}
-    if 'warn' in levels:
-        d['review'] = 1
-    elif 'check' in levels:
-        d['review'] = 2
-    elif levels:
-        d['review'] = 3
-    else:
-        d['review'] = 0
-
-    # 对外输出时只保留展示需要的字段
     for f in ('tags', 'kind'):
         d[f + 'Raw'] = d[f]
         del d[f]
@@ -799,15 +877,7 @@ meta = {
     'goa4': sum(1 for d in lines if d['goa'] == 'GoA4'),
     'goa3': sum(1 for d in lines if d['goa'] == 'GoA3'),
     'goaNA': sum(1 for d in lines if d['goaNA']),
-    'review1': sum(1 for d in lines if d['review'] == 1),
-    'review2': sum(1 for d in lines if d['review'] == 2),
-    'confA': sum(1 for d in lines if d['conf'] == 'A'),
-    'confB': sum(1 for d in lines if d['conf'] == 'B'),
-    'confC': sum(1 for d in lines if d['conf'] == 'C'),
-    'verified': sum(1 for d in lines if d['verified']),
-    'verifiedFlags': sum(1 for d in lines for f in d['flags'] if f.get('v')),
     'fixups': FIXUP_N,
-    'missing': dict(Counter(f['c'] for d in lines for f in d['flags'] if f['c'].startswith('miss_'))),
 }
 
 BASELINE = read_baseline()
@@ -819,7 +889,32 @@ elif BASELINE:
 else:
     print('baseline: 无（可加 --accept-baseline 建立）')
 
-payload = {'meta': meta, 'lines': lines, 'baseline': BASELINE}
+# ---------- 公开边界（R063）：旧四字段/旧状态统计不进公开产物 ----------
+PUBLIC_LINE_DROP = ('flags', 'review', 'conf', 'verified', 'missingN')
+PUBLIC_META_DROP = ('review1', 'review2', 'confA', 'confB', 'confC',
+                    'verified', 'verifiedFlags', 'missing')
+PUBLIC_BASELINE_CORE = ('saved', 'total', 'netCount', 'cityCount', 'length',
+                        'stations', 'trains', 'goa4')
+
+
+def public_line(d):
+    return {k: v for k, v in d.items() if k not in PUBLIC_LINE_DROP}
+
+
+def public_meta_dict(m):
+    return {k: v for k, v in m.items() if k not in PUBLIC_META_DROP}
+
+
+def public_baseline_dict(b):
+    if not isinstance(b, dict):
+        return b
+    return {k: b[k] for k in PUBLIC_BASELINE_CORE if k in b}
+
+
+PUBLIC_LINES = [public_line(d) for d in lines]
+PUBLIC_META = public_meta_dict(meta)
+PUBLIC_BASELINE = public_baseline_dict(BASELINE)
+payload = {'meta': PUBLIC_META, 'lines': PUBLIC_LINES, 'baseline': PUBLIC_BASELINE}
 with open(os.path.join(OUT_DIR, 'data.js'), 'w', encoding='utf-8') as f:
     f.write('/* 由 build.py 生成，请勿手改；数据源为飞书导出的 CSV */\n')
     f.write('window.METRO = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -859,7 +954,7 @@ for d in lines:
         alt_n += 1
     line_colors[f"{d['net']}|{d['name']}"] = entry
     color_rows.append({
-        'net': d['net'], 'name': d['name'], 'hex': hexv, 'alt': alt,
+        'net': d['net'], 'name': d['name'], 'city': d['city'], 'hex': hexv, 'alt': alt,
         'pantone': c['pantone'], 'cmyk': c['cmyk'], 'conf': c['conf'],
         'src': c['src'], 'note': c['note'], 'region': c['region'], 'slug': d['slug'],
     })
@@ -871,6 +966,25 @@ with open(os.path.join(OUT_DIR, 'colors.js'), 'w', encoding='utf-8', newline='\n
     f.write('window.COLOR_ROWS = ' + json.dumps(color_rows, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('colors', len(line_colors), 'alt', alt_n, 'missing', len(missing_colors),
       'minINK', round(min_ink or 0, 2), 'minACCENT', round(min_accent or 0, 2))
+
+# ---------- 来源页（R063）：site/sources.js ----------
+SOURCE_GRADE_COUNTS = Counter(r['grade'] for r in SOURCES_ROWS)
+SOURCE_CATEGORY_COUNTS = Counter(r['category'] for r in SOURCES_ROWS)
+SOURCES_META = {
+    'total': len(SOURCES_ROWS),
+    'grades': {g: SOURCE_GRADE_COUNTS.get(g, 0) for g in (*SOURCE_GRADES, '—')},
+    'categories': {'主来源': SOURCE_CATEGORY_COUNTS.get('主来源', 0),
+                   '平台参考': SOURCE_CATEGORY_COUNTS.get('平台参考', 0)},
+    'cited': sum(1 for r in SOURCES_ROWS if r['used']),
+    'unused': sum(1 for r in SOURCES_ROWS if not r['used']),
+}
+with open(os.path.join(OUT_DIR, 'sources.js'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('/* 由 build.py 生成，请勿手改；数据源 data/校对来源.csv */\n')
+    f.write('window.METRO_SOURCES = '
+            + json.dumps({'meta': SOURCES_META, 'rows': SOURCES_ROWS},
+                         ensure_ascii=False, separators=(',', ':')) + ';\n')
+print('sources', len(SOURCES_ROWS), 'cited', SOURCES_META['cited'],
+      'unused', SOURCES_META['unused'])
 
 # ---------- 清洗版 CSV ----------
 rows = []
@@ -887,9 +1001,7 @@ for d in lines:
         '自动化运行程度': d['goa'], '配属列车数': d['trainsText'] or d['trains'],
         'PIDS': d['pids'], '线路性质': d['kindRaw'], '性质主标签': d['kindMain'],
         '线路特点': d['tagsRaw'], '备考': d['note'], '吐槽': d['gripe'],
-        '字段完整度': d['conf'], '待核实': '是' if d['review'] in (1, 2) else '否',
-        '问题提示': '；'.join(f['t'] for f in d['flags']) or None,
-        '核对记录': '；'.join(f"{v['c']}：{v['r']}（{v['d']}）" for v in d['verified']) or None,
+        '信源等级': d['sourceGrade'], '信源': '；'.join(d['sources']) or None,
     })
 pd.DataFrame(rows).to_csv(os.path.join(DATA_DIR, '线路数据_清洗版.csv'), index=False, encoding='utf-8-sig')
 
@@ -899,37 +1011,54 @@ with open(os.path.join(DATA_DIR, '线路数据_清洗版.csv'), 'rb') as src, \
         open(os.path.join(DL_DIR, 'lines.csv'), 'wb') as dst:
     dst.write(src.read())
 with open(os.path.join(DL_DIR, 'lines.json'), 'w', encoding='utf-8', newline='\n') as f:
-    json.dump({'meta': meta, 'lines': lines}, f, ensure_ascii=False, indent=1)
+    json.dump({'meta': PUBLIC_META, 'lines': PUBLIC_LINES}, f, ensure_ascii=False, indent=1)
     f.write('\n')
+# R067：颜色独立下载（不并入主线路 CSV/JSON；颜色尚未逐条人工校对）
+color_download_rows = [{
+    '所属线网': r['net'], '线路名称': r['name'], '所在城市': r.get('city', ''),
+    '外部短码': r['slug'], '标识色HEX': r['hex'], '副色HEX': r['alt'] or '',
+    'PANTONE': r['pantone'] or '', 'CMYK': r['cmyk'] or '',
+    '置信度': r['conf'] or '', '来源': r['src'] or '', '备注': r['note'] or '',
+} for r in color_rows]
+pd.DataFrame(color_download_rows).to_csv(
+    os.path.join(DL_DIR, 'colors.csv'), index=False, encoding='utf-8-sig')
+with open(os.path.join(DL_DIR, 'colors.json'), 'w', encoding='utf-8', newline='\n') as f:
+    json.dump({
+        'meta': {'total': len(color_download_rows), 'note': '线路标识色尚未逐条人工校对，仅供参考'},
+        'rows': color_download_rows,
+    }, f, ensure_ascii=False, indent=1)
+    f.write('\n')
+print('color download', len(color_download_rows))
 
-# ---------- 待核实清单 ----------
-LEVEL_LABEL = {'warn': '高', 'check': '中', 'info': '低'}
-rev = []
-for d in lines:
-    fs = [f for f in d['flags'] if f['l'] in ('warn', 'check') and not f.get('v')]
-    if not fs:
+# ---------- 校对队列（内部，不发布；R076 取代旧待核实清单） ----------
+vdf = pd.read_csv(VERIFY2_SRC, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+QUEUE_COLS = ['所属线网', '线路', 'slug', '字段', '校对时值', '判定', '来源ID', '核对日期', '备注']
+queue_rows, queue_seen = [], set()
+for _, r in vdf.iterrows():
+    verdict = r['判定'].strip()
+    if verdict in ('通过', '说明'):
         continue
-    fs.sort(key=lambda f: {'warn': 0, 'check': 1, 'info': 2}[f['l']])
-    rev.append({
-        '优先级': 'P1' if d['review'] == 1 else 'P2',
-        '线网': d['net'], '线路': d['name'], '城市': d['city'],
-        '问题类型': '、'.join(sorted({f['c'] for f in fs})),
-        '具体问题': '；'.join(f['t'] for f in fs),
-        '现有数据': f"编组{d['cars'] or '空'} / 时速{d['speed'] or '空'} / {d['length'] or '空'}km / {d['stations'] or '空'}站 / {d['trains'] or '空'}列",
-        '备注': d['note'],
-        '核对线索': '；'.join(f['h'] for f in fs if f.get('h')) or None,
-        '建议核对': '运营方官网与开通新闻稿 → 中国城市轨道交通协会年度统计 → 维基百科条目（交叉比对）',
+    net, line_name, field = r['所属线网'].strip(), r['线路'].strip(), r['字段'].strip()
+    key = (net, line_name, field)
+    if key in queue_seen:
+        continue
+    queue_seen.add(key)
+    queue_rows.append({
+        '所属线网': net, '线路': line_name, 'slug': r['slug'].strip(), '字段': field,
+        '校对时值': r['校对时值'].strip(), '判定': verdict,
+        '来源ID': r['来源ID'].strip(), '核对日期': r['核对日期'].strip(),
+        '备注': r['备注'].strip(),
     })
-rev.sort(key=lambda x: (x['优先级'], x['线网'], x['线路']))
-REVIEW_COLS = ['优先级', '线网', '线路', '城市', '问题类型', '具体问题', '现有数据', '备注', '核对线索', '建议核对']
-pd.DataFrame(rev, columns=REVIEW_COLS).to_csv(
-    os.path.join(DATA_DIR, '待核实清单.csv'), index=False, encoding='utf-8-sig')
+field_rank = {f: i for i, f in enumerate(VERIFY_FIELD_ORDER)}
+queue_rows.sort(key=lambda x: (x['所属线网'], x['线路'], field_rank.get(x['字段'], 99), x['字段']))
+pd.DataFrame(queue_rows, columns=QUEUE_COLS).to_csv(
+    os.path.join(DATA_DIR, '校对队列.csv'), index=False, encoding='utf-8-sig')
 
 with open(os.path.join(DATA_DIR, '构建统计.json'), 'w', encoding='utf-8') as f:
-    json.dump({'meta': meta, 'review': len(rev)}, f, ensure_ascii=False, indent=1)
+    json.dump({'meta': PUBLIC_META}, f, ensure_ascii=False, indent=1)
 # ---------- sitemap.xml ----------
 SITE_URL = 'https://metro.jimmylianqwq.top/'
-SITEMAP_ROUTES = ['', '#/overview', '#/nets', '#/lines', '#/colors', '#/data', '#/about', '#/contact', '#/copyright', '#/sitemap']
+SITEMAP_ROUTES = ['', '#/overview', '#/nets', '#/lines', '#/colors', '#/data', '#/sources', '#/about', '#/contact', '#/copyright', '#/sitemap']
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 today = datetime.date.today().isoformat()
@@ -942,5 +1071,5 @@ sitemap.append('</urlset>')
 with open(os.path.join(OUT_DIR, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('\n'.join(sitemap) + '\n')
 
-print('lines', len(lines), 'review', len(rev))
+print('lines', len(lines), 'queue', len(queue_rows))
 print('ids', len(ID_MAP), 'slug')
