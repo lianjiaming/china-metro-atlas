@@ -157,12 +157,12 @@ class GuiCoreTest(unittest.TestCase):
 
     def test_state_and_health(self):
         state = self.ws.state()
-        # 快照 2026-12-14：365（源表 338 + 本地新增 27）/ 线网 48
-        self.assertEqual(state["meta"]["total"], 365)
+        # 快照 2026-12-26：367（源表 338 + 本地新增 29）/ 线网 48
+        self.assertEqual(state["meta"]["total"], 367)
         self.assertEqual(state["meta"]["sourceTotal"], 338)
-        self.assertEqual(state["meta"]["overlayTotal"], 27)
+        self.assertEqual(state["meta"]["overlayTotal"], 29)
         self.assertEqual(len(state["networks"]), 48)
-        self.assertEqual(sum(n["lineCount"] for n in state["networks"]), 365)
+        self.assertEqual(sum(n["lineCount"] for n in state["networks"]), 367)
         self.assertEqual(state["siteUrl"], "/site/index.html")
         self.assertIsNone(state["meta"]["pendingRebuild"])
         self.assertEqual(self.ws.health_check()["level"], "green")
@@ -774,7 +774,7 @@ class GuiCoreTest(unittest.TestCase):
         ])
         p = run_build(self.tmp)
         self.assertEqual(p.returncode, 0, p.stdout)
-        self.assertIn("lines 365", p.stdout)
+        self.assertIn("lines 367", p.stdout)
 
     def test_rename_rule_parity_between_preview_and_build(self):
         # parity：core 预检与 build 对同一张表的结论必须一致；只预检、不 apply。

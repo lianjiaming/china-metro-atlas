@@ -141,8 +141,8 @@ def main(argv=None):
 
         state = _json_body(_request(base, "/api/state"))
         meta = state.get("meta") or {}
-        # 快照 2026-12-14：365（源表 338 + 本地新增 27）/ 线网 48
-        add("state 200 / 365 条", meta.get("total") == 365, f"total={meta.get('total')}")
+        # 快照 2026-12-26：367（源表 338 + 本地新增 29）/ 线网 48
+        add("state 200 / 367 条", meta.get("total") == 367, f"total={meta.get('total')}")
         add("state health green", (meta.get("health") or {}).get("level") == "green",
             str((meta.get("health") or {}).get("level")))
         add("state networks 48", len(state.get("networks") or []) == 48,

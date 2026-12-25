@@ -53,11 +53,12 @@ class MigrateTest(unittest.TestCase):
         self.assertEqual(list(self.new_records[0].keys()), M.RECORD_COLS)
         self.assertTrue(all(r['人工校对'] == '' for r in self.new_records))
         self.assertTrue(all(r['数据等级'] == '' for r in self.new_records))
-        self.assertEqual(sum(1 for r in self.new_records if r['改后值']), 57)
+        # 2026-12-26 数据更新后，手工修订 129 行；迁移快照中的改后值为 56 条。
+        self.assertEqual(sum(1 for r in self.new_records if r['改后值']), 56)
         self.assertEqual(sum(1 for r in self.new_records if r['迁移自'] == '核对记录.csv'), 65)
 
     def test_changed_values(self):
-        self.assertEqual(len(self.stats['changed_values']), 57)
+        self.assertEqual(len(self.stats['changed_values']), 56)
         self.assertEqual(len(self.stats['manual_skipped']), 4)
         by_key = {(r['所属线网'], r['线路'], r['字段']): r for r in self.new_records}
         self.assertEqual(by_key[('成都', '17号线', '配属列车数')]['改后值'], '29')

@@ -2178,7 +2178,7 @@
         <div class="detail-grid">
           <div class="detail-col detail-col-left">
             <div class="drawer-section detail-left-top">
-              <h4>线路标识</h4>
+              <h4>线路标识色</h4>
               <div class="detail-color-row">
                 ${colorHex
                   ? `<i class="detail-color-dot" style="--c:${esc(colorHex)}" aria-hidden="true"></i><code class="detail-hex">${esc(colorHex)}</code><button type="button" class="detail-copy-hex" id="drawerHexCopy">复制</button>`
@@ -2659,9 +2659,12 @@
         && footCols[0].querySelector('h3').textContent === '数据与资源'
         && footCols[1].querySelector('h3').textContent === '站点'
         && footCols[2].querySelector('h3').textContent === '关于与声明');
-      t.ok('页脚无旧模板链接', !$('#footSitemap')
+      t.ok('页脚含站点地图与 GitHub 入口', !!$('#footSitemap')
+        && $('#footSitemap').getAttribute('href') === '#/sitemap'
+        && !!$('#footGithub')
+        && $('#footGithub').getAttribute('href') === 'https://github.com/lianjiaming/china-metro-atlas'
         && !footCols[1].textContent.includes('数据说明')
-        && $$('.foot-in a').every(a => !['关于我们', '联系我们', '站点地图'].includes(a.textContent.trim())));
+        && $$('.foot-in a').every(a => !['关于我们', '联系我们'].includes(a.textContent.trim())));
       t.ok('页脚一言为整行自然内容', ($('.foot-quote-label') || {}).textContent === '一言'
         && getComputedStyle($('.foot-quote')).display === 'block'
         && getComputedStyle($('.foot-quote')).borderTopWidth === '0px'

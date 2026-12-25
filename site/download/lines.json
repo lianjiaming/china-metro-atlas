@@ -1,13 +1,13 @@
 {
  "meta": {
-  "generated": "2026-12-13",
+  "generated": "2026-12-25",
   "source": "飞书多维表格《全国地铁数据整理》",
-  "total": 365,
+  "total": 367,
   "netCount": 48,
   "cityCount": 61,
-  "length": 12979.1,
-  "stations": 8031,
-  "trains": 14552,
+  "length": 13154.9,
+  "stations": 8094,
+  "trains": 14648,
   "netSharedTrains": {
    "金华": 50,
    "台北都会区": 62,
@@ -114,10 +114,10 @@
    "台中": "台湾",
    "高雄": "台湾"
   },
-  "goa4": 73,
+  "goa4": 74,
   "goa3": 17,
   "goaNA": 1,
-  "fixups": 109
+  "fixups": 129
  },
  "lines": [
   {
@@ -8941,14 +8941,14 @@
    "cars": "6A",
    "speed": 80,
    "length": 50.8,
-   "stations": 33,
+   "stations": 34,
    "trains": 63,
    "trainsText": null,
    "maker": "四方, 长客",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "灯图",
-   "note": null,
+   "note": "红庙站2026-12-26开通，与22号线换乘。",
    "gripe": "陶然桥等4座车站点了个赞",
    "cities": [
     "北京"
@@ -8981,7 +8981,7 @@
    "carsMixed": false,
    "carsVariant": "A",
    "kindMain": "干线",
-   "spacing": 1.59,
+   "spacing": 1.54,
    "sourceFields": {
     "运营里程": {
      "primary": [
@@ -8991,11 +8991,9 @@
     },
     "车站数": {
      "primary": [
-      "bj036"
+      "bj074"
      ],
-     "reference": [
-      "bj038"
-     ]
+     "reference": []
     },
     "编组": {
      "primary": [
@@ -9020,12 +9018,18 @@
       "bj036"
      ],
      "reference": []
+    },
+    "备考": {
+     "primary": [
+      "bj074"
+     ],
+     "reference": []
     }
    },
    "sourceGrade": "A",
    "sources": [
     "bj036",
-    "bj038",
+    "bj074",
     "bj037"
    ],
    "tagsRaw": null,
@@ -21825,15 +21829,15 @@
    "city": "合肥",
    "cars": "4B",
    "speed": 120,
-   "length": 34.18,
-   "stations": 10,
+   "length": 35.53,
+   "stations": 11,
    "trains": 17,
    "trainsText": null,
    "maker": "浦镇",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "五里墩站2026-12-26开通，与2号线站内换乘；新桥1号航站楼站、寿县段暂未开通。",
    "gripe": "热知识这东西寿县段受到T2开通的影响",
    "cities": [
     "合肥"
@@ -21865,17 +21869,19 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "市郊（域）线",
-   "spacing": 3.8,
+   "spacing": 3.55,
    "sourceFields": {
     "运营里程": {
      "primary": [
-      "bh051"
+      "bh054"
      ],
-     "reference": []
+     "reference": [
+      "bh053"
+     ]
     },
     "车站数": {
      "primary": [
-      "bh051"
+      "bh053"
      ],
      "reference": []
     },
@@ -21908,10 +21914,18 @@
       "bh052"
      ],
      "reference": []
+    },
+    "备考": {
+     "primary": [
+      "bh053"
+     ],
+     "reference": []
     }
    },
    "sourceGrade": "A",
    "sources": [
+    "bh054",
+    "bh053",
     "bh051",
     "bh052"
    ],
@@ -23593,15 +23607,15 @@
    "city": "石家庄",
    "cars": "6A",
    "speed": 80,
-   "length": 33.09,
-   "stations": 26,
-   "trains": 36,
+   "length": 39.96,
+   "stations": 30,
+   "trains": 45,
    "trainsText": null,
    "maker": "唐山",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "1号线二期北段及三期2026-12-26开通（东上泽、东洋、槐安西路、上庄4站，6.87km）。",
    "gripe": null,
    "cities": [
     "石家庄"
@@ -23633,27 +23647,19 @@
    "carsMixed": false,
    "carsVariant": "A",
    "kindMain": "干线",
-   "spacing": 1.32,
+   "spacing": 1.38,
    "sourceFields": {
     "运营里程": {
      "primary": [
-      "sjw001"
+      "sjw008"
      ],
-     "reference": [
-      "sjw002",
-      "sjw006",
-      "sjw007"
-     ]
+     "reference": []
     },
     "车站数": {
      "primary": [
-      "sjw001"
+      "sjw008"
      ],
-     "reference": [
-      "sjw002",
-      "sjw006",
-      "sjw007"
-     ]
+     "reference": []
     },
     "编组": {
      "primary": [
@@ -23687,22 +23693,24 @@
     },
     "配属列车数": {
      "primary": [
-      "sjw004"
+      "sjw009"
      ],
-     "reference": [
-      "sjw002",
-      "sjw006",
-      "sjw007"
-     ]
+     "reference": []
+    },
+    "备考": {
+     "primary": [
+      "sjw008"
+     ],
+     "reference": []
     }
    },
    "sourceGrade": "A",
    "sources": [
-    "sjw001",
+    "sjw008",
     "sjw002",
     "sjw006",
     "sjw007",
-    "sjw004"
+    "sjw009"
    ],
    "tagsRaw": null,
    "kindRaw": "干线"
@@ -24632,15 +24640,15 @@
    "city": "济南",
    "cars": "6B",
    "speed": 100,
-   "length": 33.68,
-   "stations": 18,
+   "length": 34.33,
+   "stations": 19,
    "trains": 31,
    "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "遥墙机场站2026-12-26开通（GTC地下），与济滨高铁换乘；遥墙机场南为T1/T3航站楼站；机场北站（T2）未开通。",
    "gripe": null,
    "cities": [
     "济南"
@@ -24672,17 +24680,17 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "干线",
-   "spacing": 1.98,
+   "spacing": 1.91,
    "sourceFields": {
     "运营里程": {
      "primary": [
-      "jn014"
+      "jn016"
      ],
      "reference": []
     },
     "车站数": {
      "primary": [
-      "jn014"
+      "jn015"
      ],
      "reference": []
     },
@@ -24709,10 +24717,18 @@
       "jn006"
      ],
      "reference": []
+    },
+    "备考": {
+     "primary": [
+      "jn015"
+     ],
+     "reference": []
     }
    },
    "sourceGrade": "A",
    "sources": [
+    "jn016",
+    "jn015",
     "jn014",
     "jn005",
     "jn006"
@@ -24837,15 +24853,15 @@
    "city": "济南",
    "cars": "6A",
    "speed": 80,
-   "length": 19.5,
-   "stations": 17,
-   "trains": 22,
+   "length": 34.3,
+   "stations": 29,
+   "trains": 39,
    "trainsText": null,
    "maker": "四方",
    "goa": "GoA4",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "西段2026-12-27开通（第一医科大学西门—北坦，14.8km/12站）；中段（北坦—山东大学，含大明湖等3站）未开通。",
    "gripe": null,
    "cities": [
     "济南"
@@ -24883,19 +24899,15 @@
    "sourceFields": {
     "运营里程": {
      "primary": [
-      "jn003"
+      "jn017"
      ],
-     "reference": [
-      "jn012"
-     ]
+     "reference": []
     },
     "车站数": {
      "primary": [
-      "jn003"
+      "jn017"
      ],
-     "reference": [
-      "jn012"
-     ]
+     "reference": []
     },
     "编组": {
      "primary": [
@@ -24923,19 +24935,24 @@
     },
     "配属列车数": {
      "primary": [
-      "jn010"
+      "jn018"
      ],
-     "reference": [
-      "jn012"
-     ]
+     "reference": []
+    },
+    "备考": {
+     "primary": [
+      "jn017"
+     ],
+     "reference": []
     }
    },
    "sourceGrade": "A",
    "sources": [
-    "jn003",
-    "jn012",
+    "jn017",
     "jn001",
-    "jn010"
+    "jn012",
+    "jn003",
+    "jn018"
    ],
    "tagsRaw": "POV",
    "kindRaw": "干线"
@@ -25153,15 +25170,15 @@
    "city": "青岛",
    "cars": "6B",
    "speed": 80,
-   "length": 28.93,
-   "stations": 25,
+   "length": 37.83,
+   "stations": 33,
    "trains": 44,
    "trainsText": null,
    "maker": "四方",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "2号线二期2026-12-26开通（李村公园—世博园，8.9km/8站）；世博园与蓝谷快线换乘。",
    "gripe": null,
    "cities": [
     "青岛"
@@ -25193,17 +25210,17 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "干线",
-   "spacing": 1.21,
+   "spacing": 1.18,
    "sourceFields": {
     "运营里程": {
      "primary": [
-      "qd001"
+      "qd011"
      ],
      "reference": []
     },
     "车站数": {
      "primary": [
-      "qd001"
+      "qd011"
      ],
      "reference": []
     },
@@ -25230,10 +25247,17 @@
       "qd004"
      ],
      "reference": []
+    },
+    "备考": {
+     "primary": [
+      "qd011"
+     ],
+     "reference": []
     }
    },
    "sourceGrade": "A",
    "sources": [
+    "qd011",
     "qd001",
     "qd004"
    ],
@@ -27065,15 +27089,15 @@
    "city": "长春",
    "cars": "6B",
    "speed": 80,
-   "length": 18.14,
-   "stations": 15,
+   "length": 23.2,
+   "stations": 19,
    "trains": 22,
    "trainsText": null,
    "maker": "长客",
    "goa": "GoA2",
    "goaNA": false,
    "pids": "LCD",
-   "note": null,
+   "note": "南延线2026-12-21开通（红石、兴创路、兴博路、兴启路4站/5.1km）；柳家、永春南暂未开通。",
    "gripe": null,
    "cities": [
     "长春"
@@ -27105,17 +27129,17 @@
    "carsMixed": false,
    "carsVariant": "B",
    "kindMain": "干线",
-   "spacing": 1.3,
+   "spacing": 1.29,
    "sourceFields": {
     "运营里程": {
      "primary": [
-      "cw001"
+      "cw009"
      ],
      "reference": []
     },
     "车站数": {
      "primary": [
-      "cw001"
+      "cw009"
      ],
      "reference": []
     },
@@ -27142,10 +27166,17 @@
       "cw001"
      ],
      "reference": []
+    },
+    "备考": {
+     "primary": [
+      "cw009"
+     ],
+     "reference": []
     }
    },
-   "sourceGrade": "C",
+   "sourceGrade": "A",
    "sources": [
+    "cw009",
     "cw001"
    ],
    "tagsRaw": null,
@@ -36424,6 +36455,204 @@
    ],
    "tagsRaw": "计划拆分",
    "kindRaw": "区域线"
+  },
+  {
+   "net": "北京",
+   "name": "22号线",
+   "slug": "bjs-022",
+   "city": "北京, 廊坊",
+   "cars": "市域8D",
+   "speed": 160,
+   "length": 78.0,
+   "stations": 20,
+   "trains": 48,
+   "trainsText": null,
+   "maker": "京投装备",
+   "goa": "GoA4",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "又称平谷线；红庙—平谷，北京段47km/15站、河北段31km/5站；与14号线红庙站换乘；2026-12-26开通试运营。",
+   "gripe": null,
+   "cities": [
+    "北京",
+    "廊坊"
+   ],
+   "provinces": [
+    "北京",
+    "河北"
+   ],
+   "region": "内地",
+   "kinds": [
+    "市郊（域）线"
+   ],
+   "tagsList": [
+    "跨省线",
+    "市域快线"
+   ],
+   "makers": [
+    "京投装备"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 8,
+   "carsType": "D",
+   "regional": true,
+   "carsGroup": "市域8D",
+   "carsCounts": [
+    8
+   ],
+   "carsKeys": [
+    "市域8D"
+   ],
+   "carsMixed": false,
+   "carsVariant": "D",
+   "kindMain": "市郊（域）线",
+   "spacing": 4.11,
+   "sourceFields": {
+    "运营里程": {
+     "primary": [
+      "bj074"
+     ],
+     "reference": []
+    },
+    "车站数": {
+     "primary": [
+      "bj074"
+     ],
+     "reference": []
+    },
+    "编组": {
+     "primary": [
+      "bj075"
+     ],
+     "reference": []
+    },
+    "最高运营时速": {
+     "primary": [
+      "bj075"
+     ],
+     "reference": []
+    },
+    "GoA": {
+     "primary": [
+      "bj075"
+     ],
+     "reference": []
+    },
+    "配属列车数": {
+     "primary": [
+      "bj076"
+     ],
+     "reference": []
+    }
+   },
+   "sourceGrade": "A",
+   "sources": [
+    "bj074",
+    "bj075",
+    "bj076"
+   ],
+   "tagsRaw": "跨省线, 市域快线",
+   "kindRaw": "市郊（域）线"
+  },
+  {
+   "net": "宁波",
+   "name": "10号线",
+   "slug": "ngb-010",
+   "city": "宁波",
+   "cars": "市域4A",
+   "speed": 160,
+   "length": 60.1,
+   "stations": 12,
+   "trains": 22,
+   "trainsText": null,
+   "maker": "株洲",
+   "goa": "GoA2",
+   "goaNA": false,
+   "pids": "LCD",
+   "note": "慈溪线；孔浦—潮塘，12站/约60.1km；慈溪火车站暂未开通；与2、5、7号线换乘；2026-12-28开通。",
+   "gripe": null,
+   "cities": [
+    "宁波"
+   ],
+   "provinces": [
+    "浙江"
+   ],
+   "region": "内地",
+   "kinds": [
+    "市郊（域）线"
+   ],
+   "tagsList": [
+    "市域快线"
+   ],
+   "makers": [
+    "株洲"
+   ],
+   "pidsList": [
+    "LCD"
+   ],
+   "carsCount": 4,
+   "carsType": "A",
+   "regional": true,
+   "carsGroup": "市域4A",
+   "carsCounts": [
+    4
+   ],
+   "carsKeys": [
+    "市域4A"
+   ],
+   "carsMixed": false,
+   "carsVariant": "A",
+   "kindMain": "市郊（域）线",
+   "spacing": 5.46,
+   "sourceFields": {
+    "运营里程": {
+     "primary": [
+      "rn15"
+     ],
+     "reference": []
+    },
+    "车站数": {
+     "primary": [
+      "rn15"
+     ],
+     "reference": []
+    },
+    "编组": {
+     "primary": [
+      "rn16"
+     ],
+     "reference": []
+    },
+    "最高运营时速": {
+     "primary": [
+      "rn16"
+     ],
+     "reference": []
+    },
+    "GoA": {
+     "primary": [
+      "rn17"
+     ],
+     "reference": []
+    },
+    "配属列车数": {
+     "primary": [
+      "rn14"
+     ],
+     "reference": []
+    }
+   },
+   "sourceGrade": "A",
+   "sources": [
+    "rn15",
+    "rn16",
+    "rn17",
+    "rn14"
+   ],
+   "tagsRaw": "市域快线",
+   "kindRaw": "市郊（域）线"
   }
  ]
 }

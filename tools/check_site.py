@@ -18,7 +18,7 @@ OLD_META_KEYS = ('review1', 'review2', 'confA', 'confB', 'confC',
 OLD_CSV_COLS = ('字段完整度', '待核实', '问题提示', '核对记录')
 BASELINE_CORE = ('saved', 'total', 'netCount', 'cityCount', 'length',
                  'stations', 'trains', 'goa4')
-SOURCE_COUNT = 640
+SOURCE_COUNT = 658
 fail = []
 
 
